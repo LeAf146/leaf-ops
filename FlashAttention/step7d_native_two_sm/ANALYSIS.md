@@ -16,7 +16,7 @@ source /root/cuda_ops/env.sh
 bash build_two_sm.sh
 nvcc -std=c++17 -O2 -arch=sm_89 -shared -Xcompiler=-fPIC step7d_native_two_sm/regular_pack.cu -o step7d_native_two_sm/packing-sm89.so
 # SM100 runs native; SM89 only validates embedding
-flock -x /tmp/cuda_ops_gpu.lock python validate_two_sm.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_two_sm.py
 ```
 
-所有可运行阶段的原始样本、最大误差和安全检查位于父目录results。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。
+原始样本、最大误差和安全检查见 [测试结果](../../tests/FlashAttention/results/)。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。

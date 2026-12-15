@@ -1,0 +1,517 @@
+[
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\accumulation-diagnostic.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\accumulation-diagnostic.json",
+    "sha256": "1b9af13d89dfbee6d48388626a1472bb015714e97e2fb3a34e39e645960c7c06"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\architecture-not-executed.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\architecture-not-executed.log",
+    "sha256": "fc08d48beff4d493138a590d05fffb99dafab6e4047957157a112c66fc97c694"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\async-pipeline-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\async-pipeline-validation.log",
+    "sha256": "a154ed0f31291baf3fce7ae80bd8eba2f368e213b66b60da4c6b1d0c5e88188c"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\decode-benchmark.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\decode-benchmark.log",
+    "sha256": "b83dd9883922eec3fe1eacef9e79a6b2c0f1a51f22de473767507c36047c7c42"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\decode-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\decode-validation.json",
+    "sha256": "f319fbe572286915320ae68bbf1813624d230a7f2031a8509bdef3d40536ef84"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\decode-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\decode-validation.log",
+    "sha256": "1f432cd605600847abec8aa74553ebbb55c23e238f1bc66fd235eea25955bc89"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\environment.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\environment.json",
+    "sha256": "55fba2f50324df5f9c440a46518e21e8690daf0b6f578f182aada09684b51d72"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\epilogue-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\epilogue-validation.json",
+    "sha256": "cea78c6d47479f1c3423f1921492d0219a9c1aeec0d52b379826c456eb2dc161"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\epilogue-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\epilogue-validation.log",
+    "sha256": "29a207f9d746bc04d1dcb4b9e52186b3581541df2803d4d2d86aa1b92e03576f"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-arch-build.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-arch-build.log",
+    "sha256": "41a50c1a1fced2c9bf4d38ac9dbee5a6b0d5e4d1054f13dbd11746f172ae61a0"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-base-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-base-validation.log",
+    "sha256": "03d0197d9f62c6336b62ceda99c2d7b9469e69e0376559c0c612dfeafafeb366"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-decode-timings.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-decode-timings.log",
+    "sha256": "b83dd9883922eec3fe1eacef9e79a6b2c0f1a51f22de473767507c36047c7c42"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-decode-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-decode-validation.log",
+    "sha256": "1f432cd605600847abec8aa74553ebbb55c23e238f1bc66fd235eea25955bc89"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-epilogue-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-epilogue-validation.log",
+    "sha256": "29a207f9d746bc04d1dcb4b9e52186b3581541df2803d4d2d86aa1b92e03576f"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-four-tma-build.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-four-tma-build.log",
+    "sha256": "baefbde76175655a7c1366832d44a6c42b93a0fc9ff58e4b07bb54d62804661a"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-fusion-pipeline-timings.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-fusion-pipeline-timings.log",
+    "sha256": "f2648d34fe4388921a95d8e5c5d768ae0cee9c3bbcf0ceeb683d0d00a3676e1b"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-fusion-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-fusion-validation.log",
+    "sha256": "a2cb352a0d103bf92957d4b9f421f45b6abe286a0f6eca0b0fb2888d00a6712f"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-matched-timings.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-matched-timings.log",
+    "sha256": "caf5538c26749b3d8d37a12d65f6e28447492a5dc0aa651ea43df81fcca39f7b"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-nvfp4-native-build.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-nvfp4-native-build.log",
+    "sha256": "a48ea5eaff66aea987be323d36b74f33c38e96e9bbe5dbb28ad0ddeac50a6b4f"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-nvfp4-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-nvfp4-validation.log",
+    "sha256": "f1fbb2dd1558c5b11b88e9918191d6d77ad151c3fb742ec4b25951940ef01220"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-output-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-output-validation.log",
+    "sha256": "2287a7d163be4b0d8f6f85e90814a128800c7cb6b62f6e4b24ffb9e2b52a7eea"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-quant-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-quant-validation.log",
+    "sha256": "e468f710e5b3c06e42f974005138bb0f7f89250f92e79124fd9cac0ab33bdff1"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-rotation-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-rotation-validation.log",
+    "sha256": "647d5da3711320ba4668ee1949f7783e76fffcf4644cecc6d95e3fbbc58ee2d2"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-sanitizer-initcheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-sanitizer-initcheck.log",
+    "sha256": "b6737708779e565899006fa56f56eff67f1d71f8291718995504c585eed71fbe"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-sanitizer-memcheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-sanitizer-memcheck.log",
+    "sha256": "b6737708779e565899006fa56f56eff67f1d71f8291718995504c585eed71fbe"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-sanitizer-racecheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-sanitizer-racecheck.log",
+    "sha256": "fea4ada8ada2de934a04653bfcfb1e0977f41a44df8dc941d4459bbe42c2f78d"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\final-sanitizer-synccheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\final-sanitizer-synccheck.log",
+    "sha256": "b6737708779e565899006fa56f56eff67f1d71f8291718995504c585eed71fbe"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\fp8-output-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\fp8-output-validation.json",
+    "sha256": "8c9c14ce3cd98433a95e9478ab4a4af6e37d71d98c3cb01fc3e94607fc582382"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\fp8-output-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\fp8-output-validation.log",
+    "sha256": "2287a7d163be4b0d8f6f85e90814a128800c7cb6b62f6e4b24ffb9e2b52a7eea"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\fused-rotation-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\fused-rotation-validation.json",
+    "sha256": "aac283077cb7fd1fd73f72d56f55e4bac79deb71104704c54f920461764b835b"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\fused-rotation-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\fused-rotation-validation.log",
+    "sha256": "647d5da3711320ba4668ee1949f7783e76fffcf4644cecc6d95e3fbbc58ee2d2"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\gemm-matched-timings.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\gemm-matched-timings.json",
+    "sha256": "10a44d8d1639a564ff8e363553749b06ec5240e478599ad7e45a2260aba1c15d"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\gemm-timings.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\gemm-timings.json",
+    "sha256": "8b594391f7879ccd4218fae485c4ed0cdadf4f262261569fd06370be68fa1666"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\gemm-timings.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\gemm-timings.log",
+    "sha256": "57e2d949d0b666f3e64e7cfe88c1047e55665110f21df34720c53ed834610461"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\instruction-evidence.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\instruction-evidence.json",
+    "sha256": "9012638221dd429d830af44f30b4483a16c6171f2afe2544e970ce0e1804b3ae"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\nvfp4-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\nvfp4-validation.json",
+    "sha256": "e906816b0d11637af46b30b33c029ab67605d0382d06916d19c900b1e422dfe0"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\nvfp4-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\nvfp4-validation.log",
+    "sha256": "f1fbb2dd1558c5b11b88e9918191d6d77ad151c3fb742ec4b25951940ef01220"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\quant-precision-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\quant-precision-validation.json",
+    "sha256": "4cb25a00871dc7d24abb60160f9318c918313de43ad490b496374543a7b8339a"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\quant-precision-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\quant-precision-validation.log",
+    "sha256": "e468f710e5b3c06e42f974005138bb0f7f89250f92e79124fd9cac0ab33bdff1"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\rebuild-sm89.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\rebuild-sm89.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\sanitizer-initcheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\sanitizer-initcheck.log",
+    "sha256": "b6737708779e565899006fa56f56eff67f1d71f8291718995504c585eed71fbe"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\sanitizer-memcheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\sanitizer-memcheck.log",
+    "sha256": "b6737708779e565899006fa56f56eff67f1d71f8291718995504c585eed71fbe"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\sanitizer-racecheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\sanitizer-racecheck.log",
+    "sha256": "fea4ada8ada2de934a04653bfcfb1e0977f41a44df8dc941d4459bbe42c2f78d"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\sanitizer-synccheck.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\sanitizer-synccheck.log",
+    "sha256": "b6737708779e565899006fa56f56eff67f1d71f8291718995504c585eed71fbe"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\stage-index.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\stage-index.json",
+    "sha256": "3ddd0a108762e2825cc7906b0a8859dab7acc2aecfc47883ede77f6e8bacd34d"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step00_dequant_bf16-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step00_dequant_bf16-validation.json",
+    "sha256": "727bacc00c665e7c4e0c3d38efe41af8723938b138c0a1999a3248514319b362"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step01_fp8_tensor-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step01_fp8_tensor-validation.json",
+    "sha256": "5d065c4c01de0f00a7b8895f1468180b6682745ad9d01628fc381f19e683428d"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step02_token_channel-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step02_token_channel-validation.json",
+    "sha256": "d8fd1022ba44455120656e0f51780daeb1d82bdf8a8d9a0f84d1b47dd5a1f8f6"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step03_block_promotion-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step03_block_promotion-validation.json",
+    "sha256": "9d63f509f1a9ead12f0e2a341dd831edbfb5856bb5eb882078cff91fa33253ca"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step04_persistent-benchmark.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step04_persistent-benchmark.log",
+    "sha256": "7d565220055a7aed49f35dedc95e3e9c22918cf68fc0a732930aeb8ea9b28fd7"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step04_persistent-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step04_persistent-validation.json",
+    "sha256": "50d59232098be5698f2b50e7807098636d301c171a12b810ee6f9a4ffc51e7c2"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step05_l2_swizzle-benchmark.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step05_l2_swizzle-benchmark.log",
+    "sha256": "e74b41c0524ed2b44b18ae0a533f1a23ab9cad10fa52d850cb501aa9fb1131c1"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step05_l2_swizzle-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step05_l2_swizzle-validation.json",
+    "sha256": "8235e0f74ba3d38c3833a75df5b83af4d41f7c44de008c88f133174f1745ca6e"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step09_async_pipeline-benchmark.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step09_async_pipeline-benchmark.log",
+    "sha256": "d1a130e613b24540cec8b3dfbc54353ccc765bf259174e06d571040a81258f39"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step09_async_pipeline-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step09_async_pipeline-validation.json",
+    "sha256": "df555f6ba6378b99291341ef2f5dec8a54c56f86e53e0786950937db694aaf03"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\step17_decode_weight_reuse-benchmark.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\step17_decode_weight_reuse-benchmark.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\upstream-fusion-pipeline-timings.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\upstream-fusion-pipeline-timings.json",
+    "sha256": "6a899ceb024d644aa749f87cb6168329fd697126140523b48d787552455ca395"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\upstream-fusion-validation.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\upstream-fusion-validation.json",
+    "sha256": "5ee3302748219ffdb23224700e68b208228cb8f805771a2efafe2b841e3fecc8"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\upstream-fusion-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\upstream-fusion-validation.log",
+    "sha256": "a2cb352a0d103bf92957d4b9f421f45b6abe286a0f6eca0b0fb2888d00a6712f"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\build\\step10_hopper_tma_wgmma.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step10_hopper_tma_wgmma.log",
+    "sha256": "11080bc353c911aacd8f810cd8712866719cfd7d6016489745ca753dedadf0d4"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\build\\step11_blackwell_groupwise.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step11_blackwell_groupwise.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\build\\step12_blackwell_mxfp8.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step12_blackwell_mxfp8.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\build\\step13_blackwell_nvfp4.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step13_blackwell_nvfp4.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\build\\step14_nvfp4_twolevel_native.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step14_nvfp4_twolevel_native.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results\\build\\step18_hopper_four_tma.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step18_hopper_four_tma.log",
+    "sha256": "e79a2c8f1c912eb6bbfc41b51fd60546ee24cadd97aab826fe7400ccb81c9997"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\hopper-build-error.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\hopper-build-error.log",
+    "sha256": "ca47f1a9b357834714db7627aa2c872f2b46289f3e3f48d753e847758f19c319"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\racecheck-error.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\racecheck-error.log",
+    "sha256": "b6d275d7a9fc6bd4c8b353ff9be0d422be9c6ab33379464dd4af7b611d126bc6"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\four-tma-build-error.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\four-tma-build-error.log",
+    "sha256": "3c1f2df2b87aae8b395109a245c6756ea500999e4d9708336b0768f107712b3b"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\rebuild-sm89.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\rebuild-sm89.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step16-build-error.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step16-build-error.log",
+    "sha256": "13ea7384938919c86090fe30fceeb9769c39849f1765d616db22887fe3a6f3c6"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\results-base-validation.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\results-base-validation.log",
+    "sha256": "af3c9dc827e3691e4a1f25c0e8eed8f7d60c0b39ae2fa9590848b16582b4b190"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step00_dequant_bf16\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step00_dequant_bf16-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step01_fp8_tensor\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step01_fp8_tensor-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step02_token_channel\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step02_token_channel-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step03_block_promotion\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step03_block_promotion-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step04_persistent\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step04_persistent-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step05_l2_swizzle\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step05_l2_swizzle-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step06_quant_precision\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step06_quant_precision-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step07_nvfp4\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step07_nvfp4-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step08_upstream_fusions\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step08_upstream_fusions-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step09_async_pipeline\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step09_async_pipeline-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step15_fused_rotation\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step15_fused_rotation-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step16_fp8_output_bias_stochastic\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step16_fp8_output_bias_stochastic-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\step17_decode_weight_reuse\\build\\compile.log",
+    "to": "tests\\w8a8_block_fp8_matmul\\results\\build\\step17_decode_weight_reuse-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validation.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validation.py",
+    "sha256": "0296f27b7208acce6bf2c99cdfa71462b357e4692cdaa96d0218baa2401129f0"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\diagnose_accumulation.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\diagnose_accumulation.py",
+    "sha256": "0d1f77271bf77049c2fbd6c1fee23590085c8cb49cb6954dafb4d1fb180cb147"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\record_evidence.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\record_evidence.py",
+    "sha256": "4216c6f4cf99b1774e479d9228a0fd691364de40a4538d6159a78dae215b4fa9"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_quant.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_quant.py",
+    "sha256": "83a69980b6ea1e618a6241fef10bd35afa264827eb7efa3a8476b600b08542d5"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_nvfp4.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_nvfp4.py",
+    "sha256": "b121d28d68a78e2840af9dd0e1641150939e6ae583678cb3b158090109b6f7df"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\benchmark.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\benchmark.py",
+    "sha256": "1e8efe9f547818f51505140df68c0b392db0e1a4f2462fe650990c3ae7f51c46"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_fusions.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_fusions.py",
+    "sha256": "d1c40f64728c345b4f0f9ff8b30cbae123a6385a4974af5ad2c265938747c5ca"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_fused_rotation.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_fused_rotation.py",
+    "sha256": "92b871ec9eef28cf2ad6dc8244749653b1f52db46c982c557470dcac7ef76fac"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_fp8_output.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_fp8_output.py",
+    "sha256": "13c316b63d95616a90f4fedb6a7d7ed7f831a0d922ac9f5a9a731803527e49b8"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_epilogue.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_epilogue.py",
+    "sha256": "2ce13f89f5625bfe149747f49824c1b26336bb7ef2b5f720d16234f5e90ec02a"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\sanitizer_driver.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\sanitizer_driver.py",
+    "sha256": "e629bebb2c147ec8420382e9701fb74062cd2038eb0c4105ebf7e7d121c4e8f7"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_decode.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_decode.py",
+    "sha256": "20755330944bed2b4c864cd7b8dac6f651e8e43695bdc49d95ce15eeb5bab268"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\benchmark_matched.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\benchmark_matched.py",
+    "sha256": "64930f77d9118e04b27d631ce118d48bd899ae6849656180560e3b6c780dfb13"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\validate_nvfp4_native.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\validate_nvfp4_native.py",
+    "sha256": "1c954f18cbee8654fe1d433a358837f6d6375a017c9b771d6f941a634ce7f7d4"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\benchmark_fusion_pipeline.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\benchmark_fusion_pipeline.py",
+    "sha256": "e28a1a750b2630f84218c471c2ce22a812f23402e9faa55130b94b26033cb1ec"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\document_results.py",
+    "to": "tests\\w8a8_block_fp8_matmul\\document_results.py",
+    "sha256": "8276cf4247e0ff396dcec829783256ebc66ae13fe24276e72a24ea80478b95e6"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\SYNC_MANIFEST.json",
+    "to": "tests\\w8a8_block_fp8_matmul\\maintenance\\SYNC_MANIFEST.pre-reorganization.json",
+    "sha256": "32de41b59d2be9d1469e3f055d8b95bf748ac11c8182aa4af960f7aa1d4fef0b"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\__pycache__\\validate_quant.cpython-312.pyc",
+    "to": "tests\\w8a8_block_fp8_matmul\\__pycache__\\validate_quant.cpython-312.pyc",
+    "sha256": "a17ba55eb78871e9e327e91c315331e559328ed93737264cb767210c63c2565b"
+  },
+  {
+    "from": "w8a8_block_fp8_matmul\\__pycache__\\validation.cpython-312.pyc",
+    "to": "tests\\w8a8_block_fp8_matmul\\__pycache__\\validation.cpython-312.pyc",
+    "sha256": "7767c80fd1de62fa8ecd88e3576c7bec20e5c701bb87262af439dcfee49679ca"
+  }
+]

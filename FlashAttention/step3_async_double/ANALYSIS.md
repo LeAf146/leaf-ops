@@ -14,7 +14,7 @@
 cd /root/cuda_ops/FlashAttention
 source /root/cuda_ops/env.sh
 bash build.sh step3_async_double
-flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step3_async_double --bench
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validation.py --stage step3_async_double --bench
 ```
 
 ## 8192完整prefill，d128，单头causal
@@ -34,4 +34,4 @@ flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step3_async_double 
 | 256,256 | 0.350208 |
 | 1000,1000 | 1.360640 |
 
-所有可运行阶段的原始样本、最大误差和安全检查位于父目录results。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。
+原始样本、最大误差和安全检查见 [测试结果](../../tests/FlashAttention/results/)。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。

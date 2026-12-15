@@ -1,0 +1,285 @@
+{
+  "note": "Verified byte-identical immediately after moving; later source/path adaptations are expected. Historical SYNC_MANIFEST remains unchanged.",
+  "files": [
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\validation.py",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\validation.py",
+      "sha256_before": "bf24de47bef907d55b404eab4f0cd8e9e5f78e2b8e8019473652b82e4973decd"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\validate_tma.py",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\validate_tma.py",
+      "sha256_before": "2617fb43f24aa3ab45085f4cf826046b526d73ca097c76ac411cf2df1148027b"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\validate_contracts.py",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\validate_contracts.py",
+      "sha256_before": "5b37d57a496a72f76ec73c943e89d575a8aef7caaf3497003d6579580afbbf4a"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\validate_fusions.py",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\validate_fusions.py",
+      "sha256_before": "013f5ef83033cf8f907c0d5dd16dc5b2179bc92431789f7dfc57c55057a8188d"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\benchmark_fusions.py",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\benchmark_fusions.py",
+      "sha256_before": "0bd00591e46dbf5b12511a004ea8c6bd2490557ad7a89e3b7228d447331bcf73"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\benchmark_gemm.py",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\benchmark_gemm.py",
+      "sha256_before": "efe09d53208434c3cc27adcb99924e49edcdafb7a812193ade310b9f30108014"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\document_results.py",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\document_results.py",
+      "sha256_before": "510621cc8365b7d3499c970dc98de7a295136f385e74b1efda20ceec9fd307d0"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\sanitizer_driver.cu",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\sanitizer_driver.cu",
+      "sha256_before": "0860beb74593b65848b60ab135e888acc6d4cd3e578e1ede0d396ff0590d7579"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\build.sh",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\build.sh",
+      "sha256_before": "48e76cd63893667027dd476ea9cce8a20625cd0fb835ba8db3b8808c9ebbf55f"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\run.sh",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\run.sh",
+      "sha256_before": "2c15d0575904586fd5a80407e7270cf2cb5f77a7592c757ac0768252e3d31afc"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\common\\harness.cuh",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\legacy\\common\\harness.cuh",
+      "sha256_before": "d476fdf9b1621bd36f13dae6ea2ef75713acbbdbad068f6bf59fccca00b2b681"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\step0_naive_3kernel\\add_rms_norm.cu",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\legacy\\step0_naive_3kernel\\add_rms_norm.cu",
+      "sha256_before": "c484cb6b9cd082d9566355f032b55ac225eaa59e7923ae1fdec87b02a0aff5fc"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\step0_naive_3kernel\\add_rms_norm",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\legacy\\step0_naive_3kernel\\add_rms_norm",
+      "sha256_before": "697b28c0896ca78737e8d7254ed292faace960400a52f22310a366f1a24a1065"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\SYNC_MANIFEST.json",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\maintenance\\SYNC_MANIFEST.json",
+      "sha256_before": "26e259a5af8b2292dd2080ef1b36e9f6768e858eeedfd9dc96a1053170b5eab9"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\all-correctness.json",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\all-correctness.json",
+      "sha256_before": "7f980ceba9089bee6755f95b1b65e2fa4bf9d9547b36d0350027bdf9bb1a6ece"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\all-timings.csv",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\all-timings.csv",
+      "sha256_before": "020d73ef9f1d1e3c9be1a80863fa6e4f8fbb2a313970381d3756197a433cafa1"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\baseline-graph-validation.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\baseline-graph-validation.log",
+      "sha256_before": "f75b3a4eae9e87e8964f7cb86dd952b92dc30615b4f5d51200332cdf0588e268"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\baseline-validation.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\baseline-validation.log",
+      "sha256_before": "968cc9c0e94bf54bd53b4ccae3b9d3ba79dd5b481ee67c94c32e7b7f8d9f01ab"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\contracts.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\contracts.log",
+      "sha256_before": "51e30faaab9cd4fcb37e4dea09b232ec8fd6b88c1de45e0e0ad09bcbff2a6283"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\final-contracts.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\final-contracts.log",
+      "sha256_before": "51e30faaab9cd4fcb37e4dea09b232ec8fd6b88c1de45e0e0ad09bcbff2a6283"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\final-fusions.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\final-fusions.log",
+      "sha256_before": "84d787e9d63016fe29bb18c268e101cce51d022a8ff103f976e21cb7d9e92d61"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\final-validation.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\final-validation.log",
+      "sha256_before": "b7917d42176bf3e5c850dd50e2f43412097638e3e64cc50538f052ff3a27d9f0"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\fusion-validation.json",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\fusion-validation.json",
+      "sha256_before": "079b2a87154cfe881679559a428c00a8da93acdfe410a96109254099284a9ec8"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\fusion-validation.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\fusion-validation.log",
+      "sha256_before": "84d787e9d63016fe29bb18c268e101cce51d022a8ff103f976e21cb7d9e92d61"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\gemm-timings.json",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\gemm-timings.json",
+      "sha256_before": "99ea3f079a874b27daca28184a8edd594bfc151c5b7e6fd5f585d552235f224c"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\gemm-timings.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\gemm-timings.log",
+      "sha256_before": "6f37d99154433b2f20b59ca2b70da946583dc5be5162bfadfd5129624520d196"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\native-sanitizer-initcheck.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\native-sanitizer-initcheck.log",
+      "sha256_before": "e255128a6ce5f6284451561d42fa57b785f8aa44d16c137f47edef0e5a80f909"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\native-sanitizer-memcheck.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\native-sanitizer-memcheck.log",
+      "sha256_before": "e255128a6ce5f6284451561d42fa57b785f8aa44d16c137f47edef0e5a80f909"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\native-sanitizer-racecheck.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\native-sanitizer-racecheck.log",
+      "sha256_before": "11926b612f0fbf505ee1c5b5f91c9491936856533e68e49cd1473a1802ec824d"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\native-sanitizer-synccheck.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\native-sanitizer-synccheck.log",
+      "sha256_before": "e255128a6ce5f6284451561d42fa57b785f8aa44d16c137f47edef0e5a80f909"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\quant-timings.json",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\quant-timings.json",
+      "sha256_before": "e1ff19464695aa9f050e00e02cc30bf2c49d1c1f9d3199cc77879771807d593f"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\quant-timings.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\quant-timings.log",
+      "sha256_before": "11877bcf63ecf45a3c27c365350c536f4fe8cdd09670bd381ae3a76e80f20887"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\redundant-validation.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\redundant-validation.log",
+      "sha256_before": "26dcceba18a7c6b04631cea13d14cf0b0efe12039f4a9cbc2086f45ee9f9ced4"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\sanitizer-memcheck.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\sanitizer-memcheck.log",
+      "sha256_before": "3eccfacde1bd2697d1778b396ceeab058c70888ba068c76c24f595edfa1318e5"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\sanitizer-racecheck.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\sanitizer-racecheck.log",
+      "sha256_before": "3494da420be6b65690a32c4fc0ba04b94241805427dd9bb563ea6276bc4bcc5f"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\sanitizer_driver",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\sanitizer_driver",
+      "sha256_before": "48df42c407ceb5c38b46e4e2a6a21fc743ac54e26b3b9fe8ff4993704e65381e"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\step4d_redundant_warps-correctness.json",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\step4d_redundant_warps-correctness.json",
+      "sha256_before": "0c0359ad453f9b2f2d734165330492d1931b61888c307c311fce16476931259e"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\step4d_redundant_warps-timings.csv",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\step4d_redundant_warps-timings.csv",
+      "sha256_before": "bd4767a4703a21c2e59e6822af6aafc2e7c5ca21a23f10419a3646ddf110fa64"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\step4e_vector_resident-correctness.json",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\step4e_vector_resident-correctness.json",
+      "sha256_before": "9f4f7f543fd35b6c791e52f12029367c26b20b863ab81eb47daddfd8aa56f669"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\step4e_vector_resident-timings.csv",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\step4e_vector_resident-timings.csv",
+      "sha256_before": "1959521eee3bbb477ebb69c57a43ef1ade77257d3981ad09bbed8f8d538fe551"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\tma-sass.txt",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\tma-sass.txt",
+      "sha256_before": "a40569fb9bbc493307d9302b10c9b67a20c5a6ab689012461defb9991f76f093"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\ulp-validation.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\ulp-validation.log",
+      "sha256_before": "1b5a3d11accc278dff6cefe2f584c853824c6e3fc0af7a9377014d4879244977"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\vector-resident-validation.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\vector-resident-validation.log",
+      "sha256_before": "b38a2f7c717c26bcf2579618be5e03230acbd49a4e27b081e9fda76aced5147b"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\vector-sass.txt",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\vector-sass.txt",
+      "sha256_before": "80cf91477ec61d1415d4406f63f214e484bd4a375b0f1df1e8beafe1f9b758bc"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step0_naive_3kernel.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step0_naive_3kernel.log",
+      "sha256_before": "c1e8e65a5729ae2d269b67c5c43595a297e6a72c9c946f764c5906077d30735b"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step1_add_sumsq.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step1_add_sumsq.log",
+      "sha256_before": "282c953ea503e7f003d460450dc72de4672fd54e33e81202cfdfe1490ef4fba9"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step2_fused_two_pass.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step2_fused_two_pass.log",
+      "sha256_before": "a55f9731b211d5f621543eb451e44225249e25cbb169606b8b633fd652451f8b"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step3_vector_policy.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step3_vector_policy.log",
+      "sha256_before": "5ceae8f74a70c2dde273158348b330c2ed3d2f430aaaa79fa1ba02677d40e980"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step4a_register_resident.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step4a_register_resident.log",
+      "sha256_before": "be47f2c75cfcf4ab40c9e21ab6fe5423ff1a7a138df0c60b21b06b5974043dc7"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step4b_shared_resident.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step4b_shared_resident.log",
+      "sha256_before": "197c32b29d7f40a51bff0a9281358f91e0ed5d2e8106b0dbfd88008aa5047635"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step4c_warp_rows.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step4c_warp_rows.log",
+      "sha256_before": "afe71e5fce94768f33336242acd8020919852544a0ead21ec4f02792de8eef48"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step4d_redundant_warps.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step4d_redundant_warps.log",
+      "sha256_before": "35723bef3b67fa6399eb3bc1e94e80606aca6fa53d4812f9e5197f8b2ce23428"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step4e_vector_resident.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step4e_vector_resident.log",
+      "sha256_before": "c6aebb53988572109cacfebc87bbe2137331526f851bf5868fb0ac30df434a8b"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step5_tma_pipeline.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step5_tma_pipeline.log",
+      "sha256_before": "a2c312ced576732dd7ef501b625a49d5ac4d0a70aa0826a9713e45d144ae1212"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step6_fp8_quant.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step6_fp8_quant.log",
+      "sha256_before": "0fa2e32d1aacd4439d1feadacb59a3fbb33c202b5ecec65dbb6cd98c84c5b54d"
+    },
+    {
+      "source": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\AddRMSNorm\\results\\build\\step7_norm_gemm.log",
+      "target": "C:\\Users\\LeAf\\Documents\\deepseek-harness\\cuda-ops\\tests\\AddRMSNorm\\results\\build\\step7_norm_gemm.log",
+      "sha256_before": "a599e02540e24e76c2de18a5b654cacbc3d590184392fea4de61428f1f68a456"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ cd /root/cuda_ops/FlashAttention
 source /root/cuda_ops/env.sh
 python prepare_register_p_async.py
 bash build.sh step4d_register_p_async
-flock -x /tmp/cuda_ops_gpu.lock python validate_register_p.py --stage step4d_register_p_async
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_register_p.py --stage step4d_register_p_async
 ```
 
 ## 8192完整prefill，d128，单头causal
@@ -25,4 +25,4 @@ flock -x /tmp/cuda_ops_gpu.lock python validate_register_p.py --stage step4d_reg
 | torch.float16 | 1.190912 | 17.383x | 7.535x |
 | torch.bfloat16 | 1.191808 | 16.418x | 7.529x |
 
-所有可运行阶段的原始样本、最大误差和安全检查位于父目录results。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。
+原始样本、最大误差和安全检查见 [测试结果](../../tests/FlashAttention/results/)。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。

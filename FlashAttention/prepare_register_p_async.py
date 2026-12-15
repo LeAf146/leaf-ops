@@ -1,3 +1,4 @@
+# 在寄存器 P attention 源码基础上生成 cp.async 双缓冲阶段及其访存检查。
 from pathlib import Path
 root=Path(__file__).resolve().parent
 source=(root/'step4c_register_p_mma/operator.cu').read_text()

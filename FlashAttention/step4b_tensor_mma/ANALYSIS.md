@@ -14,7 +14,7 @@
 cd /root/cuda_ops/FlashAttention
 source /root/cuda_ops/env.sh
 bash build.sh step4b_tensor_mma
-flock -x /tmp/cuda_ops_gpu.lock python validate_tensor.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_tensor.py
 ```
 
 ## 8192完整prefill，d128，单头causal
@@ -24,4 +24,4 @@ flock -x /tmp/cuda_ops_gpu.lock python validate_tensor.py
 | torch.float16 | 0.600064 | 34.498x | 17.723x |
 | torch.bfloat16 | 0.599040 | 32.663x | 18.371x |
 
-所有可运行阶段的原始样本、最大误差和安全检查位于父目录results。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。
+原始样本、最大误差和安全检查见 [测试结果](../../tests/FlashAttention/results/)。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。

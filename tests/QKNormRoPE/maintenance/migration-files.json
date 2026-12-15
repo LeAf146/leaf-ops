@@ -1,0 +1,377 @@
+[
+  {
+    "from": "QKNormRoPE\\benchmark_compile.py",
+    "to": "tests\\QKNormRoPE\\benchmark_compile.py",
+    "sha256": "34faaac1ba03bbc46712c8b46dbdd15a09dffbfa113c8a75f23fd0d4c300862d"
+  },
+  {
+    "from": "QKNormRoPE\\benchmark_grid.py",
+    "to": "tests\\QKNormRoPE\\benchmark_grid.py",
+    "sha256": "15b5416100553c1ed8669616a7aac0f5f24c7d2475640d40e1dcb7569d68e5dc"
+  },
+  {
+    "from": "QKNormRoPE\\benchmark_timings.py",
+    "to": "tests\\QKNormRoPE\\benchmark_timings.py",
+    "sha256": "bb8cb35370e747a1607a7e73597cafe8dd96d95d23fdaf89048bf47690fd7bf8"
+  },
+  {
+    "from": "QKNormRoPE\\debug_attention.py",
+    "to": "tests\\QKNormRoPE\\debug_attention.py",
+    "sha256": "354efd3792cea6ef075240d55f8b58542eee1cc41772838424fac9581d6967c1"
+  },
+  {
+    "from": "QKNormRoPE\\document_results.py",
+    "to": "tests\\QKNormRoPE\\document_results.py",
+    "sha256": "dc54edfe2fbdf897c9124de2811ec2f9ee66ddfcc87f31d525226097c5f2c415"
+  },
+  {
+    "from": "QKNormRoPE\\sanitizer_driver.cu",
+    "to": "tests\\QKNormRoPE\\sanitizer_driver.cu",
+    "sha256": "9b0cb79b9113e61ea701dccebe921c15e67976e491ca56555f15ecd69daaed27"
+  },
+  {
+    "from": "QKNormRoPE\\sanitizer_fusions.cu",
+    "to": "tests\\QKNormRoPE\\sanitizer_fusions.cu",
+    "sha256": "49691e13f05c51a3b587b470a9fc81b492b520a5fe248f41ef81625e566d17e4"
+  },
+  {
+    "from": "QKNormRoPE\\validate_cache_edges.py",
+    "to": "tests\\QKNormRoPE\\validate_cache_edges.py",
+    "sha256": "d88ef0a944435e203cdcb3edb100f026aa5828fc594eee48d078807af3265682"
+  },
+  {
+    "from": "QKNormRoPE\\validate_fusions.py",
+    "to": "tests\\QKNormRoPE\\validate_fusions.py",
+    "sha256": "8c14e3e39d0a82c668dd67c4155406c5d8a10853ec1f88f86a7ad4cc46f48768"
+  },
+  {
+    "from": "QKNormRoPE\\validate_inplace.py",
+    "to": "tests\\QKNormRoPE\\validate_inplace.py",
+    "sha256": "7187304c6ef04780a891ddd396b22e1260f60e3957f1a3ffda4e98345cae4263"
+  },
+  {
+    "from": "QKNormRoPE\\validate_pdl.py",
+    "to": "tests\\QKNormRoPE\\validate_pdl.py",
+    "sha256": "cd04bdaf1ad77fe6c4ce2af783095a0f706f7b5637021a9d5b8c1c73ffa97d8e"
+  },
+  {
+    "from": "QKNormRoPE\\validate_variants.py",
+    "to": "tests\\QKNormRoPE\\validate_variants.py",
+    "sha256": "9386d184e024612abaf771075e3ea7990447aadb64ab33c7f9cb30bf90c7a292"
+  },
+  {
+    "from": "QKNormRoPE\\validation.py",
+    "to": "tests\\QKNormRoPE\\validation.py",
+    "sha256": "9cddc80a8fbbb1e9499ce1deecd1547c7cdf6fcf1f4836ce644be1159f7341f1"
+  },
+  {
+    "from": "QKNormRoPE\\results\\base-validation.log",
+    "to": "tests\\QKNormRoPE\\results\\base-validation.log",
+    "sha256": "233956c66363f9b78d7a1374ed815e80d70afee7a8695a9dd2d2f426c04b705d"
+  },
+  {
+    "from": "QKNormRoPE\\results\\baseline-bitexact.json",
+    "to": "tests\\QKNormRoPE\\results\\baseline-bitexact.json",
+    "sha256": "9ece7c38dba45bca4e16e107c07c59916fef763557da2feb4cfbaaa059eed253"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step0_split_five-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step0_split_five-sm89.log",
+    "sha256": "f0cd87f81ae94e9ba3a3d3dbe439b0ae76625583127f0bfb0b2e0091f1dc0789"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step1_merged_two-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step1_merged_two-sm89.log",
+    "sha256": "68abdd8b820f026925132ebe0422883a1c0230987cd6c90850a5f5dd47bdfae5"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step2_block_fused-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step2_block_fused-sm89.log",
+    "sha256": "2b4b9bbd2e5c00711c06fd0c76dca431ee2aa19ff3a8f09018bde37799a7445d"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step3_warp_head-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step3_warp_head-sm89.log",
+    "sha256": "350c5cc49635e45f6bd45a465041ebce8b3425c370759cf80cecbb056c240724"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step4_layout_cache-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step4_layout_cache-sm89.log",
+    "sha256": "de1888cd51073550ec82d4b1870254a6cc303fc0639b8c53174636cfb6f82a28"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step5_grid_tuning-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step5_grid_tuning-sm89.log",
+    "sha256": "21445f941925f8e06431d6f89de7e4a5c4971b54851043d9600c4115e5e2ebc8"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step6_sm90_pdl-sm90a.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step6_sm90_pdl-sm90a.log",
+    "sha256": "843e150bc90adfd06b07cf0f7d49ad89271cc28a5ceb882e5d0b79e0af7e702c"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step7_variants-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step7_variants-sm89.log",
+    "sha256": "995878ad7cd2d7f71cbc38a26a06315e18bb3f58c78ad6df6c66726665cbd14c"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step8_projection_epilogue-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step8_projection_epilogue-sm89.log",
+    "sha256": "5eeca9f9878501727f1ddaebd596798813ff4e665314e3b1bbe6f5d77a5d3087"
+  },
+  {
+    "from": "QKNormRoPE\\results\\build-step9_attention_prologue-sm89.log",
+    "to": "tests\\QKNormRoPE\\results\\build-step9_attention_prologue-sm89.log",
+    "sha256": "b7f6a15c603aeb825fea432249382afd32da8d9af44c7b99c20623a62e4f427e"
+  },
+  {
+    "from": "QKNormRoPE\\results\\cache-model-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\cache-model-validation.json",
+    "sha256": "f22bf2d8c4bc6c0dd86ee7fbcb31bf89db1ba822e02c2cb6b14fff3cf0758b3f"
+  },
+  {
+    "from": "QKNormRoPE\\results\\compile-comparison.json",
+    "to": "tests\\QKNormRoPE\\results\\compile-comparison.json",
+    "sha256": "2aefc9adc1c67242abf483286f81c91108a875284f96b2a995b740286087f20e"
+  },
+  {
+    "from": "QKNormRoPE\\results\\compile-comparison.log",
+    "to": "tests\\QKNormRoPE\\results\\compile-comparison.log",
+    "sha256": "af421fcfd7edea0e5b0d794e386ee873b662e5cefcc2c97192ad9abd270a91d3"
+  },
+  {
+    "from": "QKNormRoPE\\results\\final-fusions.log",
+    "to": "tests\\QKNormRoPE\\results\\final-fusions.log",
+    "sha256": "691b17db923913cee0ce10b1a7f8d0cb76b8237ac17af3f4c0725436a5289277"
+  },
+  {
+    "from": "QKNormRoPE\\results\\final-validation.log",
+    "to": "tests\\QKNormRoPE\\results\\final-validation.log",
+    "sha256": "233956c66363f9b78d7a1374ed815e80d70afee7a8695a9dd2d2f426c04b705d"
+  },
+  {
+    "from": "QKNormRoPE\\results\\fusion-sanitizer-initcheck.log",
+    "to": "tests\\QKNormRoPE\\results\\fusion-sanitizer-initcheck.log",
+    "sha256": "e1a3d8c0c2ab2237ef3830a13de4501ea490772ce62c3ef64e998daafee9a656"
+  },
+  {
+    "from": "QKNormRoPE\\results\\fusion-sanitizer-memcheck.log",
+    "to": "tests\\QKNormRoPE\\results\\fusion-sanitizer-memcheck.log",
+    "sha256": "e1a3d8c0c2ab2237ef3830a13de4501ea490772ce62c3ef64e998daafee9a656"
+  },
+  {
+    "from": "QKNormRoPE\\results\\fusion-sanitizer-racecheck.log",
+    "to": "tests\\QKNormRoPE\\results\\fusion-sanitizer-racecheck.log",
+    "sha256": "2aeec36726286405f7d7b3852e32641afa4752004f1da320ffa1ed7e4812c461"
+  },
+  {
+    "from": "QKNormRoPE\\results\\fusion-sanitizer-synccheck.log",
+    "to": "tests\\QKNormRoPE\\results\\fusion-sanitizer-synccheck.log",
+    "sha256": "e1a3d8c0c2ab2237ef3830a13de4501ea490772ce62c3ef64e998daafee9a656"
+  },
+  {
+    "from": "QKNormRoPE\\results\\fusion-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\fusion-validation.json",
+    "sha256": "4b6f9d198b896bd750d43117d27ca5bcda1dd55abd3c7b529ca7195278fa7e51"
+  },
+  {
+    "from": "QKNormRoPE\\results\\fusion-validation.log",
+    "to": "tests\\QKNormRoPE\\results\\fusion-validation.log",
+    "sha256": "691b17db923913cee0ce10b1a7f8d0cb76b8237ac17af3f4c0725436a5289277"
+  },
+  {
+    "from": "QKNormRoPE\\results\\grid-tuning.json",
+    "to": "tests\\QKNormRoPE\\results\\grid-tuning.json",
+    "sha256": "a66cffc28ac05d7563b4bfe12541bbb005e993fc0dd685618a17427612b71eec"
+  },
+  {
+    "from": "QKNormRoPE\\results\\grid-tuning.log",
+    "to": "tests\\QKNormRoPE\\results\\grid-tuning.log",
+    "sha256": "24ae5b1f6833924ed398e5a3aa199bf61327a8512d12e15f0333b463442079e2"
+  },
+  {
+    "from": "QKNormRoPE\\results\\inplace-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\inplace-validation.json",
+    "sha256": "7eb14b90cb1f6f1e585b04fd0e053df066fcc827d622580b11477a24651e9257"
+  },
+  {
+    "from": "QKNormRoPE\\results\\inplace-validation.log",
+    "to": "tests\\QKNormRoPE\\results\\inplace-validation.log",
+    "sha256": "d607e05606f800d2bcee70cdc5068cbba76261923daf935b8cb9e63416ff2874"
+  },
+  {
+    "from": "QKNormRoPE\\results\\invalid-cache.json",
+    "to": "tests\\QKNormRoPE\\results\\invalid-cache.json",
+    "sha256": "6507f7702eda0ecbe43517f3ba270d9b50a13e7d788113d802abdf7a52e1e36a"
+  },
+  {
+    "from": "QKNormRoPE\\results\\invalid-cache.log",
+    "to": "tests\\QKNormRoPE\\results\\invalid-cache.log",
+    "sha256": "21a3e74e4c3ba6b5f13b7ca151ddd3f43242f7ceb4a75bd34d7666494a771d7d"
+  },
+  {
+    "from": "QKNormRoPE\\results\\model-variant-validation.log",
+    "to": "tests\\QKNormRoPE\\results\\model-variant-validation.log",
+    "sha256": "698db2cf5f15d3396d74599b6495849a658d715f3313254e68329aad17993a37"
+  },
+  {
+    "from": "QKNormRoPE\\results\\pdl-sass.txt",
+    "to": "tests\\QKNormRoPE\\results\\pdl-sass.txt",
+    "sha256": "2ea680bd7bafc0cbd6dec15f786c503a6a608c29b4f69d3b377e0630aacb5e19"
+  },
+  {
+    "from": "QKNormRoPE\\results\\sanitizer-initcheck.log",
+    "to": "tests\\QKNormRoPE\\results\\sanitizer-initcheck.log",
+    "sha256": "7dd0ba61c8bc1a75bcb29d10dae7c66557f25b9babfbbffb1a3878754d3122fe"
+  },
+  {
+    "from": "QKNormRoPE\\results\\sanitizer-memcheck.log",
+    "to": "tests\\QKNormRoPE\\results\\sanitizer-memcheck.log",
+    "sha256": "7dd0ba61c8bc1a75bcb29d10dae7c66557f25b9babfbbffb1a3878754d3122fe"
+  },
+  {
+    "from": "QKNormRoPE\\results\\sanitizer-racecheck.log",
+    "to": "tests\\QKNormRoPE\\results\\sanitizer-racecheck.log",
+    "sha256": "a3a62859050b76b2834bfba89316813800d4bafe0fade29ff8049e6645884c5f"
+  },
+  {
+    "from": "QKNormRoPE\\results\\sanitizer-synccheck.log",
+    "to": "tests\\QKNormRoPE\\results\\sanitizer-synccheck.log",
+    "sha256": "7dd0ba61c8bc1a75bcb29d10dae7c66557f25b9babfbbffb1a3878754d3122fe"
+  },
+  {
+    "from": "QKNormRoPE\\results\\sanitizer_driver",
+    "to": "tests\\QKNormRoPE\\results\\sanitizer_driver",
+    "sha256": "8b03060ca10c7160ab28e4a3e81b4f551d053f06d55f45c7630d7bf37a2b7fff"
+  },
+  {
+    "from": "QKNormRoPE\\results\\sanitizer_fusions",
+    "to": "tests\\QKNormRoPE\\results\\sanitizer_fusions",
+    "sha256": "f5e4826972ec1eabfd96d28a657eb60c0c138f65dbd46bdbdd92bd01a3b41d73"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step0_split_five-timings.json",
+    "to": "tests\\QKNormRoPE\\results\\step0_split_five-timings.json",
+    "sha256": "feaf55a3a10f0250442f787fedf0540f5d5edf397712ddeb921b9c065b9878cf"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step0_split_five-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\step0_split_five-validation.json",
+    "sha256": "b5bd3d2d36c4db0fdd029346e2efff4a804accadf153cf9f19c4d28d6c2c43f7"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step1_merged_two-timings.json",
+    "to": "tests\\QKNormRoPE\\results\\step1_merged_two-timings.json",
+    "sha256": "fd98202b668fb8b6793cb151bca71c1ef2f50e0f5c1c41a56884a81164e8da3a"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step1_merged_two-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\step1_merged_two-validation.json",
+    "sha256": "2a90bb5c6d1e3ca0688f59f56a5cc54e2f18834efe1be1c72b7706d296e5f004"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step2_block_fused-timings.json",
+    "to": "tests\\QKNormRoPE\\results\\step2_block_fused-timings.json",
+    "sha256": "f1f2d919e5d15b86046697e7c9ab30ccb98ddffafdadc210019dd00b402f641b"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step2_block_fused-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\step2_block_fused-validation.json",
+    "sha256": "ba7e378eee62fa6d785782f7fe5dd1ff15a889f652fb60054d0e18e424802f61"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step3_warp_head-timings.json",
+    "to": "tests\\QKNormRoPE\\results\\step3_warp_head-timings.json",
+    "sha256": "440fde283cbd82e90c4d81aa85b97a8410f2a330061fd6acecb1b93ade7069f1"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step3_warp_head-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\step3_warp_head-validation.json",
+    "sha256": "2d51df4aa26e3ed014a130b16ba1a2917a6276020279576d066a7db239336687"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step4_layout_cache-timings.json",
+    "to": "tests\\QKNormRoPE\\results\\step4_layout_cache-timings.json",
+    "sha256": "d19e9015eaa3b0804d08e861d1525dbb1906c671daf59219d05952c8359f2a7b"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step4_layout_cache-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\step4_layout_cache-validation.json",
+    "sha256": "1676b0e498aa733e9eadeede3c6f72a8499504956cd37d54753a238417af4671"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step5_grid_tuning-timings.json",
+    "to": "tests\\QKNormRoPE\\results\\step5_grid_tuning-timings.json",
+    "sha256": "16c8128b71f1909a3dd20c22aab37dec8cc1d120603add4f45ee6ff903f8cf2a"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step5_grid_tuning-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\step5_grid_tuning-validation.json",
+    "sha256": "d62bde99eb9a12cd96e33955ef5d3b501e9d999a296cb55ed0f8275202e6aedc"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step7_variants-timings.json",
+    "to": "tests\\QKNormRoPE\\results\\step7_variants-timings.json",
+    "sha256": "d83d3e5a4cfb2999e2c30e4a92e104058b456faa0e8f7a11e39af4da826fdd41"
+  },
+  {
+    "from": "QKNormRoPE\\results\\step7_variants-validation.json",
+    "to": "tests\\QKNormRoPE\\results\\step7_variants-validation.json",
+    "sha256": "f8d84c8652a66d9c1bbca032af29de48208b15f44396f288820eac65fbbcb416"
+  },
+  {
+    "from": "QKNormRoPE\\results\\timings.json",
+    "to": "tests\\QKNormRoPE\\results\\timings.json",
+    "sha256": "a310bd24804a5185515d07cd34fcb674cd1af5c95d7b60f468132449cea616f0"
+  },
+  {
+    "from": "QKNormRoPE\\results\\timings.log",
+    "to": "tests\\QKNormRoPE\\results\\timings.log",
+    "sha256": "259f9d73a107f0a4ff1db8dce3aa852c61839df0ff022adb578e8c57de92a132"
+  },
+  {
+    "from": "QKNormRoPE\\results\\warp-sass.txt",
+    "to": "tests\\QKNormRoPE\\results\\warp-sass.txt",
+    "sha256": "1e6c5344465d5996872211280879de0a9bebf4edee2e19894755ad0718649548"
+  },
+  {
+    "from": "QKNormRoPE\\__pycache__\\dispatch.cpython-312.pyc",
+    "to": "tests\\QKNormRoPE\\maintenance\\python-cache\\__pycache__\\dispatch.cpython-312.pyc",
+    "sha256": "8dde0f97347c60c9657d82b1a698eb50ca82c104d9354cc9f276d284cddcb26f"
+  },
+  {
+    "from": "QKNormRoPE\\__pycache__\\validate_fusions.cpython-312.pyc",
+    "to": "tests\\QKNormRoPE\\maintenance\\python-cache\\__pycache__\\validate_fusions.cpython-312.pyc",
+    "sha256": "3794403c71cc5650bc758df7704129261aa4f9b473f222e2060a6168390c7fe8"
+  },
+  {
+    "from": "QKNormRoPE\\__pycache__\\validation.cpython-312.pyc",
+    "to": "tests\\QKNormRoPE\\maintenance\\python-cache\\__pycache__\\validation.cpython-312.pyc",
+    "sha256": "2e96636e0b315947b653f6f3c9fea16fdc2ef41a94eb036f83a77b4515c6296d"
+  },
+  {
+    "from": "QKNormRoPE\\step10_compile_comparison\\__pycache__\\operator.cpython-312.pyc",
+    "to": "tests\\QKNormRoPE\\maintenance\\python-cache\\step10_compile_comparison\\__pycache__\\operator.cpython-312.pyc",
+    "sha256": "d4e28867d5724832a9751f7d6e177fb0809ef02ad1ba1ab0d08097475f78f3d3"
+  },
+  {
+    "from": "QKNormRoPE\\SYNC_MANIFEST.json",
+    "to": "tests\\QKNormRoPE\\maintenance\\SYNC_MANIFEST.json",
+    "sha256": "b5ba782079f8810ec3882b479f5c2239c7acfc39200d2a2f6d9376b3171cab36"
+  },
+  {
+    "from": "QKNormRoPE\\COVERAGE.md",
+    "to": "tests\\QKNormRoPE\\maintenance\\documents-before-merge\\COVERAGE.md",
+    "sha256": "092ad13def0dafabcd58c27f18100a2429d076009e1bbb87dfd50e2ae2ee5ee6"
+  },
+  {
+    "from": "QKNormRoPE\\IMPLEMENTATION.md",
+    "to": "tests\\QKNormRoPE\\maintenance\\documents-before-merge\\IMPLEMENTATION.md",
+    "sha256": "3fbb2adc89d483741aa13037e8279b33290a45e06a92c0fd2ca3dce458351fbd"
+  },
+  {
+    "from": "QKNormRoPE\\STATUS.md",
+    "to": "tests\\QKNormRoPE\\maintenance\\documents-before-merge\\STATUS.md",
+    "sha256": "c04c2707ba8aa23ccfecce248a3ee21de4a7dfeb424ea4ac876161b4af85c919"
+  }
+]

@@ -1,3 +1,4 @@
+# 生成同时搬运矩阵与两侧缩放因子的 Hopper 四路 TMA GEMM 本地头文件和运行程序。
 from pathlib import Path
 root=Path(__file__).resolve().parent;stage=root/'step18_hopper_four_tma';stage.mkdir(exist_ok=True)
 name='sm90_mma_tma_gmma_ss_warpspecialized_fp8_blockwise_scaling.hpp'

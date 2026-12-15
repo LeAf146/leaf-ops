@@ -1,0 +1,372 @@
+[
+  {
+    "source": "SiluAndMul\\benchmark_advanced.py",
+    "target": "tests\\SiluAndMul\\benchmark_advanced.py",
+    "sha256": "f14e55c53ce11a72e9ab4fda2bc7129a35482bd71cce1f449347abaf287a1bd0"
+  },
+  {
+    "source": "SiluAndMul\\benchmark_split.py",
+    "target": "tests\\SiluAndMul\\benchmark_split.py",
+    "sha256": "ff5edb1276b2ac28de5e94a738f6779ea792c231846db41063430f041b0a91e5"
+  },
+  {
+    "source": "SiluAndMul\\document_results.py",
+    "target": "tests\\SiluAndMul\\document_results.py",
+    "sha256": "45f7159d624f3a12c327f4342fbac0da28e2e716a18a7fa5a6dd457e6dbeec2a"
+  },
+  {
+    "source": "SiluAndMul\\sanitizer_driver.cu",
+    "target": "tests\\SiluAndMul\\sanitizer_driver.cu",
+    "sha256": "0d68824c8358ef232d73020d98558070edb8bb70bd8723f2887c4976f3aa1010"
+  },
+  {
+    "source": "SiluAndMul\\sanitizer_gemm.cu",
+    "target": "tests\\SiluAndMul\\sanitizer_gemm.cu",
+    "sha256": "32e4f881697f5eafab31b76fb527ad451d27cce3456187678dd3d91b7538e0ac"
+  },
+  {
+    "source": "SiluAndMul\\validate_contracts.py",
+    "target": "tests\\SiluAndMul\\validate_contracts.py",
+    "sha256": "0b701685c3797992904bb90e27c1482b26e145a776271cefbe5fbb8dc8cc3946"
+  },
+  {
+    "source": "SiluAndMul\\validate_extra.py",
+    "target": "tests\\SiluAndMul\\validate_extra.py",
+    "sha256": "3136777b8b3ec1451dbc92869aedc0396ad7e87267a714ed70375f31130de6c2"
+  },
+  {
+    "source": "SiluAndMul\\validate_gemm.py",
+    "target": "tests\\SiluAndMul\\validate_gemm.py",
+    "sha256": "03e9ba8bd1b7b9b200584c3cce3ceffeb7fe5cd413185f05a8ad87e3fd151f7f"
+  },
+  {
+    "source": "SiluAndMul\\validate_quant.py",
+    "target": "tests\\SiluAndMul\\validate_quant.py",
+    "sha256": "e665ab6f050690848627e00bacf393b9268b814b93d3eee1d5d68ddb90372ac4"
+  },
+  {
+    "source": "SiluAndMul\\validate_quant_gemm.py",
+    "target": "tests\\SiluAndMul\\validate_quant_gemm.py",
+    "sha256": "a7b29b0261bfbc395e88155cd04bdc7f79d58f94d7b989d1618bd5c56799d323"
+  },
+  {
+    "source": "SiluAndMul\\validate_sm100.py",
+    "target": "tests\\SiluAndMul\\validate_sm100.py",
+    "sha256": "df2fe11759e140255b86d88d14c1a67b82553fbbe59ff4f6c6e8cbba0c0293c2"
+  },
+  {
+    "source": "SiluAndMul\\validation.py",
+    "target": "tests\\SiluAndMul\\validation.py",
+    "sha256": "43204c9b7c617fa88355cb83c23b8e3aa7bc3c04bdcfd12c3501c6b9d9987807"
+  },
+  {
+    "source": "SiluAndMul\\results\\advanced-timings.json",
+    "target": "tests\\SiluAndMul\\results\\advanced-timings.json",
+    "sha256": "ec97717101ec6d64e7be6a9396d348ef3dbaf1fc49aa285604bf006c7ff4cd37"
+  },
+  {
+    "source": "SiluAndMul\\results\\advanced-timings.log",
+    "target": "tests\\SiluAndMul\\results\\advanced-timings.log",
+    "sha256": "99d053658414349cb33bd2e954028d6086a1bc4fc0e92dec59f817a205b0d609"
+  },
+  {
+    "source": "SiluAndMul\\results\\contracts.log",
+    "target": "tests\\SiluAndMul\\results\\contracts.log",
+    "sha256": "438ab9798e14b1d5ae5df9725cec94f3d55d382174bb7e4fc1ae9f7b53badd4d"
+  },
+  {
+    "source": "SiluAndMul\\results\\extra-contracts.log",
+    "target": "tests\\SiluAndMul\\results\\extra-contracts.log",
+    "sha256": "432cfc25e78d5444ae0bff69e579c98ea415591bef6e15ee254d1ab6e1e899cf"
+  },
+  {
+    "source": "SiluAndMul\\results\\final-validation.log",
+    "target": "tests\\SiluAndMul\\results\\final-validation.log",
+    "sha256": "f6c39e0b4b63964018c26595326ab726d112d74393f7c781f4429c646d40b8f5"
+  },
+  {
+    "source": "SiluAndMul\\results\\fusion-sanitizer-initcheck.log",
+    "target": "tests\\SiluAndMul\\results\\fusion-sanitizer-initcheck.log",
+    "sha256": "1d2a534e04f5a69f5030ad1ec162613d6ad7c69b4730dd08c57a9af1f5ba65c4"
+  },
+  {
+    "source": "SiluAndMul\\results\\fusion-sanitizer-memcheck.log",
+    "target": "tests\\SiluAndMul\\results\\fusion-sanitizer-memcheck.log",
+    "sha256": "1d2a534e04f5a69f5030ad1ec162613d6ad7c69b4730dd08c57a9af1f5ba65c4"
+  },
+  {
+    "source": "SiluAndMul\\results\\fusion-sanitizer-racecheck.log",
+    "target": "tests\\SiluAndMul\\results\\fusion-sanitizer-racecheck.log",
+    "sha256": "a0dbb322736a8f9f0a9065095dcaea1d0fa64952d3865211ef2c0c225366aadc"
+  },
+  {
+    "source": "SiluAndMul\\results\\fusion-sanitizer-synccheck.log",
+    "target": "tests\\SiluAndMul\\results\\fusion-sanitizer-synccheck.log",
+    "sha256": "1d2a534e04f5a69f5030ad1ec162613d6ad7c69b4730dd08c57a9af1f5ba65c4"
+  },
+  {
+    "source": "SiluAndMul\\results\\gemm-validation.json",
+    "target": "tests\\SiluAndMul\\results\\gemm-validation.json",
+    "sha256": "830c14d28cc6adef82c133d427aafe81c1347a1f79722ce81ec53aaafcdb88f8"
+  },
+  {
+    "source": "SiluAndMul\\results\\gemm-validation.log",
+    "target": "tests\\SiluAndMul\\results\\gemm-validation.log",
+    "sha256": "ea653a711103a76cbfd7e2cca4e8d0595916c9b8b5964c5590862e14490cc9fb"
+  },
+  {
+    "source": "SiluAndMul\\results\\model-variants.log",
+    "target": "tests\\SiluAndMul\\results\\model-variants.log",
+    "sha256": "032d979e6b3d3d214edcfa1101da86767ceae59bb10a1d9ca58ea384658eb074"
+  },
+  {
+    "source": "SiluAndMul\\results\\native-sanitizer-initcheck.log",
+    "target": "tests\\SiluAndMul\\results\\native-sanitizer-initcheck.log",
+    "sha256": "6f47ecd72444aa919a8262cb59c9cafea78ba5d35ba73396a779c8319341aebe"
+  },
+  {
+    "source": "SiluAndMul\\results\\native-sanitizer-memcheck.log",
+    "target": "tests\\SiluAndMul\\results\\native-sanitizer-memcheck.log",
+    "sha256": "6f47ecd72444aa919a8262cb59c9cafea78ba5d35ba73396a779c8319341aebe"
+  },
+  {
+    "source": "SiluAndMul\\results\\native-sanitizer-racecheck.log",
+    "target": "tests\\SiluAndMul\\results\\native-sanitizer-racecheck.log",
+    "sha256": "eebd6aa381e5b385c4f24cb398248629f9049442ffaa2997c75801e4524445ad"
+  },
+  {
+    "source": "SiluAndMul\\results\\native-sanitizer-synccheck.log",
+    "target": "tests\\SiluAndMul\\results\\native-sanitizer-synccheck.log",
+    "sha256": "6f47ecd72444aa919a8262cb59c9cafea78ba5d35ba73396a779c8319341aebe"
+  },
+  {
+    "source": "SiluAndMul\\results\\quant-gemm-timings.json",
+    "target": "tests\\SiluAndMul\\results\\quant-gemm-timings.json",
+    "sha256": "c93f01c46c46b23aa290c5cba3c3a586fb42ab943ecc817ccb12a75e3b065297"
+  },
+  {
+    "source": "SiluAndMul\\results\\quant-gemm-validation.json",
+    "target": "tests\\SiluAndMul\\results\\quant-gemm-validation.json",
+    "sha256": "624ce95dddb553b8d13b6d7bc7a7b34a0a1bf7a6f442df9e800e7e8793e7669b"
+  },
+  {
+    "source": "SiluAndMul\\results\\quant-gemm.log",
+    "target": "tests\\SiluAndMul\\results\\quant-gemm.log",
+    "sha256": "ec0942989e851f787e154c0e8b391a18a6d0cc3d047ad4b9e40eb94b50348bf0"
+  },
+  {
+    "source": "SiluAndMul\\results\\quant-validation.json",
+    "target": "tests\\SiluAndMul\\results\\quant-validation.json",
+    "sha256": "65f16e76251de0c692b09b77b3645fa1716be3c5548414a8a3cd6522a03af149"
+  },
+  {
+    "source": "SiluAndMul\\results\\quant-validation.log",
+    "target": "tests\\SiluAndMul\\results\\quant-validation.log",
+    "sha256": "a4589a4ad7f18ac12cf9e376cb3d84ac1bf03156549a20fe554108d45b4d41e7"
+  },
+  {
+    "source": "SiluAndMul\\results\\sanitizer_driver",
+    "target": "tests\\SiluAndMul\\results\\sanitizer_driver",
+    "sha256": "3158321718d26f08fdac723e24412bde02542595e9ba4422d22d4a7502982c7a"
+  },
+  {
+    "source": "SiluAndMul\\results\\sanitizer_gemm",
+    "target": "tests\\SiluAndMul\\results\\sanitizer_gemm",
+    "sha256": "9534486e77dc76115fc4e9bb8b5c37c78f46befa9c0e519a932caa1c337a64c2"
+  },
+  {
+    "source": "SiluAndMul\\results\\split-activation-timings.json",
+    "target": "tests\\SiluAndMul\\results\\split-activation-timings.json",
+    "sha256": "9c485b398cb2239242c9446b2c4c110582ef4479e2e9d08aa1ac7bdf636eb86f"
+  },
+  {
+    "source": "SiluAndMul\\results\\split-activation.log",
+    "target": "tests\\SiluAndMul\\results\\split-activation.log",
+    "sha256": "edecd35688a399594c3f8719fe5287868791d22531fc2ce761e1b79755cd4660"
+  },
+  {
+    "source": "SiluAndMul\\results\\step00_two_kernel-correctness.json",
+    "target": "tests\\SiluAndMul\\results\\step00_two_kernel-correctness.json",
+    "sha256": "b0525db0712740658527136c262d4b6e77875d14de9f684e56b3cec7620a34fd"
+  },
+  {
+    "source": "SiluAndMul\\results\\step00_two_kernel-timings.json",
+    "target": "tests\\SiluAndMul\\results\\step00_two_kernel-timings.json",
+    "sha256": "c6b08df66d57f5aa4c2e0376d8e09260194d2b481984774091fb7240cfe4540e"
+  },
+  {
+    "source": "SiluAndMul\\results\\step01_scalar_fused-correctness.json",
+    "target": "tests\\SiluAndMul\\results\\step01_scalar_fused-correctness.json",
+    "sha256": "8a7848db4563917dbef57a7382ec4f6518c595851cbb959c49d43ae9cde9df61"
+  },
+  {
+    "source": "SiluAndMul\\results\\step01_scalar_fused-timings.json",
+    "target": "tests\\SiluAndMul\\results\\step01_scalar_fused-timings.json",
+    "sha256": "f787a157ead19f7ef660569a61e1505e6ae38b4ba2ea0b8c9ddad5e3c1072ba8"
+  },
+  {
+    "source": "SiluAndMul\\results\\step02_vector128-correctness.json",
+    "target": "tests\\SiluAndMul\\results\\step02_vector128-correctness.json",
+    "sha256": "7e875a9365dde68a971b8a8cad04b3a5a39b48a2932566470e1df89e508aae4c"
+  },
+  {
+    "source": "SiluAndMul\\results\\step02_vector128-timings.json",
+    "target": "tests\\SiluAndMul\\results\\step02_vector128-timings.json",
+    "sha256": "cca5156cd86b63035c194acdb7c35a0ba3e834e819d5cdabcfed8ecafa7aa37f"
+  },
+  {
+    "source": "SiluAndMul\\results\\step03_row_alignment-correctness.json",
+    "target": "tests\\SiluAndMul\\results\\step03_row_alignment-correctness.json",
+    "sha256": "b2abecd2a228abc42f9d723d71ed55cc53d89756ca10d4470e038bb81c9a8255"
+  },
+  {
+    "source": "SiluAndMul\\results\\step03_row_alignment-timings.json",
+    "target": "tests\\SiluAndMul\\results\\step03_row_alignment-timings.json",
+    "sha256": "1fcba789af58f1ac9c620597387695906069ad8b16565c801c96e332681a21fe"
+  },
+  {
+    "source": "SiluAndMul\\results\\step05_row_split-correctness.json",
+    "target": "tests\\SiluAndMul\\results\\step05_row_split-correctness.json",
+    "sha256": "aed5051d860fc7f422ce8d81f2f203978c05f7e228e04fab26eca9c4308d8376"
+  },
+  {
+    "source": "SiluAndMul\\results\\step05_row_split-timings.json",
+    "target": "tests\\SiluAndMul\\results\\step05_row_split-timings.json",
+    "sha256": "dfc1bb92e19648f54b8d7b3c7066f6d1c07b030f47c40302587f6364bb4cb042"
+  },
+  {
+    "source": "SiluAndMul\\results\\step06_model_variants-correctness.json",
+    "target": "tests\\SiluAndMul\\results\\step06_model_variants-correctness.json",
+    "sha256": "9fbbcf73d49f37402824cbd69b9edb6be97dc135c4687ddb942f215e8f0868cb"
+  },
+  {
+    "source": "SiluAndMul\\results\\step06_model_variants-timings.json",
+    "target": "tests\\SiluAndMul\\results\\step06_model_variants-timings.json",
+    "sha256": "ad49ee0936e709764a8234da704bebc1e46b3f3cb6901751985c40faff699bf1"
+  },
+  {
+    "source": "SiluAndMul\\results\\torch-bitexact.json",
+    "target": "tests\\SiluAndMul\\results\\torch-bitexact.json",
+    "sha256": "fe767906f0040202cb47128a0bb6c7d0848e680ca60ca59a7cc6b864a99936d8"
+  },
+  {
+    "source": "SiluAndMul\\results\\validation.log",
+    "target": "tests\\SiluAndMul\\results\\validation.log",
+    "sha256": "f6c39e0b4b63964018c26595326ab726d112d74393f7c781f4429c646d40b8f5"
+  },
+  {
+    "source": "SiluAndMul\\results\\vector256-sass.txt",
+    "target": "tests\\SiluAndMul\\results\\vector256-sass.txt",
+    "sha256": "60077b13848e99fb402eb6457cfa434787bd0fcfb525614862026a5d273855d1"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step00_two_kernel.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step00_two_kernel.log",
+    "sha256": "bddb8b4196bcb928e2936d4eee74eb5c9f749d96078370bfe784ee1b30831b9c"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step01_scalar_fused.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step01_scalar_fused.log",
+    "sha256": "82b9bf5f073f181258f058ce8b222e31d7109cd9a38d3362645b3cace5585433"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step02_vector128.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step02_vector128.log",
+    "sha256": "fbddae4b6aa50bb6078a7e5bd84138997671f64807332181877ffbce8d8942a6"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step03_row_alignment.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step03_row_alignment.log",
+    "sha256": "9da1f70c5955144cb9110dcb317ba14fe017c1d5d0d96078e6989268adaa4020"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step04_vector256.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step04_vector256.log",
+    "sha256": "4f12f533f799951d7a4451fc76b59b2d00098072a03f894126b126d08a215f8d"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step05_row_split.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step05_row_split.log",
+    "sha256": "48a9c7ec904fd20d23e55de34ee758d45c15a4ad6a8fef54f59483a4d7c124f5"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step06_model_variants.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step06_model_variants.log",
+    "sha256": "441f3d0fce243487cc9e6ec36f5a662665ba598c225dc8b19b995064c7984418"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step07_fp8_quant.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step07_fp8_quant.log",
+    "sha256": "867fb7751bca24ac93cd2f3ea09021208631ed3e903b2f112716e9d5f0d742e8"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step08_four_stage_quant.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step08_four_stage_quant.log",
+    "sha256": "8163feab49ac4f0bf5c549ca5156e4f2ea8fbc1285bd793b47d8ef2bfc58a248"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step09_gemm_epilogue.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step09_gemm_epilogue.log",
+    "sha256": "2ccd9c01e06d4f78ad4d5997c4677373896c8b60372018826025514bd72370f9"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step10_weight_interleave.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step10_weight_interleave.log",
+    "sha256": "e4da8e89af3d1ebf00ea891064f439f0c64bf79ef03ec757438cafe14488b839"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step11_moe_gemm.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step11_moe_gemm.log",
+    "sha256": "8032eaf0364346b52d33d9e2eb0d5d904939da35fe23d4329a296f5ec5f4872d"
+  },
+  {
+    "source": "SiluAndMul\\results\\build\\step12_quant_gemm.log",
+    "target": "tests\\SiluAndMul\\results\\build\\step12_quant_gemm.log",
+    "sha256": "211bba12abe3dc66397ac120775cbf95417701493b088e46904a1c459901a688"
+  },
+  {
+    "source": "SiluAndMul\\__pycache__\\benchmark_advanced.cpython-312.pyc",
+    "target": "tests\\SiluAndMul\\maintenance\\python-cache\\__pycache__\\benchmark_advanced.cpython-312.pyc",
+    "sha256": "90f26ba3d11d525c473fd190cd9d3031a8c40a7cb88ed55d9c6554b476e0bf27"
+  },
+  {
+    "source": "SiluAndMul\\__pycache__\\dispatch.cpython-312.pyc",
+    "target": "tests\\SiluAndMul\\maintenance\\python-cache\\__pycache__\\dispatch.cpython-312.pyc",
+    "sha256": "1ab79c3ce20918bb42e1b7288814f375ff0a7022099b41789ade41c695d888d9"
+  },
+  {
+    "source": "SiluAndMul\\__pycache__\\validate_quant.cpython-312.pyc",
+    "target": "tests\\SiluAndMul\\maintenance\\python-cache\\__pycache__\\validate_quant.cpython-312.pyc",
+    "sha256": "f0d38a2f00a32f08c70e89cbfd52637e19f772b554ebd503804ca19349711eb5"
+  },
+  {
+    "source": "SiluAndMul\\__pycache__\\validation.cpython-312.pyc",
+    "target": "tests\\SiluAndMul\\maintenance\\python-cache\\__pycache__\\validation.cpython-312.pyc",
+    "sha256": "db762763dbbd6a557f737c25aee7a8c089b569c99bb294da7b8019878796ac90"
+  },
+  {
+    "source": "SiluAndMul\\step13_compile_comparison\\__pycache__\\kernel.cpython-312.pyc",
+    "target": "tests\\SiluAndMul\\maintenance\\python-cache\\step13_compile_comparison\\__pycache__\\kernel.cpython-312.pyc",
+    "sha256": "9c090c5040efc074f1f24357069f7ea58d4a35eb50c364c8d026391d2e7ad500"
+  },
+  {
+    "source": "SiluAndMul\\COVERAGE.md",
+    "target": "tests\\SiluAndMul\\maintenance\\documents-before-merge\\COVERAGE.md",
+    "sha256": "643eca18ec0a5b446b85339b2c33a38c9101a3c5816505a1d004e4952ccf77e9"
+  },
+  {
+    "source": "SiluAndMul\\IMPLEMENTATION.md",
+    "target": "tests\\SiluAndMul\\maintenance\\documents-before-merge\\IMPLEMENTATION.md",
+    "sha256": "63e5b79afd482a3679ff50be8e3451a60101608dfb9b13c01b7ee7ea7f56e93f"
+  },
+  {
+    "source": "SiluAndMul\\STATUS.md",
+    "target": "tests\\SiluAndMul\\maintenance\\documents-before-merge\\STATUS.md",
+    "sha256": "bc937eaaaa15c123de12265c165be83dee9c33a3173f1f2e4435e3b436f1944d"
+  },
+  {
+    "source": "SiluAndMul\\SYNC_MANIFEST.json",
+    "target": "tests\\SiluAndMul\\maintenance\\SYNC_MANIFEST.json",
+    "sha256": "572ec3fb906492525af134f53ea3ba56a410da4ad125fec4d7523ebf40e5365d"
+  }
+]

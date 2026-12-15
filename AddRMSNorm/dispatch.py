@@ -2,7 +2,10 @@
 import ctypes
 from functools import lru_cache
 import torch
-from validation import load,invoke
+try:
+    from .runtime import load, invoke
+except ImportError:  # Direct script / PYTHONPATH=AddRMSNorm usage.
+    from runtime import load, invoke
 
 @lru_cache(None)
 def _loaded(stage):return load(stage)

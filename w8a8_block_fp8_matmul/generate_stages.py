@@ -1,3 +1,4 @@
+# 生成 FP8 GEMM 前六个阶段的入口源码、配置与初始分析文档。
 from pathlib import Path
 root=Path(__file__).resolve().parent
 stages=[
@@ -12,5 +13,5 @@ for name,variant,mode,title,desc in stages:
  p=root/name;p.mkdir(exist_ok=True)
  (p/'kernel.cu').write_text(f'// {title}\n#define STAGE_VARIANT {variant}\n#include "../common/api.cu"\n')
  (p/'config.json').write_text(__import__('json').dumps({'variant':variant,'mode':mode},indent=2)+'\n')
- (p/'ANALYSIS.md').write_text(f'''# {title}\n\n{desc}\n\nSM89 上真实运行。C[M,N] = A[M,K] @ B[N,K]^T。输入 FP8 E4M3；累加 FP32；输出 BF16。K padding 至128、N padding 至32，越界输入为零；输出有效区域 predicated stores。\n\n构建与运行：\n```bash\ncd /root/cuda_ops/w8a8_block_fp8_matmul\nbash build.sh {name}\nflock -x /tmp/cuda_ops_gpu.lock python verify.py {name}\n```\n\n运行后 results.json 保存逐形状正确性与 CUDA Event kernel 时间。计时为已量化输入的 GEMM（基线包含反量化），量化成本单独分析。最终推荐依据实测，而不预设后续阶段更快。原生 mma.sync 的寄存器装载按 PTX m16n8k32 布局展开；每个 warp 计算 16x8，CTA 4 warp。这里没有依赖通用 Torch matmul 充当优化实现。\n''',encoding='utf-8')
+ (p/'ANALYSIS.md').write_text(f'''# {title}\n\n{desc}\n\nSM89 上真实运行。C[M,N] = A[M,K] @ B[N,K]^T。输入 FP8 E4M3；累加 FP32；输出 BF16。K padding 至128、N padding 至32，越界输入为零；输出有效区域 predicated stores。\n\n构建与运行：\n```bash\ncd /root/cuda_ops/w8a8_block_fp8_matmul\nbash build.sh {name}\nflock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validation.py --stage {name}\n```\n\n运行后 `../tests/w8a8_block_fp8_matmul/results/{name}-validation.json` 保存逐形状正确性与 CUDA Event kernel 时间。计时为已量化输入的 GEMM（基线包含反量化），量化成本单独分析。最终推荐依据实测，而不预设后续阶段更快。原生 mma.sync 的寄存器装载按 PTX m16n8k32 布局展开；每个 warp 计算 16x8，CTA 4 warp。这里没有依赖通用 Torch matmul 充当优化实现。\n''',encoding='utf-8')
 print('generated',len(stages),'stages')

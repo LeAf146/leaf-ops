@@ -1,3 +1,4 @@
+# 从固定版本 CUTLASS 示例生成 Blackwell TMEM attention 阶段的运行程序源码。
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 src=(ROOT/'vendor/cutlass-examples/77_blackwell_fmha/77_blackwell_fmha.cu').read_text()

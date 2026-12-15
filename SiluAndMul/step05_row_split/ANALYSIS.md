@@ -12,10 +12,10 @@
 cd /root/cuda_ops/SiluAndMul
 source /root/cuda_ops/env.sh
 bash build.sh step05_row_split
-flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step05_row_split --bench
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validation.py --stage step05_row_split --bench
 ```
 
-状态：已实现、已编译；RTX4090实机验证，原始记录在results。
+状态：已实现、已编译；RTX4090实机验证，原始记录在 [测试结果](../../tests/SiluAndMul/results/)。
 
 ## BF16 d7168 实测
 
@@ -42,4 +42,4 @@ flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step05_row_split --
 | 8192 | 4 | 0.381952 | 0.687104 | 1.799x |
 | 8192 | 8 | 0.380864 | 0.687104 | 1.804x |
 
-额外SiLU/GELU×FP16/BF16×M{1,8,128,512,8192}×d{3584,7168,8192}×split{1,2,4,8}共240组结果在results/split-activation-timings.json。不能将某种激活的最佳split强加给另一种。
+额外SiLU/GELU×FP16/BF16×M{1,8,128,512,8192}×d{3584,7168,8192}×split{1,2,4,8}共240组结果在 [split-activation-timings.json](../../tests/SiluAndMul/results/split-activation-timings.json)。不能将某种激活的最佳split强加给另一种。

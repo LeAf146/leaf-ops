@@ -1,17 +1,18 @@
+# 依据已有计时记录选择 SiLUAndMul 的行拆分配置并调用对应阶段。
 import json
 from functools import lru_cache
 import torch
-from validation import ROOT,load,run as invoke
+try:
+    from .runtime import ROOT,load,run as invoke
+except ImportError:  # Direct PYTHONPATH usage.
+    from runtime import ROOT,load,run as invoke
 
 @lru_cache(None)
 def _table():
-    p=ROOT/'results/split-activation-timings.json'
+    p=ROOT/'split_config.json'
     if not p.exists():return {}
-    rows=json.loads(p.read_text());groups={}
-    for r in rows:
-        key=(r['dtype'],r['act'],r['m'],r['d'])
-        if key not in groups or r['median_ms']<groups[key]['median_ms']:groups[key]=r
-    return {k:v['split'] for k,v in groups.items()}
+    rows=json.loads(p.read_text())['choices']
+    return {(r['dtype'],r['act'],r['m'],r['d']):r['split'] for r in rows}
 
 @lru_cache(None)
 def _loaded(stage):return load(stage)

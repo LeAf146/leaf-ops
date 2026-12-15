@@ -12,7 +12,7 @@
 cd /root/cuda_ops/QKNormRoPE
 source /root/cuda_ops/env.sh
 bash build.sh step9_attention_prologue
-flock -x /tmp/cuda_ops_gpu.lock python validate_fusions.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validate_fusions.py
 ```
 
 状态：已实现、已编译；已在RTX4090运行；编译器对照的数值差异单独记录。

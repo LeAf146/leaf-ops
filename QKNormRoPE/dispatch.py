@@ -1,15 +1,17 @@
+# 从网格调优记录选择 QKNormRoPE 的网格顺序和 warp 数并发射实现。
 import json
 from functools import lru_cache
 import torch
-from validation import ROOT,load,invoke
+try:
+    from .runtime import ROOT, load, invoke
+except ImportError:
+    from runtime import ROOT, load, invoke
 
 @lru_cache(None)
 def table():
-    path=ROOT/'results/grid-tuning.json'
-    rows=json.loads(path.read_text()) if path.exists() else [];best={}
-    for r in rows:
-        key=(r['dtype'],r['m'],r['d'])
-        if key not in best or r['median_ms']<best[key]['median_ms']:best[key]=r
+    path=ROOT/'tuning.json'
+    rows=json.loads(path.read_text()) if path.exists() else []
+    best={(r['dtype'],r['m'],r['d']):r for r in rows}
     return best
 @lru_cache(None)
 def library():return load('step5_grid_tuning')

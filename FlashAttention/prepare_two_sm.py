@@ -1,3 +1,4 @@
+# 从固定版本 CUTLASS MLA 示例生成 Blackwell 原生双 SM 阶段运行程序源码。
 from pathlib import Path
 root=Path(__file__).resolve().parent
 source=(root/'vendor/cutlass-examples/77_blackwell_fmha/77_blackwell_mla.cu').read_text()

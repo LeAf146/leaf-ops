@@ -14,10 +14,10 @@
 cd /root/cuda_ops/AddRMSNorm
 source /root/cuda_ops/env.sh
 bash build_stages.sh step4e_vector_resident
-flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step4e_vector_resident --bench --full
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/AddRMSNorm/validation.py --stage step4e_vector_resident --bench --full
 ```
 
-状态：已实现、已编译验证；已在RTX4090上验证。结果详见父目录results；不是在其他架构上的性能结论。
+状态：已实现、已编译验证；已在RTX4090上验证。结果详见 [测试结果](../../tests/AddRMSNorm/results/)；不是在其他架构上的性能结论。
 
 ## 实测BF16、H=4096（CUDA Graph内事件，20样本中位数）
 

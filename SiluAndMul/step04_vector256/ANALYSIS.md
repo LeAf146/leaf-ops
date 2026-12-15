@@ -12,7 +12,7 @@
 cd /root/cuda_ops/SiluAndMul
 source /root/cuda_ops/env.sh
 bash build.sh step04_vector256
-flock -x /tmp/cuda_ops_gpu.lock python validate_sm100.py  # 仅SM100运行
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validate_sm100.py  # 仅SM100运行
 ```
 
 状态：已实现、已编译；SM100a专属，4090未运行，性能与正确性待目标硬件验证。

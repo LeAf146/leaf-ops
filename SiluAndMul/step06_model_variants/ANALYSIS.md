@@ -12,10 +12,10 @@
 cd /root/cuda_ops/SiluAndMul
 source /root/cuda_ops/env.sh
 bash build.sh step06_model_variants
-flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step06_model_variants --bench
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validation.py --stage step06_model_variants --bench
 ```
 
-状态：已实现、已编译；RTX4090实机验证，原始记录在results。
+状态：已实现、已编译；RTX4090实机验证，原始记录在 [测试结果](../../tests/SiluAndMul/results/)。
 
 ## BF16 d7168 实测
 

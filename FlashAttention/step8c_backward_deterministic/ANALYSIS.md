@@ -14,7 +14,7 @@
 cd /root/cuda_ops/FlashAttention
 source /root/cuda_ops/env.sh
 bash build.sh step8c_backward_deterministic
-flock -x /tmp/cuda_ops_gpu.lock python validate_backward.py --stage step8c_backward_deterministic
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_backward.py --stage step8c_backward_deterministic
 ```
 
 ## BF16 backward实测
@@ -28,4 +28,4 @@ flock -x /tmp/cuda_ops_gpu.lock python validate_backward.py --stage step8c_backw
 | 1,2,2,31,7,128/0 | 0.011264 | 0.727x |
 | 1,2,2,31,7,128/1 | 0.011264 | 0.818x |
 
-所有可运行阶段的原始样本、最大误差和安全检查位于父目录results。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。
+原始样本、最大误差和安全检查见 [测试结果](../../tests/FlashAttention/results/)。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。

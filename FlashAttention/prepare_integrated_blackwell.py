@@ -1,3 +1,4 @@
+# 生成整合部分软件 exp2 与调度优化的 Blackwell attention 本地源码和运行程序。
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 stage=ROOT/'step7e_blackwell_integrated';stage.mkdir(exist_ok=True)

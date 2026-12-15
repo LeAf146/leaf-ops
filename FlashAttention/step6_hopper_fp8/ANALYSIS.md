@@ -16,9 +16,9 @@ source /root/cuda_ops/env.sh
 bash build.sh step6_hopper_fp8
 bash build_arch.sh
 bash build_fp8_recipe_native.sh
-flock -x /tmp/cuda_ops_gpu.lock python validate_fp8_recipe.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_fp8_recipe.py
 # Hopper only
-flock -x /tmp/cuda_ops_gpu.lock python validate_fp8_native.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_fp8_native.py
 ```
 
-所有可运行阶段的原始样本、最大误差和安全检查位于父目录results。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。
+原始样本、最大误差和安全检查见 [测试结果](../../tests/FlashAttention/results/)。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。

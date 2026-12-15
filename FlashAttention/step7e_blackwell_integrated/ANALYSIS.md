@@ -14,10 +14,10 @@
 cd /root/cuda_ops/FlashAttention
 source /root/cuda_ops/env.sh
 bash build_integrated_blackwell.sh
-python validate_scheduler.py
+python ../tests/FlashAttention/validate_scheduler.py
 # SM100 only
 ./step7e_blackwell_integrated/runner --b=1 --h=8 --h_k=2 --q=512 --k=512 --causal --verify --iterations=20
 ./step7e_blackwell_integrated/runner --b=2 --h=8 --h_k=2 --varlen --varlen-q=127:257 --varlen-k=129:259 --causal --verify --iterations=20
 ```
 
-所有可运行阶段的原始样本、最大误差和安全检查位于父目录results。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。
+原始样本、最大误差和安全检查见 [测试结果](../../tests/FlashAttention/results/)。事件在CUDA Graph内；一般5次预热后10样本，大8192为3次预热后5样本。缓存与输入固定，此为kernel链计时，不是整模型吞吐。目标架构未运行阶段不作性能估计。

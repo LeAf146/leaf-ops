@@ -14,7 +14,7 @@
 cd /root/cuda_ops/AddRMSNorm
 source /root/cuda_ops/env.sh
 bash build_stages.sh step7_norm_gemm
-flock -x /tmp/cuda_ops_gpu.lock python validate_fusions.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/AddRMSNorm/validate_fusions.py
 ```
 
-状态：已实现、已编译验证；已在RTX4090上验证。结果详见父目录results；不是在其他架构上的性能结论。
+状态：已实现、已编译验证；已在RTX4090上验证。结果详见 [测试结果](../../tests/AddRMSNorm/results/)；不是在其他架构上的性能结论。

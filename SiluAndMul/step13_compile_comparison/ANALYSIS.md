@@ -11,10 +11,10 @@
 ```bash
 cd /root/cuda_ops/SiluAndMul
 source /root/cuda_ops/env.sh
-flock -x /tmp/cuda_ops_gpu.lock python benchmark_advanced.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/benchmark_advanced.py
 ```
 
-状态：已实现、已编译；RTX4090实机验证，原始记录在results。
+状态：已实现、已编译；RTX4090实机验证，原始记录在 [测试结果](../../tests/SiluAndMul/results/)。
 
 ## 编译器融合对照（BF16）
 

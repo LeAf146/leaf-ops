@@ -1,11 +1,145 @@
-# FlashAttention：从朴素实现到最优实现
+# FlashAttention：接口、实现、优化与验证
 
-> 逐步优化教程。每步：**瓶颈在哪 → 改成什么 → 收益估算 → 怎么验证 → 为什么还不够**。
-> 终点按 2026-12 的实际状态写：FA4 在 Blackwell 上已是 stride/默认 backend，但仍是 `fa4-v4.0.0.beta*` 预发布（见 §9）。
+本 README 集中算子接口、构建、阶段覆盖和历史验证状态；完整逐阶段评分与数据保留于独立的 [benchmark.md](benchmark.md)。阶段编号表示方案探索，不保证性能逐步上升。
 
----
+## 目录
 
-## 0. 约定与 roofline
+- [目录结构与入口](#layout)
+- [计算契约和数值](#implementation)
+- [构建与验证](#构建与验证)
+- [优化覆盖](#coverage)
+- [历史验证状态](#status)
+- [优化原理教程](#tutorial)
+- [逐阶段 benchmark](benchmark.md)
+
+<a id="layout"></a>
+## 目录结构与入口
+
+- `step*/operator.cu`、`common/`：算子实现与接口；阶段 `ANALYSIS.md` 记录取舍。动态库、目标架构 runner 及其源码保留在实现目录。
+- `prepare_*.py`：生成实现源码；`build*.sh`：构建动态库/runner，日志写入测试结果目录。
+- [vendor](vendor/)、[来源说明](SOURCE.md)：固定参考源码与许可证。
+- [tests/FlashAttention](../tests/FlashAttention/README.md)：验证、计时、Sanitizer、拟合工具、结果与维护归档。测试 ROOT 指向实现目录，RESULTS 指向测试结果；实现不依赖测试模块。
+
+<a id="implementation"></a>
+## 计算契约和数值
+
+Q形状[B,H,M,D]，K/V形状[B,Hk,N,D]，H%Hk=0。M是query长度，decode=M1；N是KV长度，可以8192。通用输出FP32；CUTLASS SM80输出原dtype。causal采用bottom-right对齐，qlen/klen可指定每batch长度，全mask行输出0。空M无发射，空N输出0。非幂次tail显式处理。
+
+基础五阶段对独立FP64/FP32参考rtol1e-4/atol1e-5。寄存器P输入MMA时窄化FP16/BF16，验收FP16 rtol.003/atol.0006，BF16 rtol.015/atol.004；重复运行逐位一致。FP8配方按cosine>=.999。软件exp拟合和设备密集采样最大相对误差7.4879e-5，原始拟合参数保留，不用文献数字替代实测。
+
+SM80 CUTLASS特化M>N causal因原始unsigned diagonal限制返回801；自写通用和寄存器P阶段覆盖该形状。shared-only容量不足返回-2。cp.async路径要求源指针/行宽16B对齐；stage3/4 FP32 d256可能超shared，明确拒绝。
+
+## 逐步实现
+
+- step0..4：物化、全KV shared、online、cp.async双缓冲、fast exp/条件rescale。
+- step4b：成熟固定SM80 Tensor Core特化作为调优参照。
+- step4c/4d：自写PTX m16n8k16 QK和PV，P寄存器直接作为PV A片段；4d再组合双缓冲。P无shared/global物化。
+- step5a/b/c：真实SM90 TMA/WGMMA、cooperative、ping-pong/setmaxnreg/named barrier。
+- step6：一致双侧Hadamard、逐行QK E4M3及scale、转置V。recipe_native在真正WGMMA分数上应用逐行scales，V全head scale并在输出dequant。Hopper接口逐head同步，教学包装不支持同一metadata的并发调用。
+- step7a/e：真实SM100 tcgen05/TMEM/P、correction warpgroup；e在主循环里组合25%软件exp、条件TMEM rescale、persistent LPT和8head swizzle。120组调度双射验证。
+- step7c：算法split-K两CTA、稳定确定性merge。
+- step7d：原生2SM collective，普通MHA映射C=[K,V,0]、Qlatent=[Q,0,0]。d<=256，128行query填充，causal逐query改变有效N，额外成本明确；真实2SM与split-K不同。
+- step8a/b/c：反向原子、成对key减少dQ atomic、固定顺序无原子确定性。
+- step8d：两CTA cluster distributed shared合并dQ，SM100a专用，未声称dot循环使用tcgen05。
+
+## 构建与验证
+
+```bash
+cd /root/cuda_ops/FlashAttention
+source /root/cuda_ops/env.sh
+python prepare_register_p_async.py
+bash build.sh all
+bash build_arch.sh
+bash build_blackwell.sh
+bash build_two_sm.sh
+bash build_integrated_blackwell.sh
+bash build_fp8_recipe_native.sh
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validation.py --bench
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_tensor.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_register_p.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_register_p.py --stage step4d_register_p_async
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_edges.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_full8192.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_fp8_recipe.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_partial_exp.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/validate_backward.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/FlashAttention/benchmark_splitk.py
+python ../tests/FlashAttention/validate_scheduler.py
+bash ../tests/FlashAttention/verify_arch.sh
+python ../tests/FlashAttention/document_results.py
+```
+
+SM90/SM100专属库必须由CUDA12.9按对应架构编译；verify_arch.sh在4090明确打印未执行，不能据此标记目标硬件正确。step7d packing-sm89.so独立构建命令见其ANALYSIS，普通MHA嵌入数学在4090可验证。
+
+## 实测和推荐
+
+8192×8192、D128、单头causal，BF16中位数：朴素19.567ms；SIMT online33.359ms（负收益）；cp.async11.313ms；fast/conditional11.005ms；CUTLASS Tensor0.599ms；直接全局读取寄存器P8.973ms；寄存器P+双缓冲1.192ms。原始样本和误差保留。5次一般预热/10样本，大8192为3次预热/5样本，事件位于CUDA Graph内。热缓存kernel链计时不代表模型端到端速度。
+
+当前4090对支持的常规形状推荐step4b；需要bottom-right M>N或特殊varlen/输出语义时用已验证自写寄存器/通用路径，显式检查约束。自写4d虽比4c明显快，仍慢于成熟CUTLASS，不将最后阶段自动认作最优。Hopper/Blackwell只报告编译状态，不排名性能。不同shape选择依据完整原始结果，不以论文TFLOPS代替本机。
+
+四项sanitizer覆盖普通、backward、SM80 Tensor、寄存器P双缓冲、FP8布局/旋转、软件exp和2SM打包，均保留日志。ncu硬件计数器被宿主机ERR_NVGPUCTRPERM限制；不能实测DRAM/MUFU/利用率，因此只列理论机制和实际Event耗时。
+
+## 调研纠正
+
+仅旋转Q不会保持QK。本项目Q/K同正交变换，V不变，输出无需反旋转。教程中“decode N1”应按Q长度理解。所谓90% rescale节省、相对厂商库的倍数与峰值利用率均为外部资料，不作为本项目已证实结论。硬件专属未实机验证和局限性在每阶段明确记载。
+
+<a id="coverage"></a>
+## 优化覆盖
+
+状态术语：实机=RTX4090 SM89实际执行并保留结果；编译=生成目标架构机器码，未运行，不代表目标硬件正确性或性能已通过。
+
+| 原始文档项目 | 对应阶段/实现 | 验证证据 |
+|---|---|---|
+| §1 三kernel，物化S/P | step0_materialized | 72基础记录+8192全输出，实机 |
+| §2 全K/V片上驻留 | step1_shared_allkv | 小N实机，超shared容量明确拒绝 |
+| §3 online softmax m/l/O | step2_online | FP32状态，causal/GQA/varlen/尾部实机 |
+| §4 Q驻留、K/V双缓冲cp.async、4lane shuffle | step3_async_double | 实机；16B源对齐与shared opt-in |
+| §5 fast exp、late divide、conditional rescale、sequence grid | step4_nonmatmul | 实机；负收益记录保留 |
+| §5 Tensor Core GEMM→softmax→GEMM | step4b_tensor_mma | CUTLASS41固定特化，20记录+8192；负diagonal causal拒绝 |
+| §5 寄存器P直接供第二MMA | step4c_register_p_mma | 原生PTX mma.sync m16n8k16，P不经shared/global，56记录 |
+| §4/5 全部FA2手法组合 | step4d_register_p_async | Q寄存器+cp.async双缓冲+寄存器P+FP32状态，56记录+8192 |
+| §6 TMA/WGMMA | step5a_hopper_tma | SM90a编译，目标硬件runner带--verify |
+| §6 warp specialization/setmaxnreg/named barrier | step5b_hopper_cooperative | SM90a编译，真实collective |
+| §6 ping-pong | step5c_hopper_pingpong | SM90a编译 |
+| §7 FP8 layout conformance | step6_hopper_fp8/runner、V transpose | SM90a编译；布局转换实机 |
+| §7 incoherent processing、per-row scale | step6_hopper_fp8/operator + recipe_native | Q/K两侧一致Hadamard，18配方实机cos≥.999；逐行scale接入真实WGMMA，SM90a编译 |
+| §8 tcgen05/TMEM全异步MMA | step7a_blackwell_tmem | SM100a编译，TMEM独立correction warpgroup |
+| §8 10–25%软件exp、条件rescale、LPT/head swizzle组合 | step7e_blackwell_integrated | 在真实TMEM softmax/correction/scheduler中修改并SM100a编译；独立数学验证另在step7b |
+| §8 软件exp独立比较 | step7b_partial_exp_lpt | 64实机记录，设备最大相对误差7.4879e-5；10/25/100比例完整保留 |
+| §8 原生2-CTA MMA | step7d_native_two_sm | 原生2SM MLA collective；普通独立K/V经C=[K,V,0]嵌入，regular-sm100a.so编译；6组嵌入等价实机，原生不运行 |
+| 教学比较：双CTA split-K | step7c_twocta_deterministic | 实机确定性merge；明确不同于原生2SM MMA |
+| §8 backward减少dQ原子 | step8b_backward_pairkeys | 实机FP64 autograd；相邻key合一次dQ更新 |
+| §8 backward真实两CTA合作减少dQ原子 | step8d_cluster_pairkeys | SM100a编译，cluster distributed shared合并再单次dQ atomic；不同于tcgen05 GEMM |
+| §8 backward确定性模式 | step8c_backward_deterministic | 实机固定顺序无原子，与FP64 autograd对照且重复逐位一致 |
+| 反向基线 | step8a_backward_atomic | 实机，36反向记录含三阶段 |
+| §11 FP16/BF16、非幂次、causal边界、GQA、varlen、determinism | validation/validate_edges/register_p/full8192 | 基础360条记录含容量拒绝、寄存器112条、边界70条、8192全输出14条 |
+| 硬件DRAM/MUFU/Tensor利用率 | 受宿主机权限限制 | ncu ERR_NVGPUCTRPERM，不伪造计数器；原始Event计时完整保留 |
+
+文档修正：只给Q乘正交矩阵不保持QK，必须Q/K同旋转。这里V不旋转，因此O不需要反变换。另“decode N=1”容易混淆本目录符号：M是query长度，decode是M=1、N可为长KV cache。
+
+全部单卡方法均保留真实实现，包括慢于上一步的online/warp与资源受限路径。代码依赖共享在common/vendor，阶段入口独立。原始教程作为调研背景保留；SOURCE给出NVIDIA4.2.0来源和许可证。
+
+<a id="status"></a>
+## 历史验证状态
+
+以下为历史开发主机结果，本次目录整理没有重新构建或运行 GPU 测试；当前源码不能仅凭历史记录视为重新验收。
+
+验收证据：
+- 自写基础五阶段各72条记录，含unsupported共享容量；SM80 Tensor20条。
+- 寄存器P直接MMA与寄存器P+cp.async双缓冲各56条；70条空/长KV/tail边界；完整8192x8192 D128单头causal两个dtype共14条全输出正确性与计时。
+- FP8双侧Hadamard/布局配方18条cos>=.999，辅助变换12条计时；真实逐行scale到WGMMA接口SM90a编译。
+- 软件exp/LPT64条，重新拟合设备最大相对误差7.4879e-5；调度head swizzle120组双射验证。
+- backward atomic/pairkeys/deterministic36条FP64 autograd；split-K20条独立确定性计时。
+- 基础、backward和高级Tensor/寄存器P/FP8/poly/打包三组四项sanitizer全部零错误、零警告。
+- Hopper四runner，Blackwell TMEM、组合exp/correction/LPT、native2SM与regular MHA adapter、cluster backward均编译通过。保留编译日志、机器码摘要和目标硬件验证入口 [verify_arch.sh](../tests/FlashAttention/verify_arch.sh)。
+
+
+<a id="tutorial"></a>
+## 优化原理教程
+
+保留原教程的优化思路和外部参考；下文厂商峰值、库版本、收益与阈值属于历史调研背景，不是本项目实测或本次核实的最新状态。理论流量与目标利用率也不代表取得了硬件计数器。实际接口和状态以上文及 benchmark 为准。
+
+### 0. 约定与 roofline
 
 单头 attention，`Q,K,V ∈ R^{N×d}`：
 
@@ -31,7 +165,7 @@ O = P V
 
 ---
 
-## 1. Step 0 — 朴素实现（三个 kernel，S/P 落 HBM）
+### 1. Step 0 — 朴素实现（三个 kernel，S/P 落 HBM）
 
 ```cuda
 // 1) S = QK^T * alpha   → 写 N×N
@@ -48,7 +182,7 @@ __global__ void gemm_pv(const T* P, const T* V, T* O, int N, int d);
 
 ---
 
-## 2. Step 1 — 分块：不落 S（但只适用于小 N）
+### 2. Step 1 — 分块：不落 S（但只适用于小 N）
 
 把 Q 切成 M×d 的 tile 常驻，一次把**所有** K/V 装进 smem，一整个 softmax 在片上完成：
 
@@ -67,7 +201,7 @@ O_tile = P_tile @ Vs;
 
 ---
 
-## 3. Step 2 — online softmax（算法的核心）
+### 3. Step 2 — online softmax（算法的核心）
 
 把一个块的局部 softmax 逐步合并。维护三个状态：running max `m`、running 分母 `l`、累加器 `O`：
 
@@ -92,7 +226,7 @@ O_tile = P_tile @ Vs;
 
 ---
 
-## 4. Step 3 — 片上流水：Q 常驻 + K/V 双缓冲（SM80 形态）
+### 4. Step 3 — 片上流水：Q 常驻 + K/V 双缓冲（SM80 形态）
 
 ```cuda
 // 一行 Q tile 由 4 个线程负责（d=128 → 每线程 32 个元素）
@@ -118,11 +252,11 @@ for (int j = 0; j < num_kv_tiles; ++j) {
 
 ---
 
-## 5. Step 4 — FA2 的收尾优化（非矩阵指令削减）
+### 5. Step 4 — FA2 的收尾优化（非矩阵指令削减）
 
 这一步不是新硬件，纯算法/代码：
 
-- **沿 sequence 维并行**，grid = `(M_tiles, heads, batch)`，不做 split-K（split-K 要跨 CTA 规约 O 和 l，成本高于收益，只在 decode 那种 N=1 的场景才用）；
+- **沿 sequence 维并行**，grid = `(M_tiles, heads, batch)`，不做 split-K（split-K 要跨 CTA 规约 O 和 l，成本高于收益，只在 decode 等形状上按实测选择；本项目 decode 指 M=1、KV 长度 N 可很大）；
 - **不存 P 到 smem**，P 直接从寄存器喂给第二个 MMA（前提是 MMA 支持寄存器操作数）；
 - **`l` 只在最后除**，中间只累加；
 - **`exp` 用 `__expf`/`ex2.approx`** 而不是 `expf`（精度够，快一个数量级）；
@@ -132,7 +266,7 @@ for (int j = 0; j < num_kv_tiles; ++j) {
 
 ---
 
-## 6. Step 5 — Hopper：把"异步"真正用起来（FA3）
+### 6. Step 5 — Hopper：把"异步"真正用起来（FA3）
 
 Hopper 给了三件套，缺一不可：
 
@@ -161,18 +295,18 @@ block = 288 线程 = 1 个 producer warp(32) + 2 个 consumer warpgroup(128 × 2
 
 ---
 
-## 7. Step 6 — FP8（Hopper 上的低精度）
+### 7. Step 6 — FP8（Hopper 上的低精度）
 
 两件事，缺一个精度就废：
 
 1. **Layout conformance**：wgmma 的 FP8 操作数有特定的寄存器/共享布局要求（K 方向必须成对交错），必须按这个布局来打包 Q/K/V，不能随便转置。
-2. **Incoherent processing**：FP8 的 E4M3 只有 ~448 的动态范围，而 Q/K 里有离群通道。做法是给 Q 乘一个**随机正交（或 Hadamard）矩阵**，把离群值摊到所有通道上，再做 per-row scale；输出前把反变换合并进 `O` 的 epilogue（因为正交变换可结合进 PV）。这样不加 smoothing 开销就保住了精度。
+2. **Incoherent processing**：FP8 的 E4M3 只有 ~448 的动态范围，而 Q/K 里有离群通道。本项目对 Q 和 K 同时施加相同正交（Hadamard）变换，以保持 QKᵀ；V 不旋转，输出无需反变换。随后分别量化 Q/K；精度通过原始配方记录检查。
 
 **效果**：H100 FP8 注意力 ~1.3 PFLOPS，是 BF16 的 1.3× 左右（不是 2×——因为 softmax 部分还是 FP32）。
 
 ---
 
-## 8. Step 7 — Blackwell：FA4（瓶颈已经不是矩阵乘了）
+### 8. Step 7 — Blackwell：FA4（瓶颈已经不是矩阵乘了）
 
 先看物理事实：
 
@@ -211,7 +345,7 @@ T_exp  = MN / 16
 
 ---
 
-## 9. Step 8 — 工程现状（2026-12，别踩坑）
+### 9. Step 8 — 工程现状（2026-12，别踩坑）
 
 - 代码在 `Dao-AILab/flash-attention` 的 `flash_attn/cute`，发布走**独立 tag**：最新是 `fa4-v4.0.0.beta42`（2026-12-01），**仍是 beta**。近期的修的都是工程细节：CuTe DSL 4.7–4.9 的废弃 API、SM90 + 非 128 KV tile 的 varlen block-sparse、hdim 256 的 backward、paged KV 的 CUDA graph capture。
 - **backend 默认值是有分层的**：SGLang 把 SM100 的多模态 attention 默认从 `triton_attn` 改成 `fa4`，**SM90 仍默认 fa3**，而 **SM120（RTX 5090）继续用 triton_attn，因为 FA4 的 CuTe kernel 在 SM120 上编译有问题**（[PR #21595](https://github.com/sgl-project/sglang/pull/21595)）。
@@ -219,7 +353,7 @@ T_exp  = MN / 16
 
 ---
 
-## 10. 自己写的话，路线怎么排
+### 10. 自己写的话，路线怎么排
 
 | 阶段 | 做什么 | 达到什么 |
 |---|---|---|
@@ -233,7 +367,7 @@ T_exp  = MN / 16
 
 ---
 
-## 11. 验证清单
+### 11. 验证清单
 
 正确性：
 - [ ] 与 Step 0 的 fp32 参考比 `max_abs_err`（BF16 通常 ≤ 1e-2，FP8 用 cos-sim ≥ 0.999）
@@ -244,7 +378,7 @@ T_exp  = MN / 16
 性能：
 - [ ] `dram__bytes` 应 ≈ O(Nd)，与 N² 无关（这是 FA 的定义性指标）
 - [ ] `sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak` 应 > 60%
-- [ ] 分别测 prefill（N 大）与 decode（N=1），两者最优 kernel 不同
+- [ ] 分别测 prefill（N 大）与 decode（M=1，N 为 KV 长度），两者最优 kernel 不同
 - [ ] softmax 的 `MUFU` 占用（`sm__inst_executed_pipe_xu`）——这个高就是 FA4 那种瓶颈
 
 常见错误：
@@ -256,7 +390,7 @@ T_exp  = MN / 16
 
 ---
 
-## 参考
+### 参考
 
 - FA4 论文（arXiv 2603.05451，roofline 推导、exp 模拟精度表、2-CTA、LPT）：https://ar5iv.labs.arxiv.org/html/2603.05451
 - PyTorch 博客，FlexAttention + FA4（实测 1.6–3.2×、causal 差距）：https://pytorch.org/blog/flexattention-flashattention-4-fast-and-flexible/

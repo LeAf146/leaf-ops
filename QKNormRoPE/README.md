@@ -1,10 +1,102 @@
-# QKNormRoPE：从朴素实现到最优实现
+# QKNormRoPE：接口、实现、优化与验证
 
-> 逐步优化教程。这个算子的特殊性在于：**kernel 级加速可以很大，端到端收益可能只有 2–3%，甚至为负**。所以最后一节专门讲"什么时候不该做"。
+本 README 集中实现、复现、覆盖和历史验证状态；完整逐配置评分独立见 [benchmark.md](benchmark.md)。11 个阶段是不同优化与功能扩展，不表示性能逐步递增。
 
----
+## 目录
 
-## 0. 问题与形状
+- [目录结构与入口](#layout)
+- [接口与数值契约](#implementation)
+- [构建与复现](#reproduction)
+- [优化阶段与覆盖范围](#coverage)
+- [历史验证状态](#status)
+- [优化原理教程](#tutorial)
+- [逐阶段 benchmark](benchmark.md)
+
+<a id="layout"></a>
+## 目录结构与入口
+
+- `step*/operator.cu`、`common/`：算子 CUDA 实现与 C ABI；`operator.so` 为已有构建产物；各阶段分析保留在对应目录。
+- [runtime.py](runtime.py)：Args/Params ctypes ABI、库加载和调用；[dispatch.py](dispatch.py)：step5 的固定配置分派，不依赖测试代码。
+- [tuning.json](tuning.json)：既有 RTX4090 grid 测量导出的14项固定默认配置，只保留 dtype/M/D/grid/warps，不实时读取测试目录；未知形状采用 grid0/warps4。这不是其他GPU或所有布局的最优配置。
+- [build.sh](build.sh)：构建各阶段动态库，日志写入 [测试结果](../tests/QKNormRoPE/results/)。
+- [tests/QKNormRoPE](../tests/QKNormRoPE/README.md)：验证、计时、诊断、Sanitizer、结果生成与原始数据。
+
+<a id="implementation"></a>
+## 接口与数值契约
+
+输入FP16/BF16；Q/K每head FP32平方和、eps、gain后窄回输入dtype，再按NeoX half-split或GPTJ interleaved旋转。partial rotary只对前R维旋转，其余保留norm值；V不norm/rope。拆分基线和融合阶段在相同归约树下比较，常规阶段<=2 ULP/rtol=.02 BF16/.003 FP16；低精度cos/sin按cache dtype每步窄化，故与拆分低精度路径一致。
+
+Q head数必须是KV head数整数倍；GQA映射h/(Hq/Hk)。packed原地模式paged=2/q_head_major=2，Q/K/V从一行的qoff/koff/voff读写，gate及padding不改变；paged=1使用seq/cache_pos/block_table间接物理页，并支持K/V FP16/FP8/输入dtype。无效页、非法索引、缺指针由ABI检查拒绝。
+
+<a id="reproduction"></a>
+## 构建与复现
+
+```bash
+cd /root/cuda_ops/QKNormRoPE
+source /root/cuda_ops/env.sh
+bash build.sh all
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validation.py --bench
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validate_variants.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validate_inplace.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/benchmark_grid.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/benchmark_timings.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validate_fusions.py
+MAX_JOBS=1 TORCHINDUCTOR_COMPILE_THREADS=1 flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/benchmark_compile.py
+```
+
+PDL真实路径用CUDA12.9编译SM90a，目标Hopper执行：`flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validate_pdl.py`；RTX4090入口明确退出，不把交叉编译当运行。QKV投影和attention prologue是自写真实融合路径；WMMA prologue为单query教学映射，不声称成熟FlashAttention性能。
+
+## 测量与限制
+
+CUDA Graph内部事件，5次预热、15/20样本；保存原始样本。结果是热缓存kernel链，不是端到端模型收益。112组grid/warp配置逐位对拍拆分基线。attention融合22组通过；compile对照10组实际运行，但BF16存在编译器重排导致少量严格元素差异，记录normalized L2/maxabs，不能宣称bit-exact。Nsight Compute计数器受ERR_NVGPUCTRPERM，只有Event/nsys可用。
+
+独立纯CUDA驱动的memcheck/racecheck/synccheck/initcheck报告保存在 [测试结果](../tests/QKNormRoPE/results/)，验证所有SM89阶段及投影/attention融合；SM90 PDL待目标硬件。推荐默认step5或step3取决于实际112组测量；prefill和decode需分开选。文档中“14-15x”和2-3%端到端数字不是本机结论。
+
+
+<a id="coverage"></a>
+## 优化阶段与覆盖范围
+
+| 文档优化 | 独立阶段 | 当前验证 |
+|---|---|---|
+| 物化split、Q/K norm、Q/K rope五kernel | step0_split_five | 编译运行144组 |
+| 合并norm/rope两kernel | step1_merged_two | 编译运行144组 |
+| block/head单kernel | step2_block_fused | 编译运行144组 |
+| warp/head、64bit load/store、五步shuffle | step3_warp_head | 编译运行144组，按相同FP32归约树对拍 |
+| packed QKV与[q,gate,k,v]、stride、head-major输出、paged cache | step4_layout_cache | 编译运行含GQA、FP8/FP16/输入dtype cache |
+| grid两种顺序、多warp/head block | step5_grid_tuning | 112组严格基线扫描通过 |
+| SM90 PDL producer/dependent consumer | step6_sm90_pdl | SM90a编译通过，SM89不运行 |
+| NeoX/GPTJ编译期特化、partial rotary | step7_variants | 已实现运行 |
+| Gemma gain+1、d64/128/256两级规约 | step7_variants | 已实现运行 |
+| YaRN/LongRoPE、mRoPE contiguous/interleaved GPU cache | step7_variants/cache.cu | 54组独立公式检查通过 |
+| 与拆分版逐位/ULP一致 | validate_variants.py | 72组<=2ULP，具体bitdiff保留 |
+| 向上QKV投影GEMM epilogue融合 | step8_projection_epilogue | 6组正确性与链路计时 |
+| 向下attention prologue、Q/K shared直接供MMA | step9_attention_prologue | 16组causal/GQA/d64/128/256正确性与链路计时 |
+| torch.compile融合机会对照 | step10_compile_comparison | 10组实际编译执行，记录BF16数值差异，不宣称bitexact |
+
+教程中的部分断言不是硬约束：256维每lane8元素并非物理上装不下；这里按教程实现两warp/head两级规约以展现路径。`m>>=1`与`m/=2`对正整数都能结束，不应将后者描述为死循环。partial rotary未旋转维仍做一次norm，只跳过旋转；不能原样透传未norm输入。
+
+普通 CUDA 阶段输出Q、K、V（step10 编译对照只返回 Q/K，不应与 native 完整 QKV 耗时直接评分）（V不norm/rotate）；paged无效slot跳过，不写越界，7阶段非法page/slot检查通过。整批packed原地84组检查通过。普通/高级融合四项纯CUDA sanitizer均零错误。高级硬件未运行明确记录，不将编译当运行。历史同步清单归档于测试维护目录。
+
+
+<a id="status"></a>
+## 历史验证状态
+
+以下仅描述历史快照，本次目录整理没有重建或重跑 GPU 测试；不能把历史通过直接当作当前改动的运行验收。
+
+已实现11个独立阶段step0..10。可运行基础阶段7个各144组，整批packed inplace84组、拆分基线ULP72组、模型cache54组、grid/warps112组、延迟98组、上下游融合22组、编译器对照10组。普通+高级融合四项纯CUDA sanitizer均零错误。
+
+PDL producer/dependent consumer SM90a交叉编译通过；RTX4090不运行，validate_pdl.py明确输出未执行。所有阶段已有ANALYSIS，本 README 说明模型语义和编译对照的数值差异。
+
+step8 的 packed V 偏移曾修复并重建通过融合验证，7 阶段非法页/slot 跳过检查和默认分派 smoke 有历史记录。原始结果与迁移前同步清单集中于测试目录。
+
+编译对照仅 eager/compile 为 QK-only 同任务；native 写出 QKV，工作量不同。普通阶段默认路径的性能不代表 paged cache、所有模型或布局变体。PDL 仅 SM90a 交叉编译，Hopper 正确性/性能未实测。
+
+<a id="tutorial"></a>
+## 优化原理教程
+
+以下保留原教程与参考来源。理论流量、外部库收益、端到端百分比和阈值是调研背景，不是本项目实测；代码示意不替代正式内核。验收以本 README 数值契约和独立 benchmark 为准。
+
+### 0. 问题与形状
 
 ```
 对每个 head h（长度 d = head_dim）：
@@ -25,7 +117,7 @@
 
 ---
 
-## 1. Step 0 — 朴素实现（5 个 kernel，两套中间张量）
+### 1. Step 0 — 朴素实现（5 个 kernel，两套中间张量）
 
 ```python
 q, k, v = split(qkv)                    # kernel 1：一次全量读 + 三次写
@@ -48,11 +140,11 @@ k_r = rope(k_n, cos, sin)               # kernel 5：读 2KB，写 2KB
 
 5 次 launch，3 个中间张量（`q_n`、`k_n`、以及 split 出来的 q/k/v）。
 
-**这一步的价值**：作为对拍基准。它的语义最清楚，后面所有的优化都必须和它 bit-exact（或至少在 1 ULP 内）。
+**这一步的价值**：作为对拍基准。它的语义最清楚，后续优化须遵守本项目数值契约，严格逐位一致与容差验证分别记录。
 
 ---
 
-## 2. Step 1 — 先合并"同类"：norm 一个、rope 一个（64 → 40 KB）
+### 2. Step 1 — 先合并"同类"：norm 一个、rope 一个（64 → 40 KB）
 
 Q 和 K 的 norm 完全同构，只是 γ 不同、head 数不同。合并成一个 kernel，用 grid 上的 head 索引区分：
 
@@ -70,7 +162,7 @@ const T* gamma = (h < Hq) ? q_w : k_w;
 
 ---
 
-## 3. Step 2 — 单 kernel 融合（40 → 20 KB）：block-per-head
+### 3. Step 2 — 单 kernel 融合（40 → 20 KB）：block-per-head
 
 数学前提：norm 需要对整行（128 元素）做规约，RoPE 只需要**同一行内**的成对元素。同一份数据、同一次驻留 → 必然能融。
 
@@ -90,7 +182,7 @@ __global__ void fused_qk_norm_rope(T* out, const T* in, int heads, int d,
   __syncthreads();
 
   for (int i = threadIdx.x; i < d; i += blockDim.x) {
-    float x = (float)row[i] * s_inv * (float)gamma[i] * (float)row[i] /*bug: 见下*/;
+    float x = (float)row[i] * s_inv * (float)gamma[i]; // 还须按接口舍入后执行 RoPE
   }
 }
 ```
@@ -103,7 +195,7 @@ __global__ void fused_qk_norm_rope(T* out, const T* in, int heads, int d,
 
 ---
 
-## 4. Step 3 — warp-per-head + `shfl` 规约（去掉 smem 和 barrier）
+### 4. Step 3 — warp-per-head + `shfl` 规约（去掉 smem 和 barrier）
 
 `head_dim = 128`，一个 warp 32 lane → **每 lane 4 个元素**，一次 64-bit 向量 load。规约用 5 步 `__shfl_xor_sync`，不需要 smem，不需要 `__syncthreads`：
 
@@ -158,7 +250,7 @@ __global__ void fused_qk_norm_rope_warp(
 
 ---
 
-## 5. Step 4 — 布局融合：直接杀进 packed QKV 和 KV cache
+### 5. Step 4 — 布局融合：直接杀进 packed QKV 和 KV cache
 
 前面都在假设 Q/K 是独立的 `[T, H, d]` 张量。真实模型不是：
 
@@ -193,7 +285,7 @@ __global__ void fusedQKNormRopeKernel(
 
 ---
 
-## 6. Step 5 — 调度与启动重叠
+### 6. Step 5 — 调度与启动重叠
 
 到 Step 4，单次执行只剩几百纳秒量级，**launch 和调度成了主要成本**。三条手段：
 
@@ -205,7 +297,7 @@ __global__ void fusedQKNormRopeKernel(
 
 ---
 
-## 7. Step 6 — 变体矩阵（决定你到底要写几个 kernel）
+### 7. Step 6 — 变体矩阵（决定你到底要写几个 kernel）
 
 | 维度 | 取值 | 实现方式 |
 |---|---|---|
@@ -225,11 +317,11 @@ interleaved: [T H W ... T T]
 
 两者生成 cos/sin 的顺序完全不同，**混了就是静默错误**（结果看起来"有点像"，但 perplexity 缓慢变差）。
 
-**head_dim = 256 的写法**：一个 warp 装不下 8 个元素/线程还要规约。做法是**两级**：lane 内先累加，`shfl` 到 warp 级，再跨 warp 用 smem + `__syncthreads`（或 `bar.sync` 部分线程）。SGLang 的 `QKNormRopeKernel` 里写着 `static_assert(kHeadDim <= 256)`，说明 256 是当前支持的上界。
+**head_dim = 256 的写法**：每 lane 处理 8 个元素并非物理上不可行；本项目采用两级规约作为实现选择。做法是**两级**：lane 内先累加，`shfl` 到 warp 级，再跨 warp 用 smem + `__syncthreads`（或 `bar.sync` 部分线程）。SGLang 的 `QKNormRopeKernel` 里写着 `static_assert(kHeadDim <= 256)`，说明 256 是当前支持的上界。
 
 ---
 
-## 8. Step 7 — 现实：什么时候不该做（很重要）
+### 8. Step 7 — 现实：什么时候不该做（很重要）
 
 这个算子的"收益神话"经不起端到端检验，两个真实数据点：
 
@@ -252,19 +344,19 @@ interleaved: [T H W ... T T]
 
 ---
 
-## 9. Step 8 — 更远：融进上下邻居
+### 9. Step 8 — 更远：融进上下邻居
 
 - **向上**：融进 QKV 投影 GEMM 的 epilogue。投影刚算出的 Q/K tile 还在 smem 里，直接做 norm + rope 再写出去。cuDNN 的 **Gated Attention Block (SM107/SM100)** 就是这个粒度：一个 `execute()` 里包含 QKV+GATE 投影 GEMM → per-head QK-RMSNorm → RoPE（[文档](https://github.com/nvidia/cudnn-frontend/blob/2ab4b7a6955350a028f1ba66e154823ccde6601e/docs/operations/attention/gated_attention_block.md)）。这是 NVIDIA 的"模型级 fused API"方向。
 - **向下**：融进 attention 的 prologue（Q 直接进 smem 给 MMA，不落 HBM）。但要和 FA 的 tiling 对齐，复杂度陡增。
 
 ---
 
-## 10. 验证清单
+### 10. 验证清单
 
 正确性：
 - [ ] 与 Step 0 的拆分版 **bit-exact**（SGLang/TRT-LLM 明确把"匹配拆分路径"当验收标准）
 - [ ] Neox / GPT-J 两种配对分别对拍（最容易错的一处）
-- [ ] `rotary_dim < head_dim`：**未旋转的那部分必须原样透传**，不能被 γ 二次缩放
+- [ ] `rotary_dim < head_dim`：**未旋转的部分保留 norm 后的值**，不能透传原始输入或被 γ 二次缩放
 - [ ] mRoPE 的 contiguous / interleaved 两种 section 布局
 - [ ] GQA：`Hq ≠ Hk`，KV cache 写 index 用 block_table 间接寻址
 - [ ] Gemma 变体：`(1 + γ)` 而不是 `γ`
@@ -277,13 +369,13 @@ interleaved: [T H W ... T T]
 常见错误：
 1. γ 缩放了两遍（norm 一次、rope 前又一次）；
 2. cos/sin cache 用 fp32 算但旋转用 fp16 做，和拆分版差 20% 元素；
-3. `shfl_xor` 少了 `0xffffffff` mask 或步长写错（`m >>= 1` 写成 `m /= 2` 在 m=1 时死循环）；
+3. `shfl_xor` 少了 `0xffffffff` mask 或步长写错（两种写法对正整数都会终止，须核对循环边界与参与 mask）；
 4. 假设 Q 的 stride 是 `Hq*d`，遇到 TP 切分就静默读错行；
 5. 忘了一个 head 一个 warp 的前提，head_dim 改成 256 后规约算错。
 
 ---
 
-## 参考
+### 参考
 
 - SGLang `sgl-kernel/csrc/moe/fused_qknorm_rope_kernel.cu`（直接来自 TRT-LLM 的模板实现，含 `interleave`、`rotary_dim`、`low`）：https://github.com/sgl-project/sglang/blob/7412ceb4/sgl-kernel/csrc/moe/fused_qknorm_rope_kernel.cu
 - SGLang PR #21440（`QKNormRopeKernel` 模板参数、`kHeadDim <= 256`、PDL）：https://github.com/sgl-project/sglang/pull/21440

@@ -1,0 +1,686 @@
+[
+  {
+    "source": "FlashAttention/benchmark_fp8_transform.py",
+    "destination": "tests/FlashAttention/benchmark_fp8_transform.py",
+    "sha256_before": "7b34a208a0a4f82a13c5778b6b14676175a5899fa51c0e650c04375fffb0c7af",
+    "sha256_after_move": "7b34a208a0a4f82a13c5778b6b14676175a5899fa51c0e650c04375fffb0c7af"
+  },
+  {
+    "source": "FlashAttention/benchmark_splitk.py",
+    "destination": "tests/FlashAttention/benchmark_splitk.py",
+    "sha256_before": "519a89c28de9a522ae0c1fd76bca9cdc909aa36641f283d824b70d340083c885",
+    "sha256_after_move": "519a89c28de9a522ae0c1fd76bca9cdc909aa36641f283d824b70d340083c885"
+  },
+  {
+    "source": "FlashAttention/blackwell-build-error.log",
+    "destination": "tests/FlashAttention/results/build-errors/blackwell-build-error.log",
+    "sha256_before": "d0c20ed360e15ccfa10ed2f7cef3e13691e333313740ca2bd8432e2626ded3e8",
+    "sha256_after_move": "d0c20ed360e15ccfa10ed2f7cef3e13691e333313740ca2bd8432e2626ded3e8"
+  },
+  {
+    "source": "FlashAttention/document_results.py",
+    "destination": "tests/FlashAttention/document_results.py",
+    "sha256_before": "3b490d62c6fab9e1fa40e3ef20a0296d897f6f391be6cedf20964c0b175058fa",
+    "sha256_after_move": "3b490d62c6fab9e1fa40e3ef20a0296d897f6f391be6cedf20964c0b175058fa"
+  },
+  {
+    "source": "FlashAttention/fit_exp2.py",
+    "destination": "tests/FlashAttention/fit_exp2.py",
+    "sha256_before": "2747afa04518216ce78032bffdbb29c7f58b428f1be4788af3aaea4e0341f0cc",
+    "sha256_after_move": "2747afa04518216ce78032bffdbb29c7f58b428f1be4788af3aaea4e0341f0cc"
+  },
+  {
+    "source": "FlashAttention/hopper-build-error.log",
+    "destination": "tests/FlashAttention/results/build-errors/hopper-build-error.log",
+    "sha256_before": "ca931c6f2f755eddc65d542426f647a50f1d1e62c6031fb98ee53bd6df0b4373",
+    "sha256_after_move": "ca931c6f2f755eddc65d542426f647a50f1d1e62c6031fb98ee53bd6df0b4373"
+  },
+  {
+    "source": "FlashAttention/integrated-build-error.log",
+    "destination": "tests/FlashAttention/results/build-errors/integrated-build-error.log",
+    "sha256_before": "8fae2320038f18a3d5fd2408cad3d85fb7dbadf62068b3486f1a68251666f952",
+    "sha256_after_move": "8fae2320038f18a3d5fd2408cad3d85fb7dbadf62068b3486f1a68251666f952"
+  },
+  {
+    "source": "FlashAttention/partial-exp-build-error.log",
+    "destination": "tests/FlashAttention/results/build-errors/partial-exp-build-error.log",
+    "sha256_before": "73f742492647935f81716a3da1d05e15399f07c7a664ac00e67a85a1b87017f3",
+    "sha256_after_move": "73f742492647935f81716a3da1d05e15399f07c7a664ac00e67a85a1b87017f3"
+  },
+  {
+    "source": "FlashAttention/regular-two-sm-build-error.log",
+    "destination": "tests/FlashAttention/results/build-errors/regular-two-sm-build-error.log",
+    "sha256_before": "08bc79ee2562cc0862b9767814d5304869546c420498a080cd03c5074145a839",
+    "sha256_after_move": "08bc79ee2562cc0862b9767814d5304869546c420498a080cd03c5074145a839"
+  },
+  {
+    "source": "FlashAttention/sanitizer_driver.cu",
+    "destination": "tests/FlashAttention/sanitizer_driver.cu",
+    "sha256_before": "6b9cc96cd31f9dc4a823da9fda7cd2195ab5e6640db84fb8f04ca982f75c3101",
+    "sha256_after_move": "6b9cc96cd31f9dc4a823da9fda7cd2195ab5e6640db84fb8f04ca982f75c3101"
+  },
+  {
+    "source": "FlashAttention/two-sm-build-error.log",
+    "destination": "tests/FlashAttention/results/build-errors/two-sm-build-error.log",
+    "sha256_before": "133e1d10de73df9cc20955c95b315ac4c40f410f3a4e6b33d8933020c2dd086e",
+    "sha256_after_move": "133e1d10de73df9cc20955c95b315ac4c40f410f3a4e6b33d8933020c2dd086e"
+  },
+  {
+    "source": "FlashAttention/validate_advanced_safety.py",
+    "destination": "tests/FlashAttention/validate_advanced_safety.py",
+    "sha256_before": "7e214b2434f7ccdd87ebd5fe6aa3cc5e9f30ae07d345a0c55553c5905e77a88b",
+    "sha256_after_move": "7e214b2434f7ccdd87ebd5fe6aa3cc5e9f30ae07d345a0c55553c5905e77a88b"
+  },
+  {
+    "source": "FlashAttention/validate_backward.py",
+    "destination": "tests/FlashAttention/validate_backward.py",
+    "sha256_before": "c3577f93d17c84cf981087630c802b0d71f0521527e1ecff38cbe629bd9eea5a",
+    "sha256_after_move": "c3577f93d17c84cf981087630c802b0d71f0521527e1ecff38cbe629bd9eea5a"
+  },
+  {
+    "source": "FlashAttention/validate_branch_safety.py",
+    "destination": "tests/FlashAttention/validate_branch_safety.py",
+    "sha256_before": "ebd306c547de28a6fdeeae1a083675c4cb769124512b13f75eeae44905b49613",
+    "sha256_after_move": "ebd306c547de28a6fdeeae1a083675c4cb769124512b13f75eeae44905b49613"
+  },
+  {
+    "source": "FlashAttention/validate_edges.py",
+    "destination": "tests/FlashAttention/validate_edges.py",
+    "sha256_before": "fea292007a0b0a52b134cf3df03844e9f2575966dde32bad8ee99dad1f7b892c",
+    "sha256_after_move": "fea292007a0b0a52b134cf3df03844e9f2575966dde32bad8ee99dad1f7b892c"
+  },
+  {
+    "source": "FlashAttention/validate_fp8_native.py",
+    "destination": "tests/FlashAttention/validate_fp8_native.py",
+    "sha256_before": "dff2874625a28b4fd87edbebb37e6bd7115568eafe90147c121fc1b9df685b04",
+    "sha256_after_move": "dff2874625a28b4fd87edbebb37e6bd7115568eafe90147c121fc1b9df685b04"
+  },
+  {
+    "source": "FlashAttention/validate_fp8_recipe.py",
+    "destination": "tests/FlashAttention/validate_fp8_recipe.py",
+    "sha256_before": "38f36b91da8d8be97bca019d08987559363def3c10e541e1d903ed8ffa2a3e15",
+    "sha256_after_move": "38f36b91da8d8be97bca019d08987559363def3c10e541e1d903ed8ffa2a3e15"
+  },
+  {
+    "source": "FlashAttention/validate_full8192.py",
+    "destination": "tests/FlashAttention/validate_full8192.py",
+    "sha256_before": "816938333c495b6d2dbf7be9c256f98e193d56987d6b8d1d5d6988487013a968",
+    "sha256_after_move": "816938333c495b6d2dbf7be9c256f98e193d56987d6b8d1d5d6988487013a968"
+  },
+  {
+    "source": "FlashAttention/validate_partial_exp.py",
+    "destination": "tests/FlashAttention/validate_partial_exp.py",
+    "sha256_before": "b9fa852850197c01428d3a1adf42b6ee8dd2f3b505a2c47179c5cc78fe485728",
+    "sha256_after_move": "b9fa852850197c01428d3a1adf42b6ee8dd2f3b505a2c47179c5cc78fe485728"
+  },
+  {
+    "source": "FlashAttention/validate_register_p.py",
+    "destination": "tests/FlashAttention/validate_register_p.py",
+    "sha256_before": "869a0c78d9bd2c5daa95b4629dfe08f44ad7aa47bd9252b75018cf0b35febc2a",
+    "sha256_after_move": "869a0c78d9bd2c5daa95b4629dfe08f44ad7aa47bd9252b75018cf0b35febc2a"
+  },
+  {
+    "source": "FlashAttention/validate_scheduler.py",
+    "destination": "tests/FlashAttention/validate_scheduler.py",
+    "sha256_before": "e623e0d9cf27f16dc8930c403e54d9cc4366ead415650dffef8c1adc939ac077",
+    "sha256_after_move": "e623e0d9cf27f16dc8930c403e54d9cc4366ead415650dffef8c1adc939ac077"
+  },
+  {
+    "source": "FlashAttention/validate_tensor.py",
+    "destination": "tests/FlashAttention/validate_tensor.py",
+    "sha256_before": "a1fb414cca527dfcebfd5489cd4af128bf3dcd10c831de2d4caa53659bf3510e",
+    "sha256_after_move": "a1fb414cca527dfcebfd5489cd4af128bf3dcd10c831de2d4caa53659bf3510e"
+  },
+  {
+    "source": "FlashAttention/validate_two_sm.py",
+    "destination": "tests/FlashAttention/validate_two_sm.py",
+    "sha256_before": "f67e865ca94b7f931db8b862763596989972f785d8c712709c038becf0a189f6",
+    "sha256_after_move": "f67e865ca94b7f931db8b862763596989972f785d8c712709c038becf0a189f6"
+  },
+  {
+    "source": "FlashAttention/validation.py",
+    "destination": "tests/FlashAttention/validation.py",
+    "sha256_before": "28dcdee6631d619e0da368fdee7c4c686319320ddca898877e13e94a62b9097f",
+    "sha256_after_move": "28dcdee6631d619e0da368fdee7c4c686319320ddca898877e13e94a62b9097f"
+  },
+  {
+    "source": "FlashAttention/verify_arch.sh",
+    "destination": "tests/FlashAttention/verify_arch.sh",
+    "sha256_before": "09d09a648e47406c5dfbc208857b2f97eec8fb254a64abeabc712ac2195ddb7a",
+    "sha256_after_move": "09d09a648e47406c5dfbc208857b2f97eec8fb254a64abeabc712ac2195ddb7a"
+  },
+  {
+    "source": "FlashAttention/results/advanced-sanitizer-initcheck.log",
+    "destination": "tests/FlashAttention/results/advanced-sanitizer-initcheck.log",
+    "sha256_before": "b8d2cd6e2caa1125a6165cd17fe93ae628e7f68ffc1f9a2e4e064f4c381c11c0",
+    "sha256_after_move": "b8d2cd6e2caa1125a6165cd17fe93ae628e7f68ffc1f9a2e4e064f4c381c11c0"
+  },
+  {
+    "source": "FlashAttention/results/advanced-sanitizer-memcheck.log",
+    "destination": "tests/FlashAttention/results/advanced-sanitizer-memcheck.log",
+    "sha256_before": "b8d2cd6e2caa1125a6165cd17fe93ae628e7f68ffc1f9a2e4e064f4c381c11c0",
+    "sha256_after_move": "b8d2cd6e2caa1125a6165cd17fe93ae628e7f68ffc1f9a2e4e064f4c381c11c0"
+  },
+  {
+    "source": "FlashAttention/results/advanced-sanitizer-racecheck.log",
+    "destination": "tests/FlashAttention/results/advanced-sanitizer-racecheck.log",
+    "sha256_before": "6d1c5f3b7be8dbeacee7a2ab2383cbca0b6f1a985722132adb737364648b51bd",
+    "sha256_after_move": "6d1c5f3b7be8dbeacee7a2ab2383cbca0b6f1a985722132adb737364648b51bd"
+  },
+  {
+    "source": "FlashAttention/results/advanced-sanitizer-synccheck.log",
+    "destination": "tests/FlashAttention/results/advanced-sanitizer-synccheck.log",
+    "sha256_before": "b8d2cd6e2caa1125a6165cd17fe93ae628e7f68ffc1f9a2e4e064f4c381c11c0",
+    "sha256_after_move": "b8d2cd6e2caa1125a6165cd17fe93ae628e7f68ffc1f9a2e4e064f4c381c11c0"
+  },
+  {
+    "source": "FlashAttention/results/architecture-instruction-evidence.json",
+    "destination": "tests/FlashAttention/results/architecture-instruction-evidence.json",
+    "sha256_before": "85ceb6bd5cfb454d3d2cf8765e50c72d1f09ca33921b5c3ae44cba25a30b850d",
+    "sha256_after_move": "85ceb6bd5cfb454d3d2cf8765e50c72d1f09ca33921b5c3ae44cba25a30b850d"
+  },
+  {
+    "source": "FlashAttention/results/architecture-not-executed.log",
+    "destination": "tests/FlashAttention/results/architecture-not-executed.log",
+    "sha256_before": "a0047f9196d5a1c607a15bd9f2a882ea0a7054e8323f73ccd1db59ec917f8422",
+    "sha256_after_move": "a0047f9196d5a1c607a15bd9f2a882ea0a7054e8323f73ccd1db59ec917f8422"
+  },
+  {
+    "source": "FlashAttention/results/backward-sanitizer-initcheck.log",
+    "destination": "tests/FlashAttention/results/backward-sanitizer-initcheck.log",
+    "sha256_before": "5929a379ad6806af7be04ea871480aa03b7ec2804ef0dde0a047f1036c1e3553",
+    "sha256_after_move": "5929a379ad6806af7be04ea871480aa03b7ec2804ef0dde0a047f1036c1e3553"
+  },
+  {
+    "source": "FlashAttention/results/backward-sanitizer-memcheck.log",
+    "destination": "tests/FlashAttention/results/backward-sanitizer-memcheck.log",
+    "sha256_before": "5929a379ad6806af7be04ea871480aa03b7ec2804ef0dde0a047f1036c1e3553",
+    "sha256_after_move": "5929a379ad6806af7be04ea871480aa03b7ec2804ef0dde0a047f1036c1e3553"
+  },
+  {
+    "source": "FlashAttention/results/backward-sanitizer-racecheck.log",
+    "destination": "tests/FlashAttention/results/backward-sanitizer-racecheck.log",
+    "sha256_before": "cefece709fa5acdd08eabdfe12e5087ec96d2ab3524e5a1236097e845525e584",
+    "sha256_after_move": "cefece709fa5acdd08eabdfe12e5087ec96d2ab3524e5a1236097e845525e584"
+  },
+  {
+    "source": "FlashAttention/results/backward-sanitizer-synccheck.log",
+    "destination": "tests/FlashAttention/results/backward-sanitizer-synccheck.log",
+    "sha256_before": "5929a379ad6806af7be04ea871480aa03b7ec2804ef0dde0a047f1036c1e3553",
+    "sha256_after_move": "5929a379ad6806af7be04ea871480aa03b7ec2804ef0dde0a047f1036c1e3553"
+  },
+  {
+    "source": "FlashAttention/results/backward-validation.json",
+    "destination": "tests/FlashAttention/results/backward-validation.json",
+    "sha256_before": "41cb3806aa50361b74babb5d4d5265a70adf8a5bdc5244c9a332d529beb3315c",
+    "sha256_after_move": "41cb3806aa50361b74babb5d4d5265a70adf8a5bdc5244c9a332d529beb3315c"
+  },
+  {
+    "source": "FlashAttention/results/backward-validation.log",
+    "destination": "tests/FlashAttention/results/backward-validation.log",
+    "sha256_before": "bdc10ea33d51da1d73c5671654608a99ad76d505cca7e87b2a3c5b3c962432c4",
+    "sha256_after_move": "bdc10ea33d51da1d73c5671654608a99ad76d505cca7e87b2a3c5b3c962432c4"
+  },
+  {
+    "source": "FlashAttention/results/base-validation.log",
+    "destination": "tests/FlashAttention/results/base-validation.log",
+    "sha256_before": "f4c6054a8bbf9fd7120bad9d63aad90d1d9c3ed84f39acf238718fc43cfdf91e",
+    "sha256_after_move": "f4c6054a8bbf9fd7120bad9d63aad90d1d9c3ed84f39acf238718fc43cfdf91e"
+  },
+  {
+    "source": "FlashAttention/results/branch-safety.json",
+    "destination": "tests/FlashAttention/results/branch-safety.json",
+    "sha256_before": "46758be33d6ca3de071985e35a3a54f02ec7a1648a48d2771b1a5cfd80241263",
+    "sha256_after_move": "46758be33d6ca3de071985e35a3a54f02ec7a1648a48d2771b1a5cfd80241263"
+  },
+  {
+    "source": "FlashAttention/results/edge-validation.json",
+    "destination": "tests/FlashAttention/results/edge-validation.json",
+    "sha256_before": "504217ea487a447a033e4ca8d93aa01128c922b81a1dfd1394669f5a497779c9",
+    "sha256_after_move": "504217ea487a447a033e4ca8d93aa01128c922b81a1dfd1394669f5a497779c9"
+  },
+  {
+    "source": "FlashAttention/results/edge-validation.log",
+    "destination": "tests/FlashAttention/results/edge-validation.log",
+    "sha256_before": "dfbb5dec9ba09dac120376b36b8a731b66345a99b1944e1d18dd865e65444e09",
+    "sha256_after_move": "dfbb5dec9ba09dac120376b36b8a731b66345a99b1944e1d18dd865e65444e09"
+  },
+  {
+    "source": "FlashAttention/results/exp2-fit.json",
+    "destination": "tests/FlashAttention/results/exp2-fit.json",
+    "sha256_before": "9b3792364b59bd8ea317bc7d82cd4f2e45cb8d5e05f1fd943ca26089d5a98b6e",
+    "sha256_after_move": "9b3792364b59bd8ea317bc7d82cd4f2e45cb8d5e05f1fd943ca26089d5a98b6e"
+  },
+  {
+    "source": "FlashAttention/results/final-advanced-safety.log",
+    "destination": "tests/FlashAttention/results/final-advanced-safety.log",
+    "sha256_before": "cdd4729d7ba13eddfe9521deed2f107f0c89837cedeb73768745054021dd9e88",
+    "sha256_after_move": "cdd4729d7ba13eddfe9521deed2f107f0c89837cedeb73768745054021dd9e88"
+  },
+  {
+    "source": "FlashAttention/results/final-backward.log",
+    "destination": "tests/FlashAttention/results/final-backward.log",
+    "sha256_before": "bdc10ea33d51da1d73c5671654608a99ad76d505cca7e87b2a3c5b3c962432c4",
+    "sha256_after_move": "bdc10ea33d51da1d73c5671654608a99ad76d505cca7e87b2a3c5b3c962432c4"
+  },
+  {
+    "source": "FlashAttention/results/final-register-p-async.log",
+    "destination": "tests/FlashAttention/results/final-register-p-async.log",
+    "sha256_before": "4a798e2429983780ebe5969da68d6a8b88f6f128db6c37cb61cf7f81ba31f0d1",
+    "sha256_after_move": "4a798e2429983780ebe5969da68d6a8b88f6f128db6c37cb61cf7f81ba31f0d1"
+  },
+  {
+    "source": "FlashAttention/results/final-register-p.log",
+    "destination": "tests/FlashAttention/results/final-register-p.log",
+    "sha256_before": "887067ba4f21954db7bb09d1c1af08efe7fc4c685de73aedc0d28208241b5480",
+    "sha256_after_move": "887067ba4f21954db7bb09d1c1af08efe7fc4c685de73aedc0d28208241b5480"
+  },
+  {
+    "source": "FlashAttention/results/final-validation.log",
+    "destination": "tests/FlashAttention/results/final-validation.log",
+    "sha256_before": "f4c6054a8bbf9fd7120bad9d63aad90d1d9c3ed84f39acf238718fc43cfdf91e",
+    "sha256_after_move": "f4c6054a8bbf9fd7120bad9d63aad90d1d9c3ed84f39acf238718fc43cfdf91e"
+  },
+  {
+    "source": "FlashAttention/results/fp8-recipe-validation.json",
+    "destination": "tests/FlashAttention/results/fp8-recipe-validation.json",
+    "sha256_before": "fffc693a3565a260f8b0ec846507b383e27677a2a8867f458acc478c522def8a",
+    "sha256_after_move": "fffc693a3565a260f8b0ec846507b383e27677a2a8867f458acc478c522def8a"
+  },
+  {
+    "source": "FlashAttention/results/fp8-recipe-validation.log",
+    "destination": "tests/FlashAttention/results/fp8-recipe-validation.log",
+    "sha256_before": "524b7852666142a070ae90557d1c1de2f4f1eb6ed3f937ae5bbc66655b24c12f",
+    "sha256_after_move": "524b7852666142a070ae90557d1c1de2f4f1eb6ed3f937ae5bbc66655b24c12f"
+  },
+  {
+    "source": "FlashAttention/results/fp8-transform-timings.json",
+    "destination": "tests/FlashAttention/results/fp8-transform-timings.json",
+    "sha256_before": "d02ada6cd0f68148834cc8c4eaf703988d14fbb514900c8528d083d99f6b3c9b",
+    "sha256_after_move": "d02ada6cd0f68148834cc8c4eaf703988d14fbb514900c8528d083d99f6b3c9b"
+  },
+  {
+    "source": "FlashAttention/results/fp8-transform-timings.log",
+    "destination": "tests/FlashAttention/results/fp8-transform-timings.log",
+    "sha256_before": "1a3c0c194c829acc3bd77f7634e2ebd6c037f03f8b7c45b9494935e54bfdef36",
+    "sha256_after_move": "1a3c0c194c829acc3bd77f7634e2ebd6c037f03f8b7c45b9494935e54bfdef36"
+  },
+  {
+    "source": "FlashAttention/results/full8192-validation.json",
+    "destination": "tests/FlashAttention/results/full8192-validation.json",
+    "sha256_before": "5e3f85414b089527227abe4b52082063d703202a8e998750e8bac06abaf81cab",
+    "sha256_after_move": "5e3f85414b089527227abe4b52082063d703202a8e998750e8bac06abaf81cab"
+  },
+  {
+    "source": "FlashAttention/results/full8192-validation.log",
+    "destination": "tests/FlashAttention/results/full8192-validation.log",
+    "sha256_before": "0f8f0e80d3ca3a4d47847364f203cee05e30df61e143811a2e72dd94762099fd",
+    "sha256_after_move": "0f8f0e80d3ca3a4d47847364f203cee05e30df61e143811a2e72dd94762099fd"
+  },
+  {
+    "source": "FlashAttention/results/lpt-scheduler-validation.json",
+    "destination": "tests/FlashAttention/results/lpt-scheduler-validation.json",
+    "sha256_before": "e282df127ff4e0700fe44f44ef481d5ab6e770bef64206d89ba8018f52850864",
+    "sha256_after_move": "e282df127ff4e0700fe44f44ef481d5ab6e770bef64206d89ba8018f52850864"
+  },
+  {
+    "source": "FlashAttention/results/partial-exp-validation.json",
+    "destination": "tests/FlashAttention/results/partial-exp-validation.json",
+    "sha256_before": "c02e6be54c45eb2cb4102794610c1c24e3cfd79108b52b878026cf0b5115f3b2",
+    "sha256_after_move": "c02e6be54c45eb2cb4102794610c1c24e3cfd79108b52b878026cf0b5115f3b2"
+  },
+  {
+    "source": "FlashAttention/results/partial-exp.log",
+    "destination": "tests/FlashAttention/results/partial-exp.log",
+    "sha256_before": "3ac86d189824c0e342a9d457240375f2bb1a7e98a9da5d647771a03cc3dae1c9",
+    "sha256_after_move": "3ac86d189824c0e342a9d457240375f2bb1a7e98a9da5d647771a03cc3dae1c9"
+  },
+  {
+    "source": "FlashAttention/results/register-p-async.log",
+    "destination": "tests/FlashAttention/results/register-p-async.log",
+    "sha256_before": "4a798e2429983780ebe5969da68d6a8b88f6f128db6c37cb61cf7f81ba31f0d1",
+    "sha256_after_move": "4a798e2429983780ebe5969da68d6a8b88f6f128db6c37cb61cf7f81ba31f0d1"
+  },
+  {
+    "source": "FlashAttention/results/register-p-validation.json",
+    "destination": "tests/FlashAttention/results/register-p-validation.json",
+    "sha256_before": "594bbd2bb22dd08edd9b82e0d0d4e67a15fac70f83151ffe90efb6095da6d520",
+    "sha256_after_move": "594bbd2bb22dd08edd9b82e0d0d4e67a15fac70f83151ffe90efb6095da6d520"
+  },
+  {
+    "source": "FlashAttention/results/register-p-validation.log",
+    "destination": "tests/FlashAttention/results/register-p-validation.log",
+    "sha256_before": "67cab839e9663649ac37cdbd53e2a2aee31f00e63af9cce578f0b665e8c04f5e",
+    "sha256_after_move": "67cab839e9663649ac37cdbd53e2a2aee31f00e63af9cce578f0b665e8c04f5e"
+  },
+  {
+    "source": "FlashAttention/results/sanitizer-initcheck.log",
+    "destination": "tests/FlashAttention/results/sanitizer-initcheck.log",
+    "sha256_before": "6aeb4533e0844af902c8331b88085f72497bc76a55b5bfeb230a3cef0fd16df8",
+    "sha256_after_move": "6aeb4533e0844af902c8331b88085f72497bc76a55b5bfeb230a3cef0fd16df8"
+  },
+  {
+    "source": "FlashAttention/results/sanitizer-memcheck.log",
+    "destination": "tests/FlashAttention/results/sanitizer-memcheck.log",
+    "sha256_before": "6aeb4533e0844af902c8331b88085f72497bc76a55b5bfeb230a3cef0fd16df8",
+    "sha256_after_move": "6aeb4533e0844af902c8331b88085f72497bc76a55b5bfeb230a3cef0fd16df8"
+  },
+  {
+    "source": "FlashAttention/results/sanitizer-racecheck.log",
+    "destination": "tests/FlashAttention/results/sanitizer-racecheck.log",
+    "sha256_before": "3c3f0c2f0015c634ea592fc5600e89f5a647414c2aedc287ce9941ee4a384f41",
+    "sha256_after_move": "3c3f0c2f0015c634ea592fc5600e89f5a647414c2aedc287ce9941ee4a384f41"
+  },
+  {
+    "source": "FlashAttention/results/sanitizer-synccheck.log",
+    "destination": "tests/FlashAttention/results/sanitizer-synccheck.log",
+    "sha256_before": "6aeb4533e0844af902c8331b88085f72497bc76a55b5bfeb230a3cef0fd16df8",
+    "sha256_after_move": "6aeb4533e0844af902c8331b88085f72497bc76a55b5bfeb230a3cef0fd16df8"
+  },
+  {
+    "source": "FlashAttention/results/sanitizer_driver",
+    "destination": "tests/FlashAttention/results/sanitizer_driver",
+    "sha256_before": "2ce2830c9d1c3f30a7613d498f9d89230ae4e2b8a3e9118f8613c95756b82445",
+    "sha256_after_move": "2ce2830c9d1c3f30a7613d498f9d89230ae4e2b8a3e9118f8613c95756b82445"
+  },
+  {
+    "source": "FlashAttention/results/splitk-validation.json",
+    "destination": "tests/FlashAttention/results/splitk-validation.json",
+    "sha256_before": "3e8968b960036de648712c385a91be417b4f3ccef63a34330af635444e406d61",
+    "sha256_after_move": "3e8968b960036de648712c385a91be417b4f3ccef63a34330af635444e406d61"
+  },
+  {
+    "source": "FlashAttention/results/splitk-validation.log",
+    "destination": "tests/FlashAttention/results/splitk-validation.log",
+    "sha256_before": "98af6454f8f3637a1e388aff6995b64b327b178a7faf264aeb02a119a2052eef",
+    "sha256_after_move": "98af6454f8f3637a1e388aff6995b64b327b178a7faf264aeb02a119a2052eef"
+  },
+  {
+    "source": "FlashAttention/results/stage-index.json",
+    "destination": "tests/FlashAttention/results/stage-index.json",
+    "sha256_before": "56bd7aa9616899ad0679ef7701beeec0769e10e044a0784c7536b7a4fc94a89c",
+    "sha256_after_move": "56bd7aa9616899ad0679ef7701beeec0769e10e044a0784c7536b7a4fc94a89c"
+  },
+  {
+    "source": "FlashAttention/results/step0_materialized-timings.json",
+    "destination": "tests/FlashAttention/results/step0_materialized-timings.json",
+    "sha256_before": "ddfc081a6acf6b0fa479047c9256eb0df17cf09aa61375a543b52fd8dcf94f70",
+    "sha256_after_move": "ddfc081a6acf6b0fa479047c9256eb0df17cf09aa61375a543b52fd8dcf94f70"
+  },
+  {
+    "source": "FlashAttention/results/step0_materialized-validation.json",
+    "destination": "tests/FlashAttention/results/step0_materialized-validation.json",
+    "sha256_before": "82885bb713ccc76c6b8d18c7fde6594e8dec13c0833f1d2b5d137d1a7c437390",
+    "sha256_after_move": "82885bb713ccc76c6b8d18c7fde6594e8dec13c0833f1d2b5d137d1a7c437390"
+  },
+  {
+    "source": "FlashAttention/results/step1_shared_allkv-timings.json",
+    "destination": "tests/FlashAttention/results/step1_shared_allkv-timings.json",
+    "sha256_before": "bbc37d045e936ac34bb8feb25742eae31f365557775b2708739714263af086f4",
+    "sha256_after_move": "bbc37d045e936ac34bb8feb25742eae31f365557775b2708739714263af086f4"
+  },
+  {
+    "source": "FlashAttention/results/step1_shared_allkv-validation.json",
+    "destination": "tests/FlashAttention/results/step1_shared_allkv-validation.json",
+    "sha256_before": "bfd1f1d1cbef348795f539cbc4534673d9997514e8d30059669d0e1222702332",
+    "sha256_after_move": "bfd1f1d1cbef348795f539cbc4534673d9997514e8d30059669d0e1222702332"
+  },
+  {
+    "source": "FlashAttention/results/step2_online-timings.json",
+    "destination": "tests/FlashAttention/results/step2_online-timings.json",
+    "sha256_before": "d9eae5f4ce4be7fe71c0a4540527f2ea220fbb06681bcd7daa0e00dca15dbdf6",
+    "sha256_after_move": "d9eae5f4ce4be7fe71c0a4540527f2ea220fbb06681bcd7daa0e00dca15dbdf6"
+  },
+  {
+    "source": "FlashAttention/results/step2_online-validation.json",
+    "destination": "tests/FlashAttention/results/step2_online-validation.json",
+    "sha256_before": "b2ca24658a38a6903fb13682525f4225134e06dc90a3aafe18af8ccdd2d4068f",
+    "sha256_after_move": "b2ca24658a38a6903fb13682525f4225134e06dc90a3aafe18af8ccdd2d4068f"
+  },
+  {
+    "source": "FlashAttention/results/step3_async_double-timings.json",
+    "destination": "tests/FlashAttention/results/step3_async_double-timings.json",
+    "sha256_before": "7e5ec5525ea277a524393e2d32c38ce306b2eb8521c07c82696e3ad7bc1fd4ac",
+    "sha256_after_move": "7e5ec5525ea277a524393e2d32c38ce306b2eb8521c07c82696e3ad7bc1fd4ac"
+  },
+  {
+    "source": "FlashAttention/results/step3_async_double-validation.json",
+    "destination": "tests/FlashAttention/results/step3_async_double-validation.json",
+    "sha256_before": "01084f6adecf34518b268f0735fbb38a63ec42f300cfe89da11e772560f44b94",
+    "sha256_after_move": "01084f6adecf34518b268f0735fbb38a63ec42f300cfe89da11e772560f44b94"
+  },
+  {
+    "source": "FlashAttention/results/step4c_register_p_mma-validation.json",
+    "destination": "tests/FlashAttention/results/step4c_register_p_mma-validation.json",
+    "sha256_before": "34f4d6a398deb1961846525282290031ada2874c323f8154b48c188e70758700",
+    "sha256_after_move": "34f4d6a398deb1961846525282290031ada2874c323f8154b48c188e70758700"
+  },
+  {
+    "source": "FlashAttention/results/step4d_register_p_async-validation.json",
+    "destination": "tests/FlashAttention/results/step4d_register_p_async-validation.json",
+    "sha256_before": "1778613476b48cd2a6677ed31e48ba83cb515a653ac55d36512617685e4b249d",
+    "sha256_after_move": "1778613476b48cd2a6677ed31e48ba83cb515a653ac55d36512617685e4b249d"
+  },
+  {
+    "source": "FlashAttention/results/step4_nonmatmul-timings.json",
+    "destination": "tests/FlashAttention/results/step4_nonmatmul-timings.json",
+    "sha256_before": "bbba085712dd36dde3369316b463cb90efcaec9442767f6b743b60d363f88879",
+    "sha256_after_move": "bbba085712dd36dde3369316b463cb90efcaec9442767f6b743b60d363f88879"
+  },
+  {
+    "source": "FlashAttention/results/step4_nonmatmul-validation.json",
+    "destination": "tests/FlashAttention/results/step4_nonmatmul-validation.json",
+    "sha256_before": "50098973093d10c317f557eade56b6419d7edc13d6b9cc59673d8d9535208edb",
+    "sha256_after_move": "50098973093d10c317f557eade56b6419d7edc13d6b9cc59673d8d9535208edb"
+  },
+  {
+    "source": "FlashAttention/results/tensor-validation.json",
+    "destination": "tests/FlashAttention/results/tensor-validation.json",
+    "sha256_before": "748941ede1b1c03deaa25731e5b4eaefbf50fed0d663d47556e664a453657eb6",
+    "sha256_after_move": "748941ede1b1c03deaa25731e5b4eaefbf50fed0d663d47556e664a453657eb6"
+  },
+  {
+    "source": "FlashAttention/results/tensor-validation.log",
+    "destination": "tests/FlashAttention/results/tensor-validation.log",
+    "sha256_before": "d3f0d9f5062a0d1268e509f367215150cb713853590588f6c70bc0368d546bc5",
+    "sha256_after_move": "d3f0d9f5062a0d1268e509f367215150cb713853590588f6c70bc0368d546bc5"
+  },
+  {
+    "source": "FlashAttention/results/two-sm-embedding-validation.json",
+    "destination": "tests/FlashAttention/results/two-sm-embedding-validation.json",
+    "sha256_before": "405aa3f548beebc4f55ed6366fed2637192d1c40348269db34b5ac5d2b1e3721",
+    "sha256_after_move": "405aa3f548beebc4f55ed6366fed2637192d1c40348269db34b5ac5d2b1e3721"
+  },
+  {
+    "source": "FlashAttention/results/two-sm-embedding.log",
+    "destination": "tests/FlashAttention/results/two-sm-embedding.log",
+    "sha256_before": "c1f16a8a82c9aeaf61f12b22f547d6ee0ebb98c239b12314d22f0bebb0fde7f7",
+    "sha256_after_move": "c1f16a8a82c9aeaf61f12b22f547d6ee0ebb98c239b12314d22f0bebb0fde7f7"
+  },
+  {
+    "source": "FlashAttention/results/build/step0_materialized.log",
+    "destination": "tests/FlashAttention/results/build/step0_materialized.log",
+    "sha256_before": "fca80d18490645ed772cec2b84da0025c38d304a97c589662a8a10a8f5d531a7",
+    "sha256_after_move": "fca80d18490645ed772cec2b84da0025c38d304a97c589662a8a10a8f5d531a7"
+  },
+  {
+    "source": "FlashAttention/results/build/step1_shared_allkv.log",
+    "destination": "tests/FlashAttention/results/build/step1_shared_allkv.log",
+    "sha256_before": "82703cf245808c194b279c2e0fe0005820f638ef0ff13ef2b414072cd26a0065",
+    "sha256_after_move": "82703cf245808c194b279c2e0fe0005820f638ef0ff13ef2b414072cd26a0065"
+  },
+  {
+    "source": "FlashAttention/results/build/step2_online.log",
+    "destination": "tests/FlashAttention/results/build/step2_online.log",
+    "sha256_before": "dac5050fb87c56a9e9469e73b7e209d6ecc3e28ec55daa552f1040efc91039ba",
+    "sha256_after_move": "dac5050fb87c56a9e9469e73b7e209d6ecc3e28ec55daa552f1040efc91039ba"
+  },
+  {
+    "source": "FlashAttention/results/build/step3_async_double.log",
+    "destination": "tests/FlashAttention/results/build/step3_async_double.log",
+    "sha256_before": "c4cdb19145c98f7c83d55bcc545c19f2e958174c77594cd38b7cdd0533f3ee8a",
+    "sha256_after_move": "c4cdb19145c98f7c83d55bcc545c19f2e958174c77594cd38b7cdd0533f3ee8a"
+  },
+  {
+    "source": "FlashAttention/results/build/step4b_tensor_mma.log",
+    "destination": "tests/FlashAttention/results/build/step4b_tensor_mma.log",
+    "sha256_before": "cee5d2d61704cb7947092f9f6a041fbae9ce4dfc42b40c543f14c73e71f03641",
+    "sha256_after_move": "cee5d2d61704cb7947092f9f6a041fbae9ce4dfc42b40c543f14c73e71f03641"
+  },
+  {
+    "source": "FlashAttention/results/build/step4c_register_p_mma.log",
+    "destination": "tests/FlashAttention/results/build/step4c_register_p_mma.log",
+    "sha256_before": "8ce970c27a55db98abc61fe16e087ce98c6395157a9064e8da97d2f2c85cbd31",
+    "sha256_after_move": "8ce970c27a55db98abc61fe16e087ce98c6395157a9064e8da97d2f2c85cbd31"
+  },
+  {
+    "source": "FlashAttention/results/build/step4d_register_p_async.log",
+    "destination": "tests/FlashAttention/results/build/step4d_register_p_async.log",
+    "sha256_before": "de72a74404fe7ca7623cb4c0c028dcb12a7aad4631a95d636bde82aac23b5dee",
+    "sha256_after_move": "de72a74404fe7ca7623cb4c0c028dcb12a7aad4631a95d636bde82aac23b5dee"
+  },
+  {
+    "source": "FlashAttention/results/build/step4_nonmatmul.log",
+    "destination": "tests/FlashAttention/results/build/step4_nonmatmul.log",
+    "sha256_before": "d5f87af55376270261b34e58eb25cfbfe185e6563431cb03ca18b528a33c09b1",
+    "sha256_after_move": "d5f87af55376270261b34e58eb25cfbfe185e6563431cb03ca18b528a33c09b1"
+  },
+  {
+    "source": "FlashAttention/results/build/step5a_hopper_tma.log",
+    "destination": "tests/FlashAttention/results/build/step5a_hopper_tma.log",
+    "sha256_before": "e5bd1407ebbcd56aef1d69b273c57275ecfed076da479a1fc359acbf587ae3a7",
+    "sha256_after_move": "e5bd1407ebbcd56aef1d69b273c57275ecfed076da479a1fc359acbf587ae3a7"
+  },
+  {
+    "source": "FlashAttention/results/build/step5b_hopper_cooperative.log",
+    "destination": "tests/FlashAttention/results/build/step5b_hopper_cooperative.log",
+    "sha256_before": "d84538fa64be9fc7fa4e933a3f0f86a8563445315a47f62607ca13d87627c54b",
+    "sha256_after_move": "d84538fa64be9fc7fa4e933a3f0f86a8563445315a47f62607ca13d87627c54b"
+  },
+  {
+    "source": "FlashAttention/results/build/step5c_hopper_pingpong.log",
+    "destination": "tests/FlashAttention/results/build/step5c_hopper_pingpong.log",
+    "sha256_before": "dccba0af8241774501d30d34f04cb9affbd5730912a022453c503269532dcfb8",
+    "sha256_after_move": "dccba0af8241774501d30d34f04cb9affbd5730912a022453c503269532dcfb8"
+  },
+  {
+    "source": "FlashAttention/results/build/step6_hopper_fp8.log",
+    "destination": "tests/FlashAttention/results/build/step6_hopper_fp8.log",
+    "sha256_before": "2fee9d070425e6406bcaa8dc7434c871679a281edc981f98cf5509b34d213241",
+    "sha256_after_move": "2fee9d070425e6406bcaa8dc7434c871679a281edc981f98cf5509b34d213241"
+  },
+  {
+    "source": "FlashAttention/results/build/step6_recipe-sm90a.log",
+    "destination": "tests/FlashAttention/results/build/step6_recipe-sm90a.log",
+    "sha256_before": "504d0abd2214cb649358f22d80ea8be7a394bc9d137cf15083788caabd174b61",
+    "sha256_after_move": "504d0abd2214cb649358f22d80ea8be7a394bc9d137cf15083788caabd174b61"
+  },
+  {
+    "source": "FlashAttention/results/build/step7a_blackwell_tmem.log",
+    "destination": "tests/FlashAttention/results/build/step7a_blackwell_tmem.log",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after_move": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "FlashAttention/results/build/step7b_partial_exp_lpt.log",
+    "destination": "tests/FlashAttention/results/build/step7b_partial_exp_lpt.log",
+    "sha256_before": "fef11aa54d5fe62cd15e83c9bb57fdb98d98e993e9baa55490615bd27ca8358b",
+    "sha256_after_move": "fef11aa54d5fe62cd15e83c9bb57fdb98d98e993e9baa55490615bd27ca8358b"
+  },
+  {
+    "source": "FlashAttention/results/build/step7c_twocta_deterministic.log",
+    "destination": "tests/FlashAttention/results/build/step7c_twocta_deterministic.log",
+    "sha256_before": "c7583acb77afff489a9374c9396b86a8c41f61c959b471ace45f3609ae77dc53",
+    "sha256_after_move": "c7583acb77afff489a9374c9396b86a8c41f61c959b471ace45f3609ae77dc53"
+  },
+  {
+    "source": "FlashAttention/results/build/step7d_native_two_sm.log",
+    "destination": "tests/FlashAttention/results/build/step7d_native_two_sm.log",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after_move": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "FlashAttention/results/build/step7d_regular-sm100a.log",
+    "destination": "tests/FlashAttention/results/build/step7d_regular-sm100a.log",
+    "sha256_before": "9c87aaa7bed3cd7a3b3bdeaa213dbd2c3084821b3a185d3950ce6e752fa265f1",
+    "sha256_after_move": "9c87aaa7bed3cd7a3b3bdeaa213dbd2c3084821b3a185d3950ce6e752fa265f1"
+  },
+  {
+    "source": "FlashAttention/results/build/step7e_blackwell_integrated.log",
+    "destination": "tests/FlashAttention/results/build/step7e_blackwell_integrated.log",
+    "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_after_move": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "FlashAttention/results/build/step8a_backward_atomic.log",
+    "destination": "tests/FlashAttention/results/build/step8a_backward_atomic.log",
+    "sha256_before": "3f84a1d3f12a4f814c3a7433be4648dff31925a8fbcde5e244105f553e782d43",
+    "sha256_after_move": "3f84a1d3f12a4f814c3a7433be4648dff31925a8fbcde5e244105f553e782d43"
+  },
+  {
+    "source": "FlashAttention/results/build/step8b_backward_pairkeys.log",
+    "destination": "tests/FlashAttention/results/build/step8b_backward_pairkeys.log",
+    "sha256_before": "5996bc6d46b87a54e1ee6973a43b5afe9dfe93faccb7651b886c1cda96e3b5cc",
+    "sha256_after_move": "5996bc6d46b87a54e1ee6973a43b5afe9dfe93faccb7651b886c1cda96e3b5cc"
+  },
+  {
+    "source": "FlashAttention/results/build/step8c_backward_deterministic.log",
+    "destination": "tests/FlashAttention/results/build/step8c_backward_deterministic.log",
+    "sha256_before": "c7a21dcb5ab6658d886c2ba4f4118b51a16c29ff1971210d4eae5929e8f5ce14",
+    "sha256_after_move": "c7a21dcb5ab6658d886c2ba4f4118b51a16c29ff1971210d4eae5929e8f5ce14"
+  },
+  {
+    "source": "FlashAttention/results/build/step8d_cluster_pairkeys.log",
+    "destination": "tests/FlashAttention/results/build/step8d_cluster_pairkeys.log",
+    "sha256_before": "474c0ba8c1c8ac374059f960bcd22c0b0c6d2a72c3617419ed6de99f8c727c68",
+    "sha256_after_move": "474c0ba8c1c8ac374059f960bcd22c0b0c6d2a72c3617419ed6de99f8c727c68"
+  },
+  {
+    "source": "FlashAttention/__pycache__/validate_fp8_recipe.cpython-312.pyc",
+    "destination": "tests/FlashAttention/maintenance/pre-migration-pycache/validate_fp8_recipe.cpython-312.pyc",
+    "sha256_before": "2b23bf7b6e6abf96dd701a67e1d93fb9f9f4bc8e23224893baba72635a023ae5",
+    "sha256_after_move": "2b23bf7b6e6abf96dd701a67e1d93fb9f9f4bc8e23224893baba72635a023ae5"
+  },
+  {
+    "source": "FlashAttention/__pycache__/validate_partial_exp.cpython-312.pyc",
+    "destination": "tests/FlashAttention/maintenance/pre-migration-pycache/validate_partial_exp.cpython-312.pyc",
+    "sha256_before": "ff759e52ace2c548d307976d60cca0040b23a2f0975dd9d5bd4da05ca87af5bc",
+    "sha256_after_move": "ff759e52ace2c548d307976d60cca0040b23a2f0975dd9d5bd4da05ca87af5bc"
+  },
+  {
+    "source": "FlashAttention/__pycache__/validation.cpython-312.pyc",
+    "destination": "tests/FlashAttention/maintenance/pre-migration-pycache/validation.cpython-312.pyc",
+    "sha256_before": "d7329b87e3ff17a719682127dd54a8a0679887461701fa6c0936bff4b4ec2965",
+    "sha256_after_move": "d7329b87e3ff17a719682127dd54a8a0679887461701fa6c0936bff4b4ec2965"
+  },
+  {
+    "source": "FlashAttention/step7d_native_two_sm/validate_two_sm.py",
+    "destination": "tests/FlashAttention/step7d_native_two_sm/validate_two_sm.py",
+    "sha256_before": "f67e865ca94b7f931db8b862763596989972f785d8c712709c038becf0a189f6",
+    "sha256_after_move": "f67e865ca94b7f931db8b862763596989972f785d8c712709c038becf0a189f6"
+  },
+  {
+    "source": "FlashAttention/SYNC_MANIFEST.json",
+    "destination": "tests/FlashAttention/maintenance/SYNC_MANIFEST.json",
+    "sha256_before": "ba2bf360c0b9a8845b49c63a534c148db76c0372ceac0fee4a695d8a90acd33a",
+    "sha256_after_move": "ba2bf360c0b9a8845b49c63a534c148db76c0372ceac0fee4a695d8a90acd33a"
+  },
+  {
+    "source": "FlashAttention/COVERAGE.md",
+    "destination": "tests/FlashAttention/maintenance/documents-before-merge/COVERAGE.md",
+    "sha256_before": "19056b290b34af1ed3f6e567f12f938ff4beb5340f109a84e7aae429efcd78f5",
+    "sha256_after_move": "19056b290b34af1ed3f6e567f12f938ff4beb5340f109a84e7aae429efcd78f5"
+  },
+  {
+    "source": "FlashAttention/IMPLEMENTATION.md",
+    "destination": "tests/FlashAttention/maintenance/documents-before-merge/IMPLEMENTATION.md",
+    "sha256_before": "447940062c4f2024c5aa9b983134761c8664660c3694ab4cdb2a344afe6f462a",
+    "sha256_after_move": "447940062c4f2024c5aa9b983134761c8664660c3694ab4cdb2a344afe6f462a"
+  },
+  {
+    "source": "FlashAttention/STATUS.md",
+    "destination": "tests/FlashAttention/maintenance/documents-before-merge/STATUS.md",
+    "sha256_before": "8cd422381c410ec3a906eac33c2bb1b0aa9c001ce6fdcb8434ae0152c8879f28",
+    "sha256_after_move": "8cd422381c410ec3a906eac33c2bb1b0aa9c001ce6fdcb8434ae0152c8879f28"
+  }
+]

@@ -12,9 +12,9 @@
 cd /root/cuda_ops/QKNormRoPE
 source /root/cuda_ops/env.sh
 bash build.sh step3_warp_head
-flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step3_warp_head
-flock -x /tmp/cuda_ops_gpu.lock python validate_variants.py
-flock -x /tmp/cuda_ops_gpu.lock python benchmark_timings.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validation.py --stage step3_warp_head
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validate_variants.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/benchmark_timings.py
 ```
 
 状态：已实现、已编译；已在RTX4090运行；编译器对照的数值差异单独记录。

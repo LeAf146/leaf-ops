@@ -12,8 +12,8 @@
 cd /root/cuda_ops/w8a8_block_fp8_matmul
 source /root/cuda_ops/env.sh
 bash build.sh step17_decode_weight_reuse
-flock -x /tmp/cuda_ops_gpu.lock python validate_decode.py
-flock -x /tmp/cuda_ops_gpu.lock python benchmark.py --stage step17_decode_weight_reuse
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_decode.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/benchmark.py --stage step17_decode_weight_reuse
 ```
 
 GPU支持路径以实际event计时、参考比较、安全结果为准；CUTLASS SM90/100路径仅记录编译，目标运行命令需在对应硬件执行，绝不以build成功冒充运行验收。

@@ -1,10 +1,105 @@
-# silu_and_mul：从朴素实现到最优实现
+# SiluAndMul：接口、实现、优化与验证
 
-> 逐步优化教程。这个算子本体简单到没什么可优化的——**它的 90% 收益来自"别让中间张量落地"**。所以后半部分全在讲融合。
+本 README 集中算子使用说明、覆盖范围与历史验证状态；完整逐配置评分独立见 [benchmark.md](benchmark.md)。14 个阶段包含优化候选与功能扩展，不保证性能随编号递增。默认入口选择支持范围较广的 step03，row split 需显式 opt-in。
 
----
+## 目录
 
-## 0. 问题与形状
+- [目录与运行入口](#layout)
+- [接口与数值契约](#implementation)
+- [构建与复现](#reproduction)
+- [优化阶段与覆盖范围](#coverage)
+- [历史验证与限制](#status)
+- [优化原理教程](#tutorial)
+- [benchmark 与评分](benchmark.md)
+
+<a id="layout"></a>
+## 目录与运行入口
+
+- `step*/kernel.cu`、`common/`：CUDA 实现与公共 ABI；阶段 `ANALYSIS.md` 保留取舍和复现说明，`libsilu.so` 为已有动态库。
+- [build.sh](build.sh)：实际算子动态库构建入口，日志写入测试结果目录。
+- [runtime.py](runtime.py)：ctypes 加载和调用；[dispatch.py](dispatch.py)：输入检查与形状选择，不依赖测试模块。
+- [split_config.json](split_config.json)：由历史 4090 扫描提取的 opt-in split 选择，只作用于精确匹配的 dtype/激活/shape；不是跨硬件通用最优配置。不读取原始测试数据。
+- [step13 编译实现](step13_compile_comparison/kernel.py)：实际 torch.compile 函数。
+- [tests/SiluAndMul](../tests/SiluAndMul/README.md)：验证、benchmark、Sanitizer、结果生成工具与原始结果。
+
+<a id="implementation"></a>
+## 接口与数值契约
+
+输入行是2d元素，输出d，支持gate/up half-split、reversed、interleaved。FP16/BF16，inner stride1；row stride可有padding，128/256bit阶段有额外对齐约束。narrow=1先窄化激活再乘up，与PyTorch拆分路径一致；narrow=0是另一种舍入语义。朴素两kernel天然中间窄化，拒绝narrow=0。输出与输入不允许相同基址，调用者应提供独立存储。
+
+模型变体包括clamp、GPTOSS alpha、Kimi situ、GELU tanh和valid token mask。普通SiLU独立FP64参考<=2 ULP；精确expf的主路径在32x7168随机样本对PyTorch逐位一致。fast exp/ex2结果单独记录。GELU负尾部接近零时tanh FP32饱和产生较大ULP数字但绝对误差很小，因此rtol BF16 .01/FP16 .002+atol2e-5，仍保留ULP值。
+
+量化组64/128，row-major或转置scale（转置leading stride16B对齐）。四级cp.async只接收整组、16B对齐、非交错布局，不支持项显式拒绝。独立模型参照、尾组、转置、1..5组短行、masked行均单独验证。
+
+上游投影真实计算gate/up双累加，并将激活留在epilogue。权重交错由独立GPU reorder实际生成，MoE分专家与valid行。FP4采用软件E2M1编码、每16 E4M3 scale+FP32 tensor二级scale，SM89可执行；不是声称使用Blackwell原生FP4 MMA。step12同时输出FP8和FP4，计时也是双输出成本。
+
+普通 Python 入口为 `dispatch.run(x,y,scratch=None,layout=0,act=0,fast=False,allow_split=False,valid=None,**params)`；写入调用者提供的 `y`，返回 `(stage,split)`。`fast=False` 使用精确 exp 路径；row split 默认关闭。底层 `runtime.run` 保留全部 ABI 参数供显式选择阶段使用。
+
+<a id="reproduction"></a>
+## 构建与复现
+
+以下命令来自原开发 Linux 主机；`/root/cuda_ops/env.sh` 和 CUDA 路径需按本机环境调整。
+
+```bash
+cd /root/cuda_ops/SiluAndMul
+source /root/cuda_ops/env.sh
+bash build.sh all
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validation.py --bench
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validation.py --stage step06_model_variants --bench
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validate_quant.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validate_gemm.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validate_quant_gemm.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validate_contracts.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/validate_extra.py
+MAX_JOBS=1 TORCHINDUCTOR_COMPILE_THREADS=1 flock -x /tmp/cuda_ops_gpu.lock python ../tests/SiluAndMul/benchmark_advanced.py
+python ../tests/SiluAndMul/document_results.py
+
+```
+
+step04 用 CUDA 12.9 编译 SM100a；RTX 4090 不能执行。目标硬件入口见 [validate_sm100.py](../tests/SiluAndMul/validate_sm100.py)。测试输出均写入 [results](../tests/SiluAndMul/results/)，算子目录不再生成测试文件。结果生成器只刷新已有阶段分析中的计时表，不重写本 README 或 benchmark 报告。
+
+<a id="coverage"></a>
+## 优化阶段与覆盖范围
+
+| 文档项 | 独立阶段 | 状态 |
+|---|---|---|
+| 两kernel标量基线 | step00_two_kernel | 编译运行通过 |
+| 标量单kernel融合 | step01_scalar_fused | 编译运行通过 |
+| 128-bit + packed双元素转换 | step02_vector128 | 编译运行通过 |
+| row CTA + stride/alignment fallback | step03_row_alignment | 编译运行通过 |
+| SM100 256-bit load/store | step04_vector256 | SM100a CUDA12.9编译通过，未运行 |
+| 小batch row split | step05_row_split | split1/2/4/8实测 |
+| 精度位置、三种exp、clamp/GPTOSS/Kimi/GELU、masked MoE、三种布局 | step06_model_variants | 186组记录通过；基础阶段794组通过 |
+| FP8 group64/128、scale转置布局 | step07_fp8_quant | 编译运行通过 |
+| 四级异步流水、launch_bounds | step08_four_stage_quant | cp.async四缓冲编译与短行尾部运行通过 |
+| 上游GEMM epilogue | step09_gemm_epilogue | 编译运行与性能对比通过 |
+| gate/up权重重排、同tile配对 | step10_weight_interleave | 同上，离线重排映射逐位核对 |
+| MoE投影融合 | step11_moe_gemm | 编译运行及masked路由验证通过 |
+| epilogue直接FP8/FP4+scale | step12_quant_gemm | 8组精度、6组计时；软件E2M1+双scale |
+| torch.compile对比与推荐 | step13_compile_comparison | 实际Inductor编译，10组形状对比 |
+
+普通验收：独立FP64参考，SiLU系列<=2输入dtype ULP；GELU饱和负尾部接近零时FP32 tanh舍入引起ULP放大，采用rtol BF16 .01/FP16 .002 + atol 2e-5，仍记录ULP，不宣称bit-exact。显式narrow=1对应先窄回激活再乘，narrow=0为单次输出舍入语义。朴素两kernel阶段天然有中间输入dtype舍入，仅narrow=1被验收。
+
+多卡优化本算子无额外排除项，单卡多 CTA 方案未排除。
+
+
+<a id="status"></a>
+## 历史验证与限制
+
+历史 RTX 4090 / SM89 记录包含：基础阶段 794 组、模型变体 186 组、量化与流水 192 组、GEMM/重排/MoE 24 组、FP8/FP4 双输出 8 组，以及 PyTorch 精确路径逐位对照 36 组。历史附加检查包括 padding、masked 量化、空 d、非法 limit/Kimi 参数；普通与融合驱动的四项 Sanitizer 报告为零错误。它们描述当时快照，不代表本次目录迁移后重新运行或当前源码已重新验收。
+
+历史 row split SiLU/GELU 240 组、FP8 两路径各 40 组、投影融合每阶段 6 组、compile 10 组、双格式量化 GEMM 6 组计时保留在测试目录。普通主线的 step06 计时仅覆盖默认 SiLU，不代表其全部模型变体；step12 有耗时而缺等价双格式未融合基线。详细覆盖和 N/A 原因见 [benchmark](benchmark.md)。
+
+计时为 CUDA Graph 内事件、5 次预热与 20 个有效样本，保留中位数及原始数组；属于热输入 GPU kernel/链路时间，不等于模型端到端吞吐。首次 torch.compile 编译成本不含在计时内。NCU 硬件计数器受权限限制，未获得真实 DRAM 带宽利用率。量化选择需看形状，四级流水并非普遍更快；自写投影融合也不保证优于成熟 GEMM。精确/快速 exp、激活舍入和双格式输出契约不得混用评分。
+
+step04 仅 CUDA 12.9 / SM100a 交叉编译，原生 256-bit 指令证据不替代目标硬件正确性及性能。历史同步清单见 [maintenance](../tests/SiluAndMul/maintenance/)，描述迁移前快照。
+
+<a id="tutorial"></a>
+## 优化原理教程
+
+以下保留原教程思路、示意代码与外部参考；外部性能数字、峰值、收益和阈值属于调研背景，不是本项目的实测承诺。示例不替代阶段实现；舍入及布局以本 README 契约为准。检查清单是建议，并非全部已测达标。
+
+### 0. 问题与形状
 
 ```
 out[..., i] = silu(gate[..., i]) * up[..., i]
@@ -35,7 +130,7 @@ silu(x) = x · σ(x) = x / (1 + e^{-x})
 
 ---
 
-## 1. Step 0 — 朴素实现（两个 kernel，标量）
+### 1. Step 0 — 朴素实现（两个 kernel，标量）
 
 ```cuda
 __global__ void silu_kernel(T* x, int64_t n) {          // 原地
@@ -48,13 +143,13 @@ __global__ void mul_kernel(T* out, const T* up, int64_t n) {
 }
 ```
 
-**流量**：4d（读 gate 写 gate 读 gate 读 up 写 out）。**2 次 launch**。
+**流量**：5d（读 gate 写 gate 读 gate 读 up 写 out）。**2 次 launch**。
 
 **这就是很多手写引擎的实际水平**。有个真实的对照数据：某自研引擎的 `SiluAndMulKernel` 每次 launch **22.6 µs**，而 vLLM 的 `act_and_mul_kernel` 是 **2.42 µs** —— **9×**，且 launch 次数完全相同（2.00 vs 1.98）。差的不是算法，是向量化和 kernel 形态。
 
 ---
 
-## 2. Step 1 — 单 kernel 融合（4d → 3d）
+### 2. Step 1 — 单 kernel 融合（5d → 3d）
 
 ```cuda
 __global__ void silu_and_mul_kernel(T* out, const T* in, int d) {
@@ -67,13 +162,13 @@ __global__ void silu_and_mul_kernel(T* out, const T* in, int d) {
 ```
 `grid = ceil(d / 256)`，`block = 256`。
 
-**收益**：4d → 3d（读 2d、写 d），launch 2 → 1。
+**收益**：5d → 3d（读 2d、写 d），launch 2 → 1。
 
 **为什么还慢**：每个线程只处理 1 个 bf16 元素 → 一次 2 字节的访存请求。硬件的最小事务是 32B sector，虽然相邻线程会合并（coalescing），但**指令数**是 8× 的：每元素一条 `LDG`、一条 `STG`、一条 `expf`。SM 的指令发射能力先被打满，远没到带宽。
 
 ---
 
-## 3. Step 2 — 向量化：这一步直接决定成败（3d 不变，带宽利用率 3→90%）
+### 3. Step 2 — 向量化：这一步直接决定成败（3d 不变，带宽利用率 3→90%）
 
 一个线程处理 8 个 bf16 = 128 bit：
 
@@ -109,7 +204,7 @@ for (int i = tid; i < d / 8; i += stride) {
 
 ---
 
-## 4. Step 3 — 一行一 CTA + 对齐兜底
+### 4. Step 3 — 一行一 CTA + 对齐兜底
 
 向量化之上还有两个坑：
 
@@ -134,7 +229,7 @@ if (!use_vec) { /* 标量 fallback，慢但正确 */ }
 
 ---
 
-## 5. Step 4 — 256-bit 访问（SM100 专属加分项）
+### 5. Step 4 — 256-bit 访问（SM100 专属加分项）
 
 Blackwell 支持 256-bit 的 `LDG.256` / `STG.256`。vLLM 的门槛写得很明确：
 
@@ -153,7 +248,7 @@ int support_vec = (CUDA_VERSION >= 12090 && cc_major >= 10 && num_tokens > 128)
 
 ---
 
-## 6. Step 5 — 小 batch 的反向优化：把一行拆给多个 block
+### 6. Step 5 — 小 batch 的反向优化：把一行拆给多个 block
 
 前面都是"一个 CTA 一行"。到 decode（T = 8, d = 7168），一共只有 8 个 CTA —— 148 个 SM 空着 140 个。
 
@@ -172,7 +267,7 @@ FlashInfer 的 `act_and_mul_split_kernel` 把一行切成 `split` 段，让 `blo
 
 ---
 
-## 7. Step 6 — 精度：别在"优化"里偷偷改语义
+### 7. Step 6 — 精度：别在"优化"里偷偷改语义
 
 三个层次，越往下越"快"，也越容易对不上：
 
@@ -197,7 +292,7 @@ return (scalar_t)(ACT_FN(gate, alpha) * ((float)up + beta));
 
 ---
 
-## 8. Step 7 — 向下融合：FP8 block 量化（省 3d）
+### 8. Step 7 — 向下融合：FP8 block 量化（省 3d）
 
 GEMM 要的输入是 fp8 + per-1×128 scale。不融合的话就是"写 bf16 → 再读 → 量化"，白跑 3d。
 
@@ -216,7 +311,7 @@ vLLM 的 `fuse_act_quant` pass 就是自动把 `Activation + Linear` 的边界�
 
 ---
 
-## 9. Step 8 — 向上融合：进 GEMM 的 epilogue（真正的 2×）
+### 9. Step 8 — 向上融合：进 GEMM 的 epilogue（真正的 2×）
 
 这是唯一能突破"3d 带宽下限"的办法——因为 **3d 本身就不该存在**。
 
@@ -238,7 +333,7 @@ SGLang 的 PR 描述写得比我能写的好：
 
 ---
 
-## 10. Step 9 — 什么时候不该做
+### 10. Step 9 — 什么时候不该做
 
 - **M 很小、d 很小**：这个 kernel 本身只有 1–2 µs 时，融合 GEMM 的复杂度不值得。
 - **激活函数非 silu**（gelu/geglu）：拆行优化会亏（Step 5 的实测），epilogue 融合的收益也小。
@@ -246,7 +341,7 @@ SGLang 的 PR 描述写得比我能写的好：
 
 ---
 
-## 11. 验证清单
+### 11. 验证清单
 
 正确性：
 - [ ] 三种布局（half-split / reversed / interleaved）分别对拍
@@ -270,7 +365,7 @@ SGLang 的 PR 描述写得比我能写的好：
 
 ---
 
-## 参考
+### 参考
 
 - vLLM `csrc/activation_kernels.cu`（`act_and_mul_kernel`、packed 路径、256-bit、量化变体的全部实现）：https://raw.githubusercontent.com/vllm-project/vllm/main/csrc/activation_kernels.cu
 - vLLM PR #65012（向量化只查行宽不查对齐 → misaligned address，CUDA context 变砖）：https://app.semanticdiff.com/gh/vllm-project/vllm/pull/65012/overview

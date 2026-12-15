@@ -1,11 +1,29 @@
-# w8a8_block_fp8_matmul：从朴素实现到最优实现
+# W8A8 block FP8 GEMM：实现、教程与验证
 
-> 逐步优化教程。这是五个算子里唯一 **compute-bound** 的，也是唯一"精度决定实现形态"的。
-> 全文围绕一个问题：**细粒度的 scale 怎么和 tensor core 的 K 分块对上**。
+> 本文包含算子教程、接口契约、阶段覆盖和历史验证状态。逐阶段性能评分与完整配置数据独立保留在 [benchmark.md](benchmark.md)。
+> 以下优化章节用于解释实现思路；外部供应商的峰值、收益和版本信息属于调研背景，不是本机实测。项目在 RTX 4090 / SM89 的真实结果、回退候选与未运行架构均按证据单独标注。
+
+
+## 本文导航
+
+测试和复现入口见 [tests/w8a8_block_fp8_matmul/README.md](../tests/w8a8_block_fp8_matmul/README.md)。
+
+- [算子语义与构建入口](#implementation)
+- [阶段覆盖](#coverage)
+- [历史验证状态与限制](#status)
+- [当前实测建议](#recommendation)
+- [逐阶段 benchmark 与评分](benchmark.md)
+- [W8A8 优化教程](#tutorial)
+
+<a id="tutorial"></a>
 
 ---
 
-## 0. 问题与两种 regime
+## W8A8 优化教程
+
+> 本节中的供应商峰值、外部库收益、时间线版本和建议阈值仅作教程背景；本项目实测请看后面的验证说明与独立 benchmark。
+
+### 0. 问题与两种 regime
 
 ```
 C[M,N] = A[M,K] @ B[K,N]
@@ -300,3 +318,129 @@ K 维细粒度       → 精度最好，付出 promotion 的 CUDA Core 开销
 - vLLM PR #47988（E8M0 scale 未 upcast 导致 CUTLASS 整层 fallback）：https://app.semanticdiff.com/gh/vllm-project/vllm/pull/47988/overview
 - FlashInfer PR #5523 / #5739（`cake_deepgemm`，SM100a/SM103a 的 FP8/FP4 grouped GEMM，2-CTA prologue 与 early TMA）：https://github.com/flashinfer-ai/flashinfer/pull/5739
 - FlashInfer norm API（1×128 block scale 的 column-major TMA 对齐输出）：https://docs.flashinfer.ai/api/norm.html
+
+
+<a id="implementation"></a>
+## 算子语义、接口与构建
+
+
+### 语义
+
+C[M,N]=A[M,K]×B[N,K]^T。A/B以E4M3保存，累加FP32，输出BF16或FP16。输入以行优先物理形式储存A[M,Kp]、B[Np,Kp]，B每行对应一个输出channel；逻辑GEMM列乘K。mode0 tensor scale，mode1 `sa[M], sb[N]`，mode2 `sa[K/128,Mpad]` 与 `sb[K/128,Nblockpad]`。block scale的scale乘积只对一个K128片段有效，必须分段promotion。
+
+K pad至128、Npad至128（FP8本机mma fragment沿32K、N块可128尾），输入pad为FP8 0且invalid输出predicated。输出类型和activation在统一接口传入，bias加在累加及scale之后；原生FP8输出epilogue另外可做amax/scale/随机舍入。零K输出零，再处理bias/activation。输出累加工作区FP32。
+
+FP8 E4M3离散输入对其未舍入FP64点积的验收：相对输出矩阵范数<0.006，cosine参考通常>=.999，且每项误差受输入绝对乘积和界限约束；窄输出舍入比较另保留严格逐元素差异数。FP32累加误差在结果近零处相对误差不稳定，故逐元素mismatch统计不单独作为失效判据。NVFP4按cos及绝对/归一化误差独立记，不拿FP8门槛冒充精度。
+
+### 19 阶段
+
+step00到05是量化模式/通用mma主链；step06实现量化、E8M0和旋转，step07 NVFP4打包，两者是预处理算子；step08 AddRMSNorm/SiLU/Attention融合；step09是真实SM89双缓冲promotion流水；step10/18是Hopper TMA/WGMMA (18还让SFA/SFB也经TMA)，step11到14为Blackwell groupwise、MXFP8、NVFP4和直接两级scale GEMM；step15为量化前Hadamard融合；step16为FP8输出、bias、随机舍入epilogue；step17为decode权重复用。
+
+### 环境和一键复现
+
+```bash
+cd /root/cuda_ops/w8a8_block_fp8_matmul
+# 构建入口在算子目录；验证、计时与结果工具位于 tests/w8a8_block_fp8_matmul
+source /root/cuda_ops/env.sh
+bash build_sm89.sh
+bash build_arch.sh
+bash build_four_tma.sh
+bash build_nvfp4_native.sh
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validation.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_quant.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_nvfp4.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_fusions.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_fused_rotation.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_fp8_output.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_decode.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/benchmark_matched.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/benchmark.py --stage step17_decode_weight_reuse
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validate_epilogue.py
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/sanitizer_driver.py
+python ../tests/w8a8_block_fp8_matmul/document_results.py
+bash verify_arch.sh
+```
+
+SM89原生路径mma.sync被SM89执行；SM90 Hopper和SM100 Blackwell工具链为CUDA12.9，目标架构特化必须在同代GPU使用`verify_arch.sh`完成运行正确性/性能。当前4090的verify_arch只报告NOT_EXECUTED。四TMA专用SM90 runner要求D兼容和TMA对齐；NVFP4 native operator验证接口只允许SM100及tile对齐形状。
+
+### 性能
+
+`benchmark_matched.py`以同样M/N/K、dtype、scale模式和预热/事件方法比较stage00-05/09。`benchmark.py --stage step17_decode_weight_reuse`只测M1/M8 decode；其余stage提供M1至M4096 prefill。额外量化/旋转/attention融合保留独立kernel时间；完整量化+GEMM应用端到端应把量化/变换和GEMM相加，而不误把只计GEMM的延迟当整个W8A8层。`../tests/w8a8_block_fp8_matmul/results` 保留原始样本和相对误差、scale归一化误差、吞吐计算。
+
+4090 NCU计数器受宿主权限ERR_NVGPUCTRPERM限制，不能测DRAM/HMMA/MUFU active。PCIe、权重从HBM次数、供应商峰值是理论/外部数据，不作为实测结论。推荐preill/decode由匹配计时结果决定；下一优化阶段若退化仍保留并标注。
+
+NVIDIA CUTLASS源版本固定nvidia-cutlass4.2.0.0 wheel，已使用的67/72/81 example和headers原许可证完整保留，来源见vendor/SOURCE.md。步骤是本地可复现固定实例化，不在构建时自动下载上游源。
+
+
+<a id="coverage"></a>
+## 阶段覆盖与数值契约
+
+
+状态：SM89 阶段为实机，SM90/SM100 阶段为架构编译，未在4090运行。没有把编译成功写成运行正确。原始 README 原样保留，步骤实现和实测由下表定位。
+
+| README项目 | 阶段 | 实际代码与证据 |
+|---|---|---|
+| §1 朴素BF16反量化+cuBLAS | step00 | A/B实际物化BF16、FP32输出累加workspace、cuBLAS FP32 compute；54组通过 |
+| §2 FP8 mma同步量化、per tensor scale | step01 | SM89原生mma.sync m16n8k32 E4M3，FP32 accum，输出epilogue统一scale；18组通过 |
+| §3 per-token/per-channel | step02 | scale与K无关，epilogue外积缩放；18组通过 |
+| §4 1x128 A、128x128 B promotion | step03 | 每K128四次K32 mma后分别FFMA promotion；18组通过 |
+| §5 persistent CTA loop | step04 | grid限2 CTA/SM并循环16x32输出tile；保留配对性能数据 |
+| §5 L2 swizzle | step05 | 8个M tile置换共享B权重驻留；tail解码有效；实测候选 |
+| §5 SM89流水与promotion overlap | step09 | cp.async double buffer A/B tile，K128 promotion与预取重叠；18组通过并配对计时 |
+| §5 scale MN布局、TMA、WGMMA warp specialization | step10 | CUTLASS67修改ScaleGranularityN=1、SM90 cooperative WGMMA/TMA、全局A/B blockscale；SM90a编译 |
+| §5 scale四数据均TMA | step18 | CUTLASS67真实collective在source override中将SFA/SFB TMA阈值改为各自满足；B scale扩展MN-major，4 operand共同TMA pipeline；SM90a编译 |
+| §5 n-stage、epilogue | step10/18 | CUTLASS pipeline由shared carveout自动推导 stages；fusion bias/activation/amax/aux原生runner。没有宣称明确mainloop/epilogue overlap实机，CUTLASS schedule中输出流水为目标架构待验 |
+| §5 promotion FFMA interleave | step03,10,18 | SM89 `fmaf`多个累加链；Hopper上游CUTLASS实现及CUDA12.9交错编译；保留SASS供审阅 |
+| §5 decode权重流量最小 | step17 | M<=8，一warp一个N channel，四路K向量复用B供至8行；10组FP16/BF16验证与计时 |
+| §6 tcgen05/TMEM原生block-scaled | step11 | CUTLASS81真实SM100 groupwise FP8软件scale promotion、Cluster2x1、tcgen05/TMEM；与step12/13原生硬件scale分开，SM100a编译 |
+| §6 E8M0 MXFP8 | step12 | CUTLASS72c从FP8×FP4 runner特化为E4M3×E4M3 MXFP8/E8M0 scale，SM100a编译 |
+| §6 NVFP4 E2M1 / scale factor | step13 | CUTLASS72b真实原生NVFP4 tcgen05/TMEM，SM100a编译 |
+| §6 原生block-scaled two-level FP4 GEMM | step14 | 对照CUte/SFA布局，预打包E2M1+E4M3 block+全局FP32 scale直接传入GemmUniversalAdapter；SM100a接口编译，目标机验证脚本待运行 |
+| §6 上游AddRMSNorm/SiluAndMul/Attention融合量化 | step08 | 单CTA将Add+RMS或SiluAndMul直接输出E4M3和MN-major1x128scale；QK online-softmax-PV直接输出FP8。24组直接接stage03 GEMM通过 |
+| §7 E8M0 upcast | step06 | E8M0 byte到FP32，254 finite exponent/255 NaN；included 134组边界检查 |
+| §7 paired Hadamard | step15 | upstream CTA共享数组做带固定正负号的128点Hadamard，A和权重同旋转；12组对照原始GEMM cosine>=.999 |
+| §7 NVFP4两级scale | step07/14 | 实际半字节E2M1 nearest pack、block E4M3、全局FP32 secondary scale，10组RoundTrip；直接原生block MMA于14编译 |
+| §7 stochastic rounding | step06/16 | FP8随机最近邻以uniform概率选择相邻可表示数；均值/固定seed和MMA epilogue bias后随机写回；输出10组通过 |
+| §10 prefill tensor utilization | benchmark_matched | 实际CUDA-event、TFLOP/s粗算来自实测elapsed，仅标算法吞吐；ncu指标权限ERR_NVGPUCTRPERM，无法报告HMMA/DRAM counters |
+| §10 decode HBM权重流量 | step17 | 小M权重复用独立kernel，运行验证与benchmark；L1/L2 hit/DRAM量无权限实测 |
+| §10 tail、M=1/N=1/K非128、N=576、空输出 | validation + nvfp4 + epilogue | base54+五个stage18各18，异质对齐场景与量化134及EPILOGUE54，均记录 |
+
+本 README 的教程章节是供应商宣称峰值或外部历史报告，作为理论/外部事实，不伪造成AutoDL实测。README未提出多卡/分布式优化；故没有单卡方法因多卡理由排除。所有实际CTA集群保留目标SM90/SM100编译阶段。
+
+
+<a id="status"></a>
+## 历史验证状态与限制
+
+
+19个独立stage已完成实现、构建与对应验证范围的验收。所有当前SM89可运行阶段已实机；SM90/SM100专属路径仅交叉编译，不宣称目标运行正确或性能达标。
+
+实机最终结果：基础矩阵7阶段162条，量化/E8M0/随机/Hadamard134条，NVFP4两级scale10条，上游三融合24条、融合旋转12条、FP8输出+bias+随机舍入10条、decode10条、epilogue54条；匹配性能90条、完整量化+GEMM pipeline16条。strict mismatch与数值界限均保留。全四项安全检查包含decode与NVFP4解码均零错误、零warnings。
+
+架构编译：SM90 groupwise WGMMA/TMA及四TMA布局；SM100 groupwise、MXFP8、NVFP4及真实两级NVFP4 native interface全部成功。record_evidence生成目标机器码摘要和二进制SHA，不当作实机证据。verify_arch.sh在当前SM89明确打印NOT_EXECUTED。
+
+
+<a id="recommendation"></a>
+## 实测建议与性能解释
+
+
+基于RTX4090/SM89本项目的CUDA Graph内部event计时；完整样本在../tests/w8a8_block_fp8_matmul/results/gemm-matched-timings.json、融合 pipeline 与 decode 结果文件。热缓存、固定输入，不等同整模型吞吐。所有阶段保留，包括回退的persistent/swizzle和SIMT decode候选。
+
+| BF16、K1024 | 朴素BF16反量化+cuBLAS | per-tensorFP8 | per-token/channelFP8 | block128FP8 | persistent | L2 swizzle | async流水 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M1,N128 | 0.007168 ms | 0.007168 | 0.008000 | 0.009280 | 0.010048 | 0.010240 | 0.008192 |
+| M8,N576 | 0.012288 ms | 0.008192 | 0.008192 | 0.010368 | 0.010240 | 0.011008 | 0.008192 |
+| M128,N1024 | 0.014336–0.015360 ms | 0.009312 | 0.009216 | 0.012512 | 0.012640 | 0.013408 | 0.011968 |
+| M1024,N1024 | 0.030464–0.030720 ms | 0.057248 | 0.056320 | 0.060160 | 0.077568 | 0.082688 | 0.069472 |
+| M4096,N1024 | 0.087040–0.089088 ms | 0.185248 | 0.184320 | 0.190368 | 0.301056 | 0.320768 | 0.267968 |
+
+朴素一列给三个scale mode对应的范围，因为反量化语义不同。比较加速比应按同mode取基线，逐阶段ANALYSIS已附表。
+
+当前SM89形状推荐：
+- 接口输入若已经是block128量化且M<=128，优先实测step09_async_pipeline；例M8,N576比同模式基线约1.5x，M128,N1024约1.28x。M1,N128仍慢于基线，应保留选择而非静默换实现。
+- per-token/channel与per-tensor是不同量化契约，不能为速度把block128降为tensor；满足契约时M8/N576的stage01/02约1.5x基线。
+- 大prefill（当前M1024/4096,NK1024）由cuBLAS基线更快。本项目自写16x32 MMA tile粒度小、global operand装载冗余和标量scale提升占比高。persistent两CTA/SM限制并行度，swizzle不能补偿；step09改善step05但没胜过成熟cuBLAS。完整代码均保留，不将最后优化自动标成最优。
+- step17用SIMT在warp中复用权重，M8,N576约0.02048ms，当前不推荐；它证实decode专用的字节复用并不自动胜过SM89矩阵核。M1,N128约0.008384ms也未胜出。
+- 上游融合的量化/旋转和完整量化+GEMM分别有原始计时16条；选型应包含这一成本。量化/FP8输出/F4打包的独立开销已随验证保存。
+- Hopper/Blackwell阶段没有本机性能推荐。所有数据仅为交叉编译证据及设计；目标硬件执行verify_arch.sh后方可比较。厂商1550TFLOPS等数据不作为本项目结果。
+
+精度说明：FP8输出和原矩阵比较至少cos0.999；量化后点积与FP64参考同时记录max_abs、normL2及绝对乘积和归一化误差。接近0的元素可能relative error大，严格mismatch统计已保存；不能声称逐位等于BF16 cuBLAS。NVFP4信息损失更明显，其round-trip/nearest-code正确性和实际cos独立记录；不宣称达到FP8精度门槛。

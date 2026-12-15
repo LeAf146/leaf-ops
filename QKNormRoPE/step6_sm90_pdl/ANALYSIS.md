@@ -12,7 +12,7 @@
 cd /root/cuda_ops/QKNormRoPE
 source /root/cuda_ops/env.sh
 bash build.sh step6_sm90_pdl
-flock -x /tmp/cuda_ops_gpu.lock python validate_pdl.py # 仅SM90运行
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/QKNormRoPE/validate_pdl.py # 仅SM90运行
 ```
 
 状态：已实现、已编译；当前SM89未运行，待Hopper验证。

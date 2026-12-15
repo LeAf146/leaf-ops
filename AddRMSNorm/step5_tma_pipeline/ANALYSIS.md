@@ -14,7 +14,7 @@
 cd /root/cuda_ops/AddRMSNorm
 source /root/cuda_ops/env.sh
 bash build_stages.sh step5_tma_pipeline
-flock -x /tmp/cuda_ops_gpu.lock python validate_tma.py  # 仅SM90硬件执行
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/AddRMSNorm/validate_tma.py  # 仅SM90硬件执行
 ```
 
 状态：已实现、已编译验证；当前硬件不支持，未实机运行。

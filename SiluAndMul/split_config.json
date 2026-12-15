@@ -1,0 +1,426 @@
+{
+  "source": "RTX4090 historical split-activation-timings.json; opt-in, exact measured shapes only",
+  "source_sha256": "9c485b398cb2239242c9446b2c4c110582ef4479e2e9d08aa1ac7bdf636eb86f",
+  "choices": [
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 1,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 1,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 1,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 8,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 8,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 8,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 128,
+      "d": 3584,
+      "split": 4
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 128,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 128,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 512,
+      "d": 3584,
+      "split": 4
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 512,
+      "d": 7168,
+      "split": 4
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 512,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 8192,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 8192,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 0,
+      "m": 8192,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 1,
+      "d": 3584,
+      "split": 4
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 1,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 1,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 8,
+      "d": 3584,
+      "split": 4
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 8,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 8,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 128,
+      "d": 3584,
+      "split": 4
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 128,
+      "d": 7168,
+      "split": 4
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 128,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 512,
+      "d": 3584,
+      "split": 2
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 512,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 512,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 8192,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 8192,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "act": 4,
+      "m": 8192,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 1,
+      "d": 3584,
+      "split": 4
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 1,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 1,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 8,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 8,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 8,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 128,
+      "d": 3584,
+      "split": 4
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 128,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 128,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 512,
+      "d": 3584,
+      "split": 2
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 512,
+      "d": 7168,
+      "split": 2
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 512,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 8192,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 8192,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 0,
+      "m": 8192,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 1,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 1,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 1,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 8,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 8,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 8,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 128,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 128,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 128,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 512,
+      "d": 3584,
+      "split": 2
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 512,
+      "d": 7168,
+      "split": 4
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 512,
+      "d": 8192,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 8192,
+      "d": 3584,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 8192,
+      "d": 7168,
+      "split": 8
+    },
+    {
+      "dtype": "torch.float16",
+      "act": 4,
+      "m": 8192,
+      "d": 8192,
+      "split": 8
+    }
+  ]
+}

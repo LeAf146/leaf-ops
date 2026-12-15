@@ -12,7 +12,7 @@
 cd /root/cuda_ops/w8a8_block_fp8_matmul
 source /root/cuda_ops/env.sh
 bash build.sh step00_dequant_bf16
-flock -x /tmp/cuda_ops_gpu.lock python validation.py --stage step00_dequant_bf16
+flock -x /tmp/cuda_ops_gpu.lock python ../tests/w8a8_block_fp8_matmul/validation.py --stage step00_dequant_bf16
 ```
 
 ## 匹配形状CUDA-event中位数
