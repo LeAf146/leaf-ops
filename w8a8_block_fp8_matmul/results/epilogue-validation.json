@@ -1,0 +1,542 @@
+[
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 0,
+    "activation": 0,
+    "cosine": 0.9999987483024597,
+    "normL2": 0.0016287454636767507,
+    "max_abs": 0.015141963958740234,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 0,
+    "activation": 1,
+    "cosine": 0.9999985694885254,
+    "normL2": 0.001694339094683528,
+    "max_abs": 0.0019276738166809082,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 0,
+    "activation": 2,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.0016475091688334942,
+    "max_abs": 0.000971674919128418,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 1,
+    "activation": 0,
+    "cosine": 0.9999986290931702,
+    "normL2": 0.001627712743356824,
+    "max_abs": 0.2314453125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 1,
+    "activation": 1,
+    "cosine": 0.9999984502792358,
+    "normL2": 0.0019366422202438116,
+    "max_abs": 0.49853515625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 1,
+    "activation": 2,
+    "cosine": 0.9999985694885254,
+    "normL2": 0.0016972095472738147,
+    "max_abs": 0.20221710205078125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 0.9999986290931702,
+    "normL2": 0.001651208964176476,
+    "max_abs": 0.442657470703125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.9999987483024597,
+    "normL2": 0.0016390855889767408,
+    "max_abs": 0.12022781372070312,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 0.9999987483024597,
+    "normL2": 0.0016016996232792735,
+    "max_abs": 0.05947303771972656,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 0,
+    "activation": 0,
+    "cosine": 1.0,
+    "normL2": 0.00021300881053321064,
+    "max_abs": 0.0019469261169433594,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 0,
+    "activation": 1,
+    "cosine": 1.0,
+    "normL2": 0.000196151013369672,
+    "max_abs": 0.0002053380012512207,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 0,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.00019792099192272872,
+    "max_abs": 0.00024330615997314453,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 1,
+    "activation": 0,
+    "cosine": 1.0000001192092896,
+    "normL2": 0.00021666778775397688,
+    "max_abs": 0.02359771728515625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 1,
+    "activation": 1,
+    "cosine": 0.9999999403953552,
+    "normL2": 0.00020511388720478863,
+    "max_abs": 0.02881622314453125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 1,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.00018732236640062183,
+    "max_abs": 0.014461517333984375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 0.9999999403953552,
+    "normL2": 0.00019669455650728196,
+    "max_abs": 0.0305328369140625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.9999998807907104,
+    "normL2": 0.00019482974312268198,
+    "max_abs": 0.0189666748046875,
+    "status": "PASS"
+  },
+  {
+    "stage": "step00_dequant_bf16",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.0002247681695735082,
+    "max_abs": 0.007678985595703125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "dtype": "torch.bfloat16",
+    "mode": 0,
+    "activation": 0,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.0016666115261614323,
+    "max_abs": 0.02744293212890625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "dtype": "torch.bfloat16",
+    "mode": 0,
+    "activation": 1,
+    "cosine": 0.9999986290931702,
+    "normL2": 0.0016592972679063678,
+    "max_abs": 0.0035560131072998047,
+    "status": "PASS"
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "dtype": "torch.bfloat16",
+    "mode": 0,
+    "activation": 2,
+    "cosine": 0.9999987483024597,
+    "normL2": 0.0015595279401168227,
+    "max_abs": 0.1349639892578125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "dtype": "torch.float16",
+    "mode": 0,
+    "activation": 0,
+    "cosine": 1.0,
+    "normL2": 0.00030009736656211317,
+    "max_abs": 0.0028820037841796875,
+    "status": "PASS"
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "dtype": "torch.float16",
+    "mode": 0,
+    "activation": 1,
+    "cosine": 1.0,
+    "normL2": 0.00028812370146624744,
+    "max_abs": 0.015733718872070312,
+    "status": "PASS"
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "dtype": "torch.float16",
+    "mode": 0,
+    "activation": 2,
+    "cosine": 0.9999999403953552,
+    "normL2": 0.0002830986923072487,
+    "max_abs": 0.0004875063896179199,
+    "status": "PASS"
+  },
+  {
+    "stage": "step02_token_channel",
+    "dtype": "torch.bfloat16",
+    "mode": 1,
+    "activation": 0,
+    "cosine": 0.9999980926513672,
+    "normL2": 0.0019108623964712024,
+    "max_abs": 0.244720458984375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step02_token_channel",
+    "dtype": "torch.bfloat16",
+    "mode": 1,
+    "activation": 1,
+    "cosine": 0.999998927116394,
+    "normL2": 0.0014327517710626125,
+    "max_abs": 0.18441009521484375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step02_token_channel",
+    "dtype": "torch.bfloat16",
+    "mode": 1,
+    "activation": 2,
+    "cosine": 0.9999985694885254,
+    "normL2": 0.0017416859045624733,
+    "max_abs": 0.2068023681640625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step02_token_channel",
+    "dtype": "torch.float16",
+    "mode": 1,
+    "activation": 0,
+    "cosine": 1.0,
+    "normL2": 0.000260710425209254,
+    "max_abs": 0.0324249267578125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step02_token_channel",
+    "dtype": "torch.float16",
+    "mode": 1,
+    "activation": 1,
+    "cosine": 1.0,
+    "normL2": 0.00031654920894652605,
+    "max_abs": 0.0545806884765625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step02_token_channel",
+    "dtype": "torch.float16",
+    "mode": 1,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.00028155295876786113,
+    "max_abs": 0.0280609130859375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step03_block_promotion",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 0.9999987483024597,
+    "normL2": 0.0016262744320556521,
+    "max_abs": 0.05591773986816406,
+    "status": "PASS"
+  },
+  {
+    "stage": "step03_block_promotion",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.9999987483024597,
+    "normL2": 0.0016936666797846556,
+    "max_abs": 0.11722946166992188,
+    "status": "PASS"
+  },
+  {
+    "stage": "step03_block_promotion",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.0016247807070612907,
+    "max_abs": 0.23862457275390625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step03_block_promotion",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 1.0,
+    "normL2": 0.00023845313990022987,
+    "max_abs": 0.012393951416015625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step03_block_promotion",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.9999998807907104,
+    "normL2": 0.00023837880871724337,
+    "max_abs": 0.0034580230712890625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step03_block_promotion",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.00022561231162399054,
+    "max_abs": 0.03688812255859375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step04_persistent",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.0016080883797258139,
+    "max_abs": 0.015842914581298828,
+    "status": "PASS"
+  },
+  {
+    "stage": "step04_persistent",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.0016463369829580188,
+    "max_abs": 0.22484588623046875,
+    "status": "PASS"
+  },
+  {
+    "stage": "step04_persistent",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.0016315695829689503,
+    "max_abs": 0.13227081298828125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step04_persistent",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 0.9999998807907104,
+    "normL2": 0.0002419580123387277,
+    "max_abs": 0.0409088134765625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step04_persistent",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 1.0,
+    "normL2": 0.00024961636518128216,
+    "max_abs": 0.037933349609375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step04_persistent",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.00021433440269902349,
+    "max_abs": 0.00711822509765625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 0.9999987483024597,
+    "normL2": 0.0015834402292966843,
+    "max_abs": 0.0685577392578125,
+    "status": "PASS"
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.0015476332046091557,
+    "max_abs": 0.06292724609375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 0.9999985694885254,
+    "normL2": 0.0017092820489779115,
+    "max_abs": 0.484375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 1.0,
+    "normL2": 0.000269155774731189,
+    "max_abs": 0.006274223327636719,
+    "status": "PASS"
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 1.0,
+    "normL2": 0.00024566391948610544,
+    "max_abs": 0.01316070556640625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.00025239537353627384,
+    "max_abs": 0.020481109619140625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step09_async_pipeline",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.001637711189687252,
+    "max_abs": 0.06709671020507812,
+    "status": "PASS"
+  },
+  {
+    "stage": "step09_async_pipeline",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.999998927116394,
+    "normL2": 0.0015360777033492923,
+    "max_abs": 0.129486083984375,
+    "status": "PASS"
+  },
+  {
+    "stage": "step09_async_pipeline",
+    "dtype": "torch.bfloat16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 0.9999986886978149,
+    "normL2": 0.001622528419829905,
+    "max_abs": 0.255340576171875,
+    "status": "PASS"
+  },
+  {
+    "stage": "step09_async_pipeline",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 0,
+    "cosine": 1.0,
+    "normL2": 0.00029676943086087704,
+    "max_abs": 0.0476226806640625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step09_async_pipeline",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 1,
+    "cosine": 0.9999998807907104,
+    "normL2": 0.00023662202875129879,
+    "max_abs": 0.024356842041015625,
+    "status": "PASS"
+  },
+  {
+    "stage": "step09_async_pipeline",
+    "dtype": "torch.float16",
+    "mode": 2,
+    "activation": 2,
+    "cosine": 1.0,
+    "normL2": 0.0002566655457485467,
+    "max_abs": 0.01103973388671875,
+    "status": "PASS"
+  }
+]

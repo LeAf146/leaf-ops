@@ -1,0 +1,13 @@
+# Attention vendor source provenance
+
+The source directories below are copied from NVIDIA's `nvidia-cutlass==4.2.0.0` Python distribution, whose C++ source reports CUTLASS 4.2.0. The package was installed from PyPI's Aliyun mirror; the implementation itself remains NVIDIA's published distribution. This is a version pin, not a claim that a Git checkout at an unverified commit was inspected.
+
+- `vendor/cutlass-examples/41_fused_multi_head_attention`: SM80 Tensor Core FMHA implementation.
+- `vendor/cutlass-examples/88_hopper_fmha`: SM90 TMA/WGMMA, cooperative and ping-pong schedules, FP8 operands.
+- `vendor/cutlass-examples/77_blackwell_fmha`: SM100 tcgen05/TMEM, correction warpgroup, persistent schedulers, native two-SM MLA kernel.
+
+Original BSD-3-Clause copyright and license notices remain in the copied files. NVIDIA upstream project: https://github.com/NVIDIA/cutlass/tree/v4.2.0/examples . Individual stage runners are generated locally from the pinned runner scaffolding and instantiate fixed, real architecture collectives. They do not substitute a generic PyTorch fallback for these kernels.
+
+Core CUTLASS and CuTe headers come from `$CUTLASS_PATH/include`; utility and common example dependencies come from `$CUTLASS_PATH/tools/util/include` and `$CUTLASS_PATH/examples/common`. The project environment installer pins that package, and the operator SHA256 manifest includes the copied source and generated runners. No new NVIDIA source version is fetched at build time.
+
+Native two-SM coverage uses the published MLA attention shape: 128 query heads, 512 latent channels plus 64 rotary channels, a shared latent K/V cache. This is a restricted attention specialization. It must not be presented as an arbitrary-shape two-CTA implementation of the regular MHA runner. The explicit split-K two-CTA CUDA comparison is a separate algorithm and is not native 2-SM MMA.

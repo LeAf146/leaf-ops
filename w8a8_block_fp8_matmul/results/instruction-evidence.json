@@ -1,0 +1,394 @@
+{
+  "step10_hopper_tma_wgmma": {
+    "path": "step10_hopper_tma_wgmma/runner",
+    "size": 2586904,
+    "sha256": "3e8133e32cfef97d9eee1219d52f378ea4464df47f9778222783e9f4b8662e0e",
+    "instructions": {
+      "tma": {
+        "count": 51,
+        "examples": [
+          "/*ac80*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */",
+          "/*ad40*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */",
+          "/*ae00*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */",
+          "/*aec0*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */"
+        ]
+      },
+      "wgmma": {
+        "count": 12,
+        "examples": [
+          "/*3610*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], RZ, !UPT, gsb0 ;              /* 0x01e00000041879f3 */",
+          "/*36e0*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], R24, gsb0 ;                   /* 0x01e00000041879f3 */",
+          "/*3750*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], R24, gsb0 ;                   /* 0x01e00000041879f3 */",
+          "/*37e0*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], R24, gsb0 ;                   /* 0x01e00000041879f3 */"
+        ]
+      },
+      "tcgen05": {
+        "count": 0,
+        "examples": []
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 0,
+        "examples": []
+      },
+      "tensor": {
+        "count": 0,
+        "examples": []
+      },
+      "async_copy": {
+        "count": 2,
+        "examples": [
+          "/*19800*/                   LDGSTS.E.LTC128B [R9+0x30a00], desc[UR38][R4.64] ;                          /* 0x30a0000004097fae */",
+          "/*19830*/                   ARRIVES.LDGSTSBAR.64.ARVCNT [UR29] ;                                        /* 0x00000000ff0079b0 */"
+        ]
+      }
+    },
+    "status": "COMPILED_NOT_TARGET_GPU_EXECUTED"
+  },
+  "step11_blackwell_groupwise": {
+    "path": "step11_blackwell_groupwise/runner",
+    "size": 2256048,
+    "sha256": "ffc34d1445c0344224050f01e7d259278277ec3b50f080d69308759d11900eed",
+    "instructions": {
+      "tma": {
+        "count": 8,
+        "examples": [
+          "/*2110*/                   UTMALDG.3D.2CTA [UR32], [UR44], desc[UR46] ;                                       /* 0x00002e202c0075b4 */",
+          "/*2140*/                   UTMALDG.3D.2CTA [UR8], [UR18], desc[UR46] ;                                        /* 0x00002e08120075b4 */",
+          "/*24b0*/                   UTMALDG.3D.2CTA [UR16], [UR50], desc[UR44] ;                                       /* 0x00002c10320075b4 */",
+          "/*24f0*/                   UTMALDG.3D.2CTA [UR8], [UR46], desc[UR44] ;                                        /* 0x00002c082e0075b4 */"
+        ]
+      },
+      "wgmma": {
+        "count": 0,
+        "examples": []
+      },
+      "tcgen05": {
+        "count": 6,
+        "examples": [
+          "/*5660*/                   UTCQMMA.2CTA gdesc[UR38], gdesc[UR26], tmem[UR5], tmem[UR36], idesc[UR37], !UPT ;  /* 0x00ff241a260075ea */",
+          "/*56a0*/                   UTCQMMA.2CTA gdesc[UR48], gdesc[UR50], tmem[UR5], tmem[UR34], idesc[UR35], UPT ;   /* 0x00ff2232300075ea */",
+          "/*56d0*/                   UTCQMMA.2CTA gdesc[UR44], gdesc[UR46], tmem[UR5], tmem[UR32], idesc[UR33], UPT ;   /* 0x00ff202e2c0075ea */",
+          "/*56e0*/                   UTCQMMA.2CTA gdesc[UR40], gdesc[UR42], tmem[UR5], tmem[UR30], idesc[UR31], UPT ;   /* 0x00ff1e2a280075ea */"
+        ]
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 0,
+        "examples": []
+      },
+      "tensor": {
+        "count": 4,
+        "examples": [
+          "/*5660*/                   UTCQMMA.2CTA gdesc[UR38], gdesc[UR26], tmem[UR5], tmem[UR36], idesc[UR37], !UPT ;  /* 0x00ff241a260075ea */",
+          "/*56a0*/                   UTCQMMA.2CTA gdesc[UR48], gdesc[UR50], tmem[UR5], tmem[UR34], idesc[UR35], UPT ;   /* 0x00ff2232300075ea */",
+          "/*56d0*/                   UTCQMMA.2CTA gdesc[UR44], gdesc[UR46], tmem[UR5], tmem[UR32], idesc[UR33], UPT ;   /* 0x00ff202e2c0075ea */",
+          "/*56e0*/                   UTCQMMA.2CTA gdesc[UR40], gdesc[UR42], tmem[UR5], tmem[UR30], idesc[UR31], UPT ;   /* 0x00ff1e2a280075ea */"
+        ]
+      },
+      "async_copy": {
+        "count": 3,
+        "examples": [
+          "/*3580*/               @P4 LDGSTS.E.LTC128B.128 [R12+0x32800], desc[UR42][R4.64] ;                            /* 0x32800000040c4fae */",
+          "/*3590*/              @!P3 LDGSTS.E.LTC128B [R3+0x33600], desc[UR42][R16.64] ;                                /* 0x336000001003bfae */",
+          "/*35b0*/                   ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x70] ;                                           /* 0x00007000ff0079b0 */"
+        ]
+      }
+    },
+    "status": "COMPILED_NOT_TARGET_GPU_EXECUTED"
+  },
+  "step12_blackwell_mxfp8": {
+    "path": "step12_blackwell_mxfp8/runner",
+    "size": 2341024,
+    "sha256": "3d16424be00148fea8bc28b17bc0badbb3a1b4b08d532f5d377e3763c78b0c54",
+    "instructions": {
+      "tma": {
+        "count": 20,
+        "examples": [
+          "/*1ee0*/                   UTMALDG.3D.MULTICAST.2CTA [UR56], [UR4], UR13, desc[UR48] ;                                    /* 0x00003038040073b4 */",
+          "/*1f30*/                   UTMALDG.3D.MULTICAST.2CTA [UR16], [UR4], UR13, desc[UR48] ;                                    /* 0x00003010040073b4 */",
+          "/*1fe0*/                   UTMALDG.3D.2CTA [UR40], [UR6], desc[UR48] ;                                                    /* 0x00003028060075b4 */",
+          "/*2030*/                   UTMALDG.3D.2CTA [UR8], [UR6], desc[UR48] ;                                                     /* 0x00003008060075b4 */"
+        ]
+      },
+      "wgmma": {
+        "count": 0,
+        "examples": []
+      },
+      "tcgen05": {
+        "count": 19,
+        "examples": [
+          "/*47b0*/                   UTCQMMA.2CTA gdesc[UR16], gdesc[UR14], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR18], !UPT ;   /* 0x0012040e10007dea */",
+          "/*47e0*/                   UTCQMMA.2CTA gdesc[UR56], gdesc[UR42], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR8], UPT ;     /* 0x0008042a38007dea */",
+          "/*4830*/                   UTCQMMA.2CTA gdesc[UR54], gdesc[UR40], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR76], UPT ;    /* 0x004c042836007dea */",
+          "/*48a0*/                   UTCQMMA.2CTA gdesc[UR52], gdesc[UR38], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR74], UPT ;    /* 0x004a042634007dea */"
+        ]
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 12,
+        "examples": [
+          "/*45d0*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR11+0x180], gdesc[UR20] ;                                    /* 0x000180140b0079e7 */",
+          "/*45e0*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR11+0x184], gdesc[UR28] ;                                    /* 0x0001841c0b0079e7 */",
+          "/*45f0*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR11+0x188], gdesc[UR18] ;                                    /* 0x000188120b0079e7 */",
+          "/*4600*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR11+0x18c], gdesc[UR26] ;                                    /* 0x00018c1a0b0079e7 */"
+        ]
+      },
+      "tensor": {
+        "count": 16,
+        "examples": [
+          "/*47b0*/                   UTCQMMA.2CTA gdesc[UR16], gdesc[UR14], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR18], !UPT ;   /* 0x0012040e10007dea */",
+          "/*47e0*/                   UTCQMMA.2CTA gdesc[UR56], gdesc[UR42], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR8], UPT ;     /* 0x0008042a38007dea */",
+          "/*4830*/                   UTCQMMA.2CTA gdesc[UR54], gdesc[UR40], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR76], UPT ;    /* 0x004c042836007dea */",
+          "/*48a0*/                   UTCQMMA.2CTA gdesc[UR52], gdesc[UR38], tmem[UR10], tmem[UR4], idesc[UR5], tmem[UR74], UPT ;    /* 0x004a042634007dea */"
+        ]
+      },
+      "async_copy": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "status": "COMPILED_NOT_TARGET_GPU_EXECUTED"
+  },
+  "step13_blackwell_nvfp4": {
+    "path": "step13_blackwell_nvfp4/runner",
+    "size": 2575112,
+    "sha256": "bf7f339850b19ad4df523302792d9756c868cbe590089835943ced0035dfcabb",
+    "instructions": {
+      "tma": {
+        "count": 16,
+        "examples": [
+          "/*18a0*/                   UTMALDG.3D [UR56], [UR18], desc[UR20] ;                                                      /* 0x00001438120075b4 */",
+          "/*1900*/                   UTMALDG.3D [UR24], [UR16], desc[UR20] ;                                                      /* 0x00001418100075b4 */",
+          "/*1970*/                   UTMALDG.4D [UR40], [UR12], desc[UR20] ;                                                      /* 0x000014280c0075b4 */",
+          "/*19e0*/                   UTMALDG.4D [UR32], [UR10], desc[UR20] ;                                                      /* 0x000014200a0075b4 */"
+        ]
+      },
+      "wgmma": {
+        "count": 0,
+        "examples": []
+      },
+      "tcgen05": {
+        "count": 2,
+        "examples": [
+          "/*3ae0*/                   UTCBAR [UR26], URZ ;                                                                         /* 0x000000ff1a0073e9 */",
+          "/*3ba0*/                   UTCBAR [UR28], URZ ;                                                                         /* 0x000000ff1c0073e9 */"
+        ]
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 8,
+        "examples": [
+          "/*3920*/                   UTCCP.T.S.4x32dp128bit tmem[UR22+0x100], gdesc[UR64] ;                                       /* 0x00010040160079e7 */",
+          "/*3930*/                   UTCCP.T.S.4x32dp128bit tmem[UR22+0x104], gdesc[UR66] ;                                       /* 0x00010442160079e7 */",
+          "/*3960*/                   UTCCP.T.S.4x32dp128bit tmem[UR22+0x108], gdesc[UR68] ;                                       /* 0x00010844160079e7 */",
+          "/*3970*/                   UTCCP.T.S.4x32dp128bit tmem[UR22+0x10c], gdesc[UR70] ;                                       /* 0x00010c46160079e7 */"
+        ]
+      },
+      "tensor": {
+        "count": 0,
+        "examples": []
+      },
+      "async_copy": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "status": "COMPILED_NOT_TARGET_GPU_EXECUTED"
+  },
+  "step14_nvfp4_twolevel_native": {
+    "path": "step14_nvfp4_twolevel_native/operator.so",
+    "size": 2429320,
+    "sha256": "71fcd75244ccf3059d7e340295eef1af3befdd2f8f7e70348901c351c8889d68",
+    "instructions": {
+      "tma": {
+        "count": 16,
+        "examples": [
+          "/*1f10*/                   UTMALDG.3D.MULTICAST.2CTA [UR32], [UR40], UR4, desc[UR50] ;                                        /* 0x00003220280073b4 */",
+          "/*1f80*/                   UTMALDG.3D.2CTA [UR24], [UR38], desc[UR50] ;                                                       /* 0x00003218260075b4 */",
+          "/*1fe0*/                   UTMALDG.4D.MULTICAST.2CTA [UR16], [UR30], UR4, desc[UR50] ;                                        /* 0x000032101e0073b4 */",
+          "/*2020*/                   UTMALDG.4D.MULTICAST.2CTA [UR8], [UR6], UR14, desc[UR50] ;                                         /* 0x00003208060073b4 */"
+        ]
+      },
+      "wgmma": {
+        "count": 0,
+        "examples": []
+      },
+      "tcgen05": {
+        "count": 3,
+        "examples": [
+          "/*4760*/                   UTCBAR.2CTA.MULTICAST [UR24], URZ, UR5 ;                                                           /* 0x000000ff180073e9 */",
+          "/*4cf0*/                   UTCBAR.2CTA.MULTICAST [UR52], URZ, UR53 ;                                                          /* 0x000000ff340073e9 */",
+          "/*4d70*/                   UTCBAR.2CTA.MULTICAST [UR4], URZ, UR5 ;                                                            /* 0x000000ff040073e9 */"
+        ]
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 24,
+        "examples": [
+          "/*4360*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR12+0x180], gdesc[UR8] ;                                         /* 0x000180080c0079e7 */",
+          "/*4390*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR12+0x184], gdesc[UR26] ;                                        /* 0x0001841a0c0079e7 */",
+          "/*43c0*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR12+0x188], gdesc[UR28] ;                                        /* 0x0001881c0c0079e7 */",
+          "/*43f0*/                   UTCCP.T.S.2CTA.4x32dp128bit tmem[UR12+0x18c], gdesc[UR30] ;                                        /* 0x00018c1e0c0079e7 */"
+        ]
+      },
+      "tensor": {
+        "count": 0,
+        "examples": []
+      },
+      "async_copy": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "status": "COMPILED_NOT_TARGET_GPU_EXECUTED"
+  },
+  "step18_hopper_four_tma": {
+    "path": "step18_hopper_four_tma/runner",
+    "size": 2558032,
+    "sha256": "b5785f8714bf05176f68700c2759570b6ae4ee4ef604d1de535fd046d49e9aaf",
+    "instructions": {
+      "tma": {
+        "count": 52,
+        "examples": [
+          "/*bbe0*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */",
+          "/*bca0*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */",
+          "/*bd60*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */",
+          "/*be20*/                   UTMASTG.3D [UR4], [UR8] ;                                                    /* 0x00000004080073b5 */"
+        ]
+      },
+      "wgmma": {
+        "count": 12,
+        "examples": [
+          "/*37b0*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], RZ, !UPT, gsb0 ;              /* 0x01e00000041879f3 */",
+          "/*3880*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], R24, gsb0 ;                   /* 0x01e00000041879f3 */",
+          "/*38f0*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], R24, gsb0 ;                   /* 0x01e00000041879f3 */",
+          "/*3980*/                   QGMMA.64x128x32.F32.E4M3.E4M3 R24, gdesc[UR4], R24, gsb0 ;                   /* 0x01e00000041879f3 */"
+        ]
+      },
+      "tcgen05": {
+        "count": 0,
+        "examples": []
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 0,
+        "examples": []
+      },
+      "tensor": {
+        "count": 0,
+        "examples": []
+      },
+      "async_copy": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "status": "COMPILED_NOT_TARGET_GPU_EXECUTED"
+  },
+  "step01_fp8_tensor": {
+    "path": "step01_fp8_tensor/build/libgemm.so",
+    "size": 1224960,
+    "sha256": "8ab201cff8f8f41a24aee31556c3b19c4ff6bca450e373256aa5c407cb23d3aa",
+    "instructions": {
+      "tma": {
+        "count": 0,
+        "examples": []
+      },
+      "wgmma": {
+        "count": 0,
+        "examples": []
+      },
+      "tcgen05": {
+        "count": 0,
+        "examples": []
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 0,
+        "examples": []
+      },
+      "tensor": {
+        "count": 28,
+        "examples": [
+          "/*0660*/                   QMMA.16832.F32.E4M3.E4M3 R16, R16.ROW, R8.COL, RZ ;    /* 0x000000081010727a */",
+          "/*0730*/                   QMMA.16832.F32.E4M3.E4M3 R16, R8.ROW, R20.COL, R16 ;   /* 0x000000140810727a */",
+          "/*07f0*/                   QMMA.16832.F32.E4M3.E4M3 R16, R8.ROW, R20.COL, R16 ;   /* 0x000000140810727a */",
+          "/*0d00*/                   QMMA.16832.F32.E4M3.E4M3 R20, R20.ROW, R38.COL, R16 ;  /* 0x000000261414727a */"
+        ]
+      },
+      "async_copy": {
+        "count": 0,
+        "examples": []
+      }
+    },
+    "status": "SM89_EXECUTED"
+  },
+  "step09_async_pipeline": {
+    "path": "step09_async_pipeline/build/libgemm.so",
+    "size": 1286664,
+    "sha256": "abe0afc362bf4e75b5cc1c1461bfe4699c0bcdad6c0a779d95070ec65d12f664",
+    "instructions": {
+      "tma": {
+        "count": 0,
+        "examples": []
+      },
+      "wgmma": {
+        "count": 0,
+        "examples": []
+      },
+      "tcgen05": {
+        "count": 0,
+        "examples": []
+      },
+      "tmem": {
+        "count": 0,
+        "examples": []
+      },
+      "utccp": {
+        "count": 0,
+        "examples": []
+      },
+      "tensor": {
+        "count": 32,
+        "examples": [
+          "/*2360*/                   QMMA.16832.F32.E4M3.E4M3 R16, R16.ROW, R20.COL, RZ ;   /* 0x000000141010727a */",
+          "/*23a0*/                   QMMA.16832.F32.E4M3.E4M3 R16, R20.ROW, R32.COL, R16 ;  /* 0x000000201410727a */",
+          "/*2410*/                   QMMA.16832.F32.E4M3.E4M3 R16, R20.ROW, R32.COL, R16 ;  /* 0x000000201410727a */",
+          "/*2480*/                   QMMA.16832.F32.E4M3.E4M3 R16, R20.ROW, R32.COL, R16 ;  /* 0x000000201410727a */"
+        ]
+      },
+      "async_copy": {
+        "count": 14,
+        "examples": [
+          "/*0a40*/                   LDGSTS.E.BYPASS.128 [R40], [R16.64], !P4 ;             /* 0x0000000010287fae */",
+          "/*0b60*/                   LDGSTS.E.BYPASS.128 [R12], [R16.64], !P4 ;             /* 0x00000000100c7fae */",
+          "/*0c70*/                   LDGSTS.E.BYPASS.128 [R13], [R16.64], !P4 ;             /* 0x00000000100d7fae */",
+          "/*10b0*/                   LDGSTS.E.BYPASS.128 [R61], [R50.64], !P4 ;             /* 0x00000000323d7fae */"
+        ]
+      }
+    },
+    "status": "SM89_EXECUTED"
+  }
+}

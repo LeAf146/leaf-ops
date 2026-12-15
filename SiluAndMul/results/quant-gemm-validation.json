@@ -1,0 +1,66 @@
+[
+  {
+    "dtype": "torch.bfloat16",
+    "m": 1,
+    "k": 7,
+    "d": 1,
+    "fp4_cosine": 1.0,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "m": 3,
+    "k": 33,
+    "d": 17,
+    "fp4_cosine": 0.9953532218933105,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "m": 8,
+    "k": 128,
+    "d": 128,
+    "fp4_cosine": 0.995932936668396,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "m": 7,
+    "k": 129,
+    "d": 257,
+    "fp4_cosine": 0.9962540864944458,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "m": 1,
+    "k": 7,
+    "d": 1,
+    "fp4_cosine": 1.0,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "m": 3,
+    "k": 33,
+    "d": 17,
+    "fp4_cosine": 0.9942742586135864,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "m": 8,
+    "k": 128,
+    "d": 128,
+    "fp4_cosine": 0.995476245880127,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "m": 7,
+    "k": 129,
+    "d": 257,
+    "fp4_cosine": 0.9960160255432129,
+    "status": "PASS"
+  }
+]

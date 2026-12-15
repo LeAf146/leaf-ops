@@ -1,0 +1,45 @@
+# Local environment/setup payloads; keep the compact human-readable environment report instead.
+.autodl-env-check/
+.deps/
+.venv/
+environment/
+
+# Remote-to-local transfer bookkeeping, not part of the operator project.
+SYNC_MANIFEST.json
+*-sync-verification.json
+/sync_operator.ps1
+/audit_delivery.ps1
+/DELIVERY_AUDIT.json
+
+# Temporary first-pass WSL/GPU probes.
+/_*.cu
+/_*.sh
+
+# Compiler outputs and local build caches.
+**/build/
+**/__pycache__/
+*.py[cod]
+*.so
+*.dll
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.cubin
+*.fatbin
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+
+# Executable artifacts that have no filename extension.
+**/step*/runner
+**/results/sanitizer_driver
+**/results/sanitizer_*
+AddRMSNorm/step0_naive_3kernel/add_rms_norm
+
+# Transient logs and disassembly dumps. Structured result data (JSON/CSV) stays tracked.
+*.log
+*.stderr
+**/results/*sass*.txt
+**/results/*disassembly*.txt

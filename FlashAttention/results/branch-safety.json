@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "step8a_backward_atomic",
+    "dtype": "torch.float16",
+    "status": "PASS"
+  },
+  {
+    "stage": "step8a_backward_atomic",
+    "dtype": "torch.bfloat16",
+    "status": "PASS"
+  },
+  {
+    "stage": "step8b_backward_pairkeys",
+    "dtype": "torch.float16",
+    "status": "PASS"
+  },
+  {
+    "stage": "step8b_backward_pairkeys",
+    "dtype": "torch.bfloat16",
+    "status": "PASS"
+  },
+  {
+    "stage": "step8c_backward_deterministic",
+    "dtype": "torch.float16",
+    "status": "PASS"
+  },
+  {
+    "stage": "step8c_backward_deterministic",
+    "dtype": "torch.bfloat16",
+    "status": "PASS"
+  },
+  {
+    "stage": "step7c_twocta_deterministic",
+    "dtype": "torch.float16",
+    "status": "PASS"
+  },
+  {
+    "stage": "step7c_twocta_deterministic",
+    "dtype": "torch.bfloat16",
+    "status": "PASS"
+  }
+]

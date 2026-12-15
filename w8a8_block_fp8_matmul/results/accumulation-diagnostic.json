@@ -1,0 +1,202 @@
+[
+  {
+    "stage": "step01_fp8_tensor",
+    "K": 32,
+    "max_abs": 0.0628662109375,
+    "max_abs_over_sum_products": 0.002185138512323757,
+    "normL2": 0.0016180935200021803,
+    "cos": 0.9999986909799452
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "K": 128,
+    "max_abs": 0.01216888427734375,
+    "max_abs_over_sum_products": 0.0012544347611343864,
+    "normL2": 0.001760967011964402,
+    "cos": 0.9999984572774209
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "K": 384,
+    "max_abs": 0.015972137451171875,
+    "max_abs_over_sum_products": 0.0005735037435261673,
+    "normL2": 0.0016136760977527574,
+    "cos": 0.9999986984879723
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "K": 1024,
+    "max_abs": 0.07140350341796875,
+    "max_abs_over_sum_products": 0.00046399000768094584,
+    "normL2": 0.0017117400412889814,
+    "cos": 0.9999985671813704
+  },
+  {
+    "stage": "step01_fp8_tensor",
+    "K": 4096,
+    "max_abs": 0.035570621490478516,
+    "max_abs_over_sum_products": 0.00022276520122250696,
+    "normL2": 0.002044897032711545,
+    "cos": 0.9999979095766085
+  },
+  {
+    "stage": "step02_token_channel",
+    "K": 32,
+    "max_abs": 0.1767578125,
+    "max_abs_over_sum_products": 0.0027480807758452565,
+    "normL2": 0.0018571216466978172,
+    "cos": 0.9999986462022854
+  },
+  {
+    "stage": "step02_token_channel",
+    "K": 128,
+    "max_abs": 0.17822265625,
+    "max_abs_over_sum_products": 0.0010460444012027803,
+    "normL2": 0.0013930458880425799,
+    "cos": 0.9999991810561795
+  },
+  {
+    "stage": "step02_token_channel",
+    "K": 384,
+    "max_abs": 0.340606689453125,
+    "max_abs_over_sum_products": 0.000566754378785557,
+    "normL2": 0.0017533541567693357,
+    "cos": 0.9999984819748917
+  },
+  {
+    "stage": "step02_token_channel",
+    "K": 1024,
+    "max_abs": 0.5383453369140625,
+    "max_abs_over_sum_products": 0.0003818509843741752,
+    "normL2": 0.0018747069526454298,
+    "cos": 0.9999983170683937
+  },
+  {
+    "stage": "step02_token_channel",
+    "K": 4096,
+    "max_abs": 1.642303466796875,
+    "max_abs_over_sum_products": 0.0003771137792352278,
+    "normL2": 0.0023019002724998096,
+    "cos": 0.9999974956715139
+  },
+  {
+    "stage": "step03_block_promotion",
+    "K": 32,
+    "max_abs": 0.11474609375,
+    "max_abs_over_sum_products": 0.0015716565747633377,
+    "normL2": 0.0014864494951996859,
+    "cos": 0.9999989031085855
+  },
+  {
+    "stage": "step03_block_promotion",
+    "K": 128,
+    "max_abs": 0.465576171875,
+    "max_abs_over_sum_products": 0.001223573978103993,
+    "normL2": 0.0017278809460257692,
+    "cos": 0.9999985072417173
+  },
+  {
+    "stage": "step03_block_promotion",
+    "K": 384,
+    "max_abs": 0.24947357177734375,
+    "max_abs_over_sum_products": 0.0008431324353672905,
+    "normL2": 0.0016702654656714515,
+    "cos": 0.9999986400827383
+  },
+  {
+    "stage": "step03_block_promotion",
+    "K": 1024,
+    "max_abs": 0.3384857177734375,
+    "max_abs_over_sum_products": 0.0005428559651635777,
+    "normL2": 0.0015431646907222575,
+    "cos": 0.9999988634268889
+  },
+  {
+    "stage": "step03_block_promotion",
+    "K": 4096,
+    "max_abs": 0.6546444892883301,
+    "max_abs_over_sum_products": 0.00033268259161664125,
+    "normL2": 0.0017610166700930377,
+    "cos": 0.999998465116394
+  },
+  {
+    "stage": "step04_persistent",
+    "K": 32,
+    "max_abs": 0.1240234375,
+    "max_abs_over_sum_products": 0.002043446823226131,
+    "normL2": 0.0015525756387198596,
+    "cos": 0.999998794754243
+  },
+  {
+    "stage": "step04_persistent",
+    "K": 128,
+    "max_abs": 0.03040313720703125,
+    "max_abs_over_sum_products": 0.0014028918935379314,
+    "normL2": 0.0017235048796349305,
+    "cos": 0.9999985418881618
+  },
+  {
+    "stage": "step04_persistent",
+    "K": 384,
+    "max_abs": 0.25090789794921875,
+    "max_abs_over_sum_products": 0.0010345552135137565,
+    "normL2": 0.001818464988442317,
+    "cos": 0.9999983572398143
+  },
+  {
+    "stage": "step04_persistent",
+    "K": 1024,
+    "max_abs": 0.252532958984375,
+    "max_abs_over_sum_products": 0.0005484638739642938,
+    "normL2": 0.0016522385530335678,
+    "cos": 0.999998642081324
+  },
+  {
+    "stage": "step04_persistent",
+    "K": 4096,
+    "max_abs": 0.7575688362121582,
+    "max_abs_over_sum_products": 0.0003807187403183271,
+    "normL2": 0.0016507778788020376,
+    "cos": 0.9999986504800544
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "K": 32,
+    "max_abs": 0.009836196899414062,
+    "max_abs_over_sum_products": 0.002093013520867345,
+    "normL2": 0.001576175631486498,
+    "cos": 0.9999987637087608
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "K": 128,
+    "max_abs": 0.161468505859375,
+    "max_abs_over_sum_products": 0.0008840508268115912,
+    "normL2": 0.0016174463990448733,
+    "cos": 0.9999988068610383
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "K": 384,
+    "max_abs": 0.23881864547729492,
+    "max_abs_over_sum_products": 0.0008990287563071836,
+    "normL2": 0.0018295163914742265,
+    "cos": 0.9999983438737641
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "K": 1024,
+    "max_abs": 0.12700104713439941,
+    "max_abs_over_sum_products": 0.0008172050229597846,
+    "normL2": 0.0016238845927411163,
+    "cos": 0.9999987336544963
+  },
+  {
+    "stage": "step05_l2_swizzle",
+    "K": 4096,
+    "max_abs": 0.4939005374908447,
+    "max_abs_over_sum_products": 0.0003161058213324762,
+    "normL2": 0.0016968065841094493,
+    "cos": 0.999998561916024
+  }
+]

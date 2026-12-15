@@ -1,0 +1,26 @@
+{
+  "stages": [
+    "step0_materialized",
+    "step1_shared_allkv",
+    "step2_online",
+    "step3_async_double",
+    "step4_nonmatmul",
+    "step4b_tensor_mma",
+    "step4c_register_p_mma",
+    "step4d_register_p_async",
+    "step5a_hopper_tma",
+    "step5b_hopper_cooperative",
+    "step5c_hopper_pingpong",
+    "step6_hopper_fp8",
+    "step7a_blackwell_tmem",
+    "step7b_partial_exp_lpt",
+    "step7c_twocta_deterministic",
+    "step7d_native_two_sm",
+    "step7e_blackwell_integrated",
+    "step8a_backward_atomic",
+    "step8b_backward_pairkeys",
+    "step8c_backward_deterministic",
+    "step8d_cluster_pairkeys"
+  ],
+  "count": 21
+}

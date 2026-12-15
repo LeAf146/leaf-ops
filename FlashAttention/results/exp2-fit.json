@@ -1,0 +1,17 @@
+{
+  "coefficients_constant_to_cubic": [
+    0.999928025403102,
+    0.6932609702554205,
+    0.24261138224319298,
+    0.05517177488166764
+  ],
+  "sampled_relative_bound": 7.482988872775653e-05,
+  "linear_program_bound": 7.4765526253519e-05,
+  "interval": [
+    -0.5,
+    0.5
+  ],
+  "scipy_method": "highs",
+  "grid_points": 20001,
+  "validation_points": 1000001
+}

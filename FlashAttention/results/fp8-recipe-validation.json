@@ -1,0 +1,128 @@
+[
+  {
+    "dtype": "torch.float16",
+    "d": 32,
+    "rotation": 0,
+    "cosine": 0.9997266530990601,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "d": 32,
+    "rotation": 1,
+    "cosine": 0.9997992515563965,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "d": 64,
+    "rotation": 0,
+    "cosine": 0.9996939897537231,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "d": 64,
+    "rotation": 1,
+    "cosine": 0.9996670484542847,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "d": 128,
+    "rotation": 0,
+    "cosine": 0.9996848106384277,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "d": 128,
+    "rotation": 1,
+    "cosine": 0.9997003078460693,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "d": 256,
+    "rotation": 0,
+    "cosine": 0.9996611475944519,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.float16",
+    "d": 256,
+    "rotation": 1,
+    "cosine": 0.9996535778045654,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 32,
+    "rotation": 0,
+    "cosine": 0.9997110366821289,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 32,
+    "rotation": 1,
+    "cosine": 0.999652624130249,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 64,
+    "rotation": 0,
+    "cosine": 0.9996945858001709,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 64,
+    "rotation": 1,
+    "cosine": 0.999710202217102,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 128,
+    "rotation": 0,
+    "cosine": 0.9996837377548218,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 128,
+    "rotation": 1,
+    "cosine": 0.9996629357337952,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 256,
+    "rotation": 0,
+    "cosine": 0.9996525645256042,
+    "status": "PASS"
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "d": 256,
+    "rotation": 1,
+    "cosine": 0.9996405839920044,
+    "status": "PASS"
+  },
+  {
+    "kind": "fp8_attention_recipe",
+    "d": 64,
+    "cosine": 0.9999645948410034,
+    "max_abs": 0.006935767829418182,
+    "status": "PASS"
+  },
+  {
+    "kind": "fp8_attention_recipe",
+    "d": 128,
+    "cosine": 0.9999628067016602,
+    "max_abs": 0.007132858037948608,
+    "status": "PASS"
+  }
+]

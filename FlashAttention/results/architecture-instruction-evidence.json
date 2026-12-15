@@ -1,0 +1,149 @@
+{
+  "step5a_hopper_tma": {
+    "machine_instruction_matches": 90,
+    "examples": [
+      "        /*00f0*/                   UTMACCTL.PF [UR6] ;                                              /* 0x00000000060079b9 */",
+      "        /*0100*/                   UTMACCTL.PF [UR8] ;                                              /* 0x00000000080079b9 */",
+      "        /*0110*/                   UTMACCTL.PF [UR4] ;                                              /* 0x00000000040079b9 */",
+      "        /*07c0*/                   UTMALDG.4D [UR8], [UR4], desc[UR6] ;                             /* 0x00000608040075b4 */",
+      "        /*0aa0*/                   UTMALDG.4D [UR32], [UR4], desc[UR6] ;                            /* 0x00000620040075b4 */",
+      "        /*0c30*/                   UTMALDG.4D [UR32], [UR4], desc[UR6] ;                            /* 0x00000620040075b4 */",
+      "        /*0ec0*/                   UTMALDG.4D [UR32], [UR4], desc[UR6] ;                            /* 0x00000620040075b4 */",
+      "        /*10a0*/                   UTMALDG.4D [UR32], [UR4], desc[UR6] ;                            /* 0x00000620040075b4 */",
+      "        /*12f0*/                   HGMMA.64x128x16.F32 R24, gdesc[UR4], RZ, !UPT, gsb0 ;            /* 0x01e00000041879f0 */",
+      "        /*1360*/                   HGMMA.64x128x16.F32 R24, gdesc[UR16], R24, gsb0 ;                /* 0x01e00000101879f0 */",
+      "        /*1390*/                   HGMMA.64x128x16.F32 R24, gdesc[UR20], R24, gsb0 ;                /* 0x01e00000141879f0 */",
+      "        /*13c0*/                   HGMMA.64x128x16.F32 R24, gdesc[UR24], R24, gsb0 ;                /* 0x01e00000181879f0 */",
+      "        /*1d40*/                   HGMMA.64x64x16.F32 R88, R24, gdesc[UR8].tnspB, RZ, !UPT, gsb0 ;  /* 0x40e0000818587df0 */",
+      "        /*2280*/                   HGMMA.64x64x16.F32 R88, R24, gdesc[UR8].tnspB, R88, gsb0 ;       /* 0x40e0000818587df0 */",
+      "        /*2620*/                   HGMMA.64x64x16.F32 R88, R24, gdesc[UR8].tnspB, R88, gsb0 ;       /* 0x40e0000818587df0 */",
+      "        /*29f0*/                   HGMMA.64x64x16.F32 R88, R24, gdesc[UR8].tnspB, R88, gsb0 ;       /* 0x40e0000818587df0 */"
+    ]
+  },
+  "step5b_hopper_cooperative": {
+    "machine_instruction_matches": 126,
+    "examples": [
+      "        /*0160*/                   UTMACCTL.PF [UR8] ;                                               /* 0x00000000080079b9 */",
+      "        /*0170*/                   UTMACCTL.PF [UR10] ;                                              /* 0x000000000a0079b9 */",
+      "        /*0180*/                   UTMACCTL.PF [UR6] ;                                               /* 0x00000000060079b9 */",
+      "        /*0f30*/                   HGMMA.64x128x16.F32 R24, gdesc[UR12], RZ, !UPT, gsb0 ;            /* 0x01e000000c1879f0 */",
+      "        /*1100*/                   HGMMA.64x128x16.F32 R24, gdesc[UR12], R24, gsb0 ;                 /* 0x01e000000c1879f0 */",
+      "        /*1140*/                   HGMMA.64x128x16.F32 R24, gdesc[UR16], R24, gsb0 ;                 /* 0x01e00000101879f0 */",
+      "        /*1170*/                   HGMMA.64x128x16.F32 R24, gdesc[UR20], R24, gsb0 ;                 /* 0x01e00000141879f0 */",
+      "        /*11a0*/                   HGMMA.64x128x16.F32 R24, gdesc[UR24], R24, gsb0 ;                 /* 0x01e00000181879f0 */",
+      "        /*11d0*/                   HGMMA.64x128x16.F32 R24, gdesc[UR28], R24, gsb0 ;                 /* 0x01e000001c1879f0 */",
+      "        /*1200*/                   HGMMA.64x128x16.F32 R24, gdesc[UR32], R24, gsb0 ;                 /* 0x01e00000201879f0 */",
+      "        /*1230*/                   HGMMA.64x128x16.F32 R24, gdesc[UR40], R24, gsb0 ;                 /* 0x01e00000281879f0 */",
+      "        /*35c0*/                   HGMMA.64x128x16.F32 R88, R24, gdesc[UR8].tnspB, RZ, !UPT, gsb0 ;  /* 0x41e0000818587df0 */",
+      "        /*3610*/                   HGMMA.64x128x16.F32 R88, R28, gdesc[UR8].tnspB, R88, gsb0 ;       /* 0x41e000081c587df0 */",
+      "        /*3660*/                   HGMMA.64x128x16.F32 R88, R32, gdesc[UR8].tnspB, R88, gsb0 ;       /* 0x41e0000820587df0 */",
+      "        /*36b0*/                   HGMMA.64x128x16.F32 R88, R36, gdesc[UR8].tnspB, R88, gsb0 ;       /* 0x41e0000824587df0 */",
+      "        /*3700*/                   HGMMA.64x128x16.F32 R88, R40, gdesc[UR8].tnspB, R88, gsb0 ;       /* 0x41e0000828587df0 */"
+    ]
+  },
+  "step5c_hopper_pingpong": {
+    "machine_instruction_matches": 126,
+    "examples": [
+      "        /*0180*/                   UTMACCTL.PF [UR8] ;                                               /* 0x00000000080079b9 */",
+      "        /*0190*/                   UTMACCTL.PF [UR10] ;                                              /* 0x000000000a0079b9 */",
+      "        /*01a0*/                   UTMACCTL.PF [UR6] ;                                               /* 0x00000000060079b9 */",
+      "        /*1380*/                   HGMMA.64x128x16.F32 R24, gdesc[UR32], RZ, !UPT, gsb0 ;            /* 0x01e00000201879f0 */",
+      "        /*1560*/                   HGMMA.64x128x16.F32 R24, gdesc[UR28], R24, gsb0 ;                 /* 0x01e000001c1879f0 */",
+      "        /*1590*/                   HGMMA.64x128x16.F32 R24, gdesc[UR24], R24, gsb0 ;                 /* 0x01e00000181879f0 */",
+      "        /*15c0*/                   HGMMA.64x128x16.F32 R24, gdesc[UR20], R24, gsb0 ;                 /* 0x01e00000141879f0 */",
+      "        /*15f0*/                   HGMMA.64x128x16.F32 R24, gdesc[UR16], R24, gsb0 ;                 /* 0x01e00000101879f0 */",
+      "        /*1620*/                   HGMMA.64x128x16.F32 R24, gdesc[UR12], R24, gsb0 ;                 /* 0x01e000000c1879f0 */",
+      "        /*1650*/                   HGMMA.64x128x16.F32 R24, gdesc[UR8], R24, gsb0 ;                  /* 0x01e00000081879f0 */",
+      "        /*1680*/                   HGMMA.64x128x16.F32 R24, gdesc[UR4], R24, gsb0 ;                  /* 0x01e00000041879f0 */",
+      "        /*3670*/                   HGMMA.64x128x16.F32 R88, R24, gdesc[UR4].tnspB, RZ, !UPT, gsb0 ;  /* 0x41e0000418587df0 */",
+      "        /*36c0*/                   HGMMA.64x128x16.F32 R88, R28, gdesc[UR4].tnspB, R88, gsb0 ;       /* 0x41e000041c587df0 */",
+      "        /*3710*/                   HGMMA.64x128x16.F32 R88, R32, gdesc[UR4].tnspB, R88, gsb0 ;       /* 0x41e0000420587df0 */",
+      "        /*3760*/                   HGMMA.64x128x16.F32 R88, R36, gdesc[UR4].tnspB, R88, gsb0 ;       /* 0x41e0000424587df0 */",
+      "        /*37b0*/                   HGMMA.64x128x16.F32 R88, R40, gdesc[UR4].tnspB, R88, gsb0 ;       /* 0x41e0000428587df0 */"
+    ]
+  },
+  "step6_hopper_fp8": {
+    "machine_instruction_matches": 26,
+    "examples": [
+      "        /*0180*/                   UTMACCTL.PF [UR8] ;                                                   /* 0x00000000080079b9 */",
+      "        /*0190*/                   UTMACCTL.PF [UR10] ;                                                  /* 0x000000000a0079b9 */",
+      "        /*01a0*/                   UTMACCTL.PF [UR6] ;                                                   /* 0x00000000060079b9 */",
+      "        /*9650*/                   UTMASTG.4D [UR40], [UR6] ;                                            /* 0x00000028060073b5 */",
+      "        /*9660*/                   UTMACMDFLUSH ;                                                        /* 0x00000000000079b7 */",
+      "        /*98b0*/                   UTMASTG.4D [UR40], [UR6] ;                                            /* 0x00000028060073b5 */",
+      "        /*98c0*/                   UTMACMDFLUSH ;                                                        /* 0x00000000000079b7 */",
+      "        /*9f60*/                   UTMALDG.4D [UR8], [UR16], desc[UR4] ;                                 /* 0x00000408100075b4 */",
+      "        /*a290*/                   UTMALDG.4D [UR8], [UR16], desc[UR4] ;                                 /* 0x00000408100075b4 */",
+      "        /*a7e0*/                   UTMALDG.4D [UR8], [UR16], desc[UR18] ;                                /* 0x00001208100075b4 */",
+      "        /*ab10*/                   UTMALDG.4D [UR8], [UR16], desc[UR18] ;                                /* 0x00001208100075b4 */",
+      "        /*ae10*/                   UTMALDG.4D [UR8], [UR16], desc[UR18] ;                                /* 0x00001208100075b4 */",
+      "        /*b0b0*/                   UTMALDG.4D [UR8], [UR16], desc[UR18] ;                                /* 0x00001208100075b4 */",
+      "        /*0180*/                   UTMACCTL.PF [UR8] ;                                                   /* 0x00000000080079b9 */",
+      "        /*0190*/                   UTMACCTL.PF [UR10] ;                                                  /* 0x000000000a0079b9 */",
+      "        /*01a0*/                   UTMACCTL.PF [UR6] ;                                                   /* 0x00000000060079b9 */"
+    ]
+  },
+  "step7a_blackwell_tmem": {
+    "machine_instruction_matches": 212,
+    "examples": [
+      "        /*06c0*/                   UTMACCTL.PF [UR8] ;                                                            /* 0x00000000080079b9 */",
+      "        /*06e0*/                   UTMACCTL.PF [UR6] ;                                                            /* 0x00000000060079b9 */",
+      "        /*06f0*/                   UTMACCTL.PF [UR4] ;                                                            /* 0x00000000040079b9 */",
+      "        /*07b0*/                   UTMACCTL.PF [UR4] ;                                                            /* 0x00000000040079b9 */",
+      "        /*18660*/                   UTMALDG.5D [UR8], [UR4], desc[UR24] ;                                         /* 0x00001808040075b4 */",
+      "        /*18670*/                   UTMALDG.5D [UR16], [UR4], desc[UR24] ;                                        /* 0x00001810040075b4 */",
+      "        /*18880*/                   UTMALDG.4D [UR24], [UR4], desc[UR34] ;                                        /* 0x00002218040075b4 */",
+      "        /*188f0*/                   UTMALDG.4D [UR16], [UR4], desc[UR34] ;                                        /* 0x00002210040075b4 */",
+      "        /*18b50*/                   UTMALDG.5D [UR24], [UR4], desc[UR34] ;                                        /* 0x00002218040075b4 */",
+      "        /*18b60*/                   UTMALDG.5D [UR16], [UR4], desc[UR34] ;                                        /* 0x00002210040075b4 */",
+      "        /*18d70*/                   UTMALDG.4D [UR24], [UR4], desc[UR10] ;                                        /* 0x00000a18040075b4 */",
+      "        /*18db0*/                   UTMALDG.4D [UR16], [UR4], desc[UR10] ;                                        /* 0x00000a10040075b4 */",
+      "        /*19160*/                   UTMALDG.4D [UR24], [UR6], desc[UR10] ;                                        /* 0x00000a18060075b4 */",
+      "        /*19190*/                   UTMALDG.4D [UR16], [UR6], desc[UR10] ;                                        /* 0x00000a10060075b4 */",
+      "        /*193b0*/                   UTMALDG.4D [UR24], [UR6], desc[UR10] ;                                        /* 0x00000a18060075b4 */",
+      "        /*19420*/                   UTMALDG.4D [UR16], [UR6], desc[UR10] ;                                        /* 0x00000a10060075b4 */"
+    ]
+  },
+  "step7d_native_two_sm": {
+    "machine_instruction_matches": 145,
+    "examples": [
+      "        /*01d0*/                   UTMACCTL.PF [UR12] ;                                                               /* 0x000000000c0079b9 */",
+      "        /*01e0*/                   UTMACCTL.PF [UR10] ;                                                               /* 0x000000000a0079b9 */",
+      "        /*01f0*/                   UTMACCTL.PF [UR8] ;                                                                /* 0x00000000080079b9 */",
+      "        /*0200*/                   UTMACCTL.PF [UR6] ;                                                                /* 0x00000000060079b9 */",
+      "        /*0210*/                   UTMACCTL.PF [UR4] ;                                                                /* 0x00000000040079b9 */",
+      "        /*1c140*/                   UTMAREDG.3D.ADD [UR36], [UR4] ;                                                   /* 0x00000024040073b6 */",
+      "        /*1c180*/                   UTMACMDFLUSH ;                                                                    /* 0x00000000000079b7 */",
+      "        /*1d580*/                   UTMAREDG.3D.ADD [UR8], [UR4] ;                                                    /* 0x00000008040073b6 */",
+      "        /*1d5c0*/                   UTMACMDFLUSH ;                                                                    /* 0x00000000000079b7 */",
+      "        /*1e0b0*/                   UTMALDG.3D.2CTA [UR8], [UR14], desc[UR22] ;                                       /* 0x000016080e0075b4 */",
+      "        /*1e110*/                   UTMALDG.3D.2CTA [UR16], [UR6], desc[UR22] ;                                       /* 0x00001610060075b4 */",
+      "        /*1e3f0*/                   UTMALDG.3D.2CTA [UR8], [UR6], desc[UR24] ;                                        /* 0x00001808060075b4 */",
+      "        /*1e460*/                   UTMALDG.3D.2CTA [UR16], [UR22], desc[UR24] ;                                      /* 0x00001810160075b4 */",
+      "        /*1e720*/                   UTMALDG.3D.2CTA [UR8], [UR6], desc[UR24] ;                                        /* 0x00001808060075b4 */",
+      "        /*1e790*/                   UTMALDG.3D.2CTA [UR16], [UR22], desc[UR24] ;                                      /* 0x00001810160075b4 */",
+      "        /*1ea50*/                   UTMALDG.3D.2CTA [UR8], [UR6], desc[UR24] ;                                        /* 0x00001808060075b4 */"
+    ]
+  },
+  "step7e_blackwell_integrated": {
+    "machine_instruction_matches": 392,
+    "examples": [
+      "        /*06c0*/                   UTMACCTL.PF [UR8] ;                                                           /* 0x00000000080079b9 */",
+      "        /*06e0*/                   UTMACCTL.PF [UR6] ;                                                           /* 0x00000000060079b9 */",
+      "        /*06f0*/                   UTMACCTL.PF [UR4] ;                                                           /* 0x00000000040079b9 */",
+      "        /*07b0*/                   UTMACCTL.PF [UR4] ;                                                           /* 0x00000000040079b9 */",
+      "        /*23150*/                   UTMALDG.5D [UR8], [UR4], desc[UR24] ;                                        /* 0x00001808040075b4 */",
+      "        /*23160*/                   UTMALDG.5D [UR16], [UR4], desc[UR24] ;                                       /* 0x00001810040075b4 */",
+      "        /*23370*/                   UTMALDG.4D [UR24], [UR4], desc[UR34] ;                                       /* 0x00002218040075b4 */",
+      "        /*233e0*/                   UTMALDG.4D [UR16], [UR4], desc[UR34] ;                                       /* 0x00002210040075b4 */",
+      "        /*23640*/                   UTMALDG.5D [UR24], [UR4], desc[UR34] ;                                       /* 0x00002218040075b4 */",
+      "        /*23650*/                   UTMALDG.5D [UR16], [UR4], desc[UR34] ;                                       /* 0x00002210040075b4 */",
+      "        /*23860*/                   UTMALDG.4D [UR24], [UR4], desc[UR10] ;                                       /* 0x00000a18040075b4 */",
+      "        /*238a0*/                   UTMALDG.4D [UR16], [UR4], desc[UR10] ;                                       /* 0x00000a10040075b4 */",
+      "        /*23c50*/                   UTMALDG.4D [UR24], [UR6], desc[UR10] ;                                       /* 0x00000a18060075b4 */",
+      "        /*23c80*/                   UTMALDG.4D [UR16], [UR6], desc[UR10] ;                                       /* 0x00000a10060075b4 */",
+      "        /*23ea0*/                   UTMALDG.4D [UR24], [UR6], desc[UR10] ;                                       /* 0x00000a18060075b4 */",
+      "        /*23f10*/                   UTMALDG.4D [UR16], [UR6], desc[UR10] ;                                       /* 0x00000a10060075b4 */"
+    ]
+  }
+}

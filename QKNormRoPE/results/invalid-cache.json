@@ -1,0 +1,30 @@
+[
+  {
+    "stage": "step0_split_five",
+    "status": "INVALID_SLOT_SKIP_PASS"
+  },
+  {
+    "stage": "step1_merged_two",
+    "status": "INVALID_SLOT_SKIP_PASS"
+  },
+  {
+    "stage": "step2_block_fused",
+    "status": "INVALID_SLOT_SKIP_PASS"
+  },
+  {
+    "stage": "step3_warp_head",
+    "status": "INVALID_SLOT_SKIP_PASS"
+  },
+  {
+    "stage": "step4_layout_cache",
+    "status": "INVALID_SLOT_SKIP_PASS"
+  },
+  {
+    "stage": "step5_grid_tuning",
+    "status": "INVALID_SLOT_SKIP_PASS"
+  },
+  {
+    "stage": "step7_variants",
+    "status": "INVALID_SLOT_SKIP_PASS"
+  }
+]

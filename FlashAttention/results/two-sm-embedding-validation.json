@@ -1,0 +1,50 @@
+[
+  {
+    "M": 1,
+    "N": 1,
+    "D": 64,
+    "first": 0,
+    "repeat": 0,
+    "status": "EMBEDDING_EQUIVALENT"
+  },
+  {
+    "M": 1,
+    "N": 1,
+    "D": 64,
+    "first": 0,
+    "repeat": 1,
+    "status": "EMBEDDING_EQUIVALENT"
+  },
+  {
+    "M": 7,
+    "N": 17,
+    "D": 128,
+    "first": 0,
+    "repeat": 0,
+    "status": "EMBEDDING_EQUIVALENT"
+  },
+  {
+    "M": 7,
+    "N": 17,
+    "D": 128,
+    "first": 6,
+    "repeat": 1,
+    "status": "EMBEDDING_EQUIVALENT"
+  },
+  {
+    "M": 131,
+    "N": 129,
+    "D": 256,
+    "first": 0,
+    "repeat": 0,
+    "status": "EMBEDDING_EQUIVALENT"
+  },
+  {
+    "M": 131,
+    "N": 129,
+    "D": 256,
+    "first": 130,
+    "repeat": 1,
+    "status": "EMBEDDING_EQUIVALENT"
+  }
+]
